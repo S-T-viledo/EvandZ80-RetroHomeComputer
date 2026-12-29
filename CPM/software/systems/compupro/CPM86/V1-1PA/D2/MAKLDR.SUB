@@ -1,0 +1,6 @@
+;	Make LOADER Bios
+ACT86 b:GBCBIOS.a86 o=4020h h=LDBIOS.h86
+PIP LOADER.h86=b:LDCPM.h86,b:LDBDOS.h86,b:LDBIOS.h86
+Gencmd LOADER 8080 code[A400]
+; copysys LOADER.cmd
+

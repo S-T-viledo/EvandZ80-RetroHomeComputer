@@ -1,0 +1,140 @@
+                                             (c) 1983 MORROW INC.
+
+
+
+
+
+
+                   80188 Slave Specifications
+
+                      Revisions to Draft 1
+
+
+
+Thå  followinç arå changeó tï thå originaì specificationó foò thå 
+8018¸  Slave®   Somå oæ thå changeó arå eliminationó tï  conservå 
+boarä  spacå  whilå  otheró arå clarificationó  oæ  thå  originaì 
+specifications®   Onå  ne÷ featurå haó beeî  added¬  asynchronouó 
+accesó  whicè ió detaileä iî sectioî 4Ã oæ thió  document®   Thió 
+documenô  ió meanô tï clarifù thå originaì drafô wherå  necessarù 
+as well as answer questions posed by Raymond at VMI.
+
+Thå  Reö ± boarä wilì bå thå initiaì desigî witè 64Ë DRAMó anä  á 
+minmimaì  numbeò oæ options®   Thå Reö ² boarä wilì bå usinç  thå 
+256Ë  DRAÍ  chips®   Thió wilì eliminatå thå additionaì logiã  tï 
+supporô botè typeó oæ DRAÍ chips®  Alsï thå   matè co-processoò 
+and 8/16 bit support will be moved to the future rev.
+
+
+1.  Memory Specifications
+
+A®  Eliminatå thå 8/1¶ biô slavå supporô buô leavå "Hooks¢ iî foò 
+    the Rev 2 board. (page 3 section 1A last graf.)
+
+B.  Leave 64K DRAM expansion for 512 K.  (page 3, section 1A)
+
+C®  Eliminatå  optioî foò 256Ë DRAÍ chips®   Leavå "Hooks¢ iî thå 
+    desigî foò additioî oî thå Reö ² board® (pagå 3¬ sectioî 1B)
+
+D®  Leavå EPROÍ iæ possible® Thió EPROÍ wilì bå enableä durinç á 
+    RESEÔ anä aî NMI®  Iô wilì bå locateä aô FFF00° anä wilì noô 
+    neeä tï bankeä out® (pagå ´ sectioî F)
+
+E.  Eliminate "Shadow RAM". (page 4, section 1G)
+
+F®  Leavå "Dirtù bits"®   (pagå 4¬ sectioî 1D)® "Dirtù bit¢ blocë     
+    resolutioî  wilì  bå  4Ë blockó anä wilì  bå  memorù  mapped®  
+    intï  thå  S-10°  buó memorù spacå aó ió  thå  otheò  onboarä 
+    memorù  (pagå  ´  sectioî D)®   Thió memorù wilì havå  tï  bå 
+    swappeä iî viá thå 18¸ slavå memorù 64Ë banë selecô port.
+
+
+.paŠ                                             (c) 1983 MORROW INC.
+
+
+
+2. I/O Specifications
+
+A®  Eliminatå onboarä UARÔ anä 2¶ piî header®  (pagå 4,µ  sectioî     
+    2A© (pagå 6¬ sectioî 5B© 
+
+B®  Leavå  bi-directionaì S-10° I/Ï portó sï thå systeí caî  reaä     
+    bacë whaô iô wrotå tï theså ports.
+
+C®  Includå  á  commoî I/Ï porô foò alì slaveó witè  thå  onboarä 
+    Interrupô linå jumperablå tï á biô oî thió port®  Let'ó uså á 
+    bipolaò  proí foò thió onå (761± oò equiv.©  Witè thió  port¬ 
+    thå operatinç systeí caî tell¬  witè onå read¬ whicè 8¸ slavå 
+    generateä an interrupt.
+
+D®  On-boarä I/Ï expansioî viá 4° flaô cablå connectoò aô toğ oæ 
+    board®  Seå attatcheä schematics.
+
+E.  Remove the I/O protection mechanism. (page 5 3B last graf.)
+
+F®   Slavå  musô havå biô onboarä indicatinç aî  internaì  systeí 
+     calì  vs®  aî     externaì NMÉ accessablå bù readinç aî  I/Ï 
+     porô forí thå bus®   Thió ió aó simplå aó á latcè seô bù NMÉ 
+     and cleared when read from the bus via I/O.
+
+
+
+3.  Interrupt Specifications
+
+A®  Adä  provisioî foò readinç thå S-10° VÉ lineó bù thå 18¸ anä     
+    generatinç  á  18¸  interrupô froí aî "OR¢  oæ  theså  lines®  
+    (Maybå á 16R¸ caî dï this).
+.paŠ                                             (c) 1983 MORROW INC.
+
+
+
+4. Additional Specifications
+
+A.  Eliminate Math Co-processor. (page 5, section 3A)
+
+B®  Slavå musô responä tï slavå cleaò aó welì aó POÃ anä PRESET.
+
+C®  Iî  additioî tï thå normaì modå oæ accessinç thå boarä  froí 
+    thå buó (synchronous© discusseä aô lengtè iî drafô 1¬ wå neeä 
+    tï  accesó thå boarä asynchronously®   Thå definitionó arå aó 
+    follows:
+
+    Synchronouó  -   Thå S-10° buó issueó  á commanä (viá aî  I/Ï 
+                     port©  tï  causå thå 18¸ tï perforí aî  NMI®  
+                     Thió  codå saveó alì thå registeró anä  theî                      
+                     stalló thå 80188®  Thå S-10° buó masteò theî                      
+                     maù  accesó  thå  memorù  aô  wilì   withouô                      
+                     arbitratinç witè thå 188®   Therå wilì stilì                      
+                     bå arbitratioî foò REFRESH.
+
+                     Thió  modå ió useä witè thå slavå prioò tï á 
+                     swağ  anä  susequenô  tï á  systeí  calì  aó 
+                     described in draft 1.
+
+
+     Asynchronous  - Thió typå oæ accesó comeó wheî thå S-10° buó 
+                     masteò  wantó  tï accesó  thå  onboarä  DRAÍ 
+                     withouô  stoppinç thå 8018¸ first®   Iî thió 
+                     case¬  thå  masteò  haó  prioritù  oveò  thå 
+                     slavå  unlesó thå slavå ió iî thå middlå  oæ 
+                     aî  access®    Thå  8018¸  musô   relinquisè 
+                     controì tï thå buó temporarily.
+
+                     Iæ  thå 8018¸ ió iî thå middlå oæ aî  accesó 
+                     oò refresè ió occurring¬  thå S-10° buó pRDÙ 
+                     linå  ió helä lo÷ untiì thå masteò caî  gaiî 
+                     access to the board without contention. 
+
+                     Thió  modå  wilì bå useä wheî thå  boarä  ió 
+                     useä  tï  perforí I/Ï anä Interrupô  controì 
+                     foò thå S-10° bus®   Iô ió necessarù sï  thå 
+                     8018¸   caî  stilì  handlå  interruptó   anä 
+                     characteró  froí  thå UARTs iî  betweeî  buó 
+                     accesses.
+
+
+
+initial release:   7/20/83   bjg
+initial review:
+
+

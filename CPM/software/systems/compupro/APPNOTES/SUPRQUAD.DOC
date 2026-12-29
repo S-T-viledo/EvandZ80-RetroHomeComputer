@@ -1,0 +1,108 @@
+
+
+
+
+
+
+
+                Application Note 3
+ 
+
+
+
+Product: HDC/DMA                        
+
+Date: September 13, 1982
+
+Subject: Notes on the AMD Super Quad board DMA operation
+
+
+
+
+Thå followinç arå noteó oî usinç thå Advanceä Micrï Digitaì Supeò 
+Quaä  boarä (REÖ Á witè 1.± Versioî Monitoò EPROÍ installed© witè 
+the Morro÷ Designó HDC/DMA winchester controller:
+
+
+
+                   Switch Settings
+
+SW1  (UART CONFIGURATION)
+
+É  seô  iô uğ foò normaì Morro÷ Designó Seriaì  Modå  (i.e®  960° 
+Baud¬ ¸ datá bits¬ ² stoğ bitó anä nï parity)
+
+
+	8	-	on
+	7	-	off		9600 Baud (console)
+	6	-	off
+	5	-	off	
+
+	4	-	on
+	3	-	off		9600 Baud (printer)
+	2	-	off
+	1	-	off
+
+
+
+
+
+
+
+
+
+
+Š		Jumper Settings:
+
+A		-	Jumper 1 to 2	
+
+D		-	Top to 2nd from top
+		-	Bottom to 2nd from bottom
+
+E		- 	Jumper 1 to 2
+
+G		- 	Installed center to right
+H		- 	Installed center to right	
+J		- 	Installed center to right
+K		- 	Installed center to right
+M		- 	Installed center to right
+N		- 	Installed center to right
+P		- 	Installed center to right
+
+R		-	Jumper 2 to 3
+
+S		-	All installed except 2nd one
+			from top
+
+T		-	Installed
+
+
+
+Á  notå oæ cautioî foò thoså useró oæ thå Advanceä Micrï  Digitaì 
+Monitor Version 1.1:
+
+    Thå  monitoò  doeó  noô allo÷ á  temporarù  buó 
+    masteò (DMÁ device© tï accesó thå onboarä  RAM® 
+    Iô  apparentlù leaveó thió raí unaccessablå  tï 
+    thå  buó  untiì CP/Í ió  booteä  (althougè  thå 
+    documentatioî  doeó noô specify)®   Tï manuallù 
+    turî  thió memorù oî anä stilì ruî thå  monitoò 
+    iô ió necessarù tï writå tï thå memorù  controì 
+    porô  or¬  simpleò yet¬  brinç uğ CP/Í anä  ruî 
+    DDT®   Iæ  yoõ  musô uså thå monitoò anä  stilì 
+    havå thå RAÍ siô oî thå buó foò DMA¬  yoõ  musô 
+    firsô  writå  á  0Fè tï porô 1¶ (thió  porô  ió 
+    cleareä  oî  á reset)®   Afteò doinç  thió  yoõ 
+    shoulä  bå  ablå tï uså thå HDC/DMÁ  oò  DJ/DMÁ 
+    channeì commandó directlù tï checë foò  correcô             
+    DMA operation.
+
+    
+Alsï  notå  thaô  Morro÷  Designó Instalì  driveró  foò  thå  DMÁ 
+productó   dï   noô   worë  witè  thå  Advanceä   Micrï   Digitaì 
+implementatioî  oæ  CP/Í  (Supeò Bios)®   É mighô  adä  thaô  thå 
+sourcå documentatioî senô uó oî ouò Supeò Bioó diskettå doeó  noô 
+corresponä  witè thå assembleä versioî wå werå runninç makinç  iô 
+impossiblå    tï   modifù   ouò   Instalì   packagå   foò   theiò 
+implementation.
+

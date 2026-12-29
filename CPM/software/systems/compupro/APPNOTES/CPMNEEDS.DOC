@@ -1,0 +1,134 @@
+                              MEMO
+
+
+TO:       Howard 
+          Frank
+
+FROM:     Bob Groppo
+
+
+RE:       CP/M CBIOS for the new Decision 1
+
+
+DATE:     4/19/83
+
+
+
+
+Thå followinç ² configurationó wilì bå requireä foò thå Decsioî ± 
+in the ne÷ configuration:
+
+
+64K CP/M Version 2.2 Cbios revision E.31          1 of 2
+BOOT:   A,D: DJ/DMA 5"  B,C: HD/DMA M10  E,F: DJ/DMA 8"
+MOVCPM10: A,B: HD/DMA M10  C,D: DJ/DMA 5"  E,F: DJ/DMA 8"
+Multio 9600 Console;   1200 (CTS) List;  Centronics Punch
+                     ==>> BOOT DISKETTE <<==
+
+64K CP/M Version 2.2 Cbios revision E.31          1 of 2
+BOOT:   A,D: DJ/DMA 5"  B,C: HD/DMA M16  E,F: DJ/DMA 8"
+MOVCPM10: A,B: HD/DMA M16  C,D: DJ/DMA 5"  E,F: DJ/DMA 8"
+Multio 9600 Console;  1200 (CTS) List;  Centronics Punch
+                     ==>> BOOT DISKETTE <<==
+
+
+The "Boot" disk should have only the following files:
+
+PIP.COM        STAT.COM       SYSGEN.COM          MOVCPM.COM
+MOVCPM10.COM   FORMATMW.COM   FORMATDJ.COM        BAUD.COM
+DDT.COM        CHECK.COM      MBASIC.COM          BAUD.DOC
+FILES.DOC      FORMATMW.DOC   FORMATDJ.DOC        AUTO.COM
+
+
+Alì listingó (.ASM© anä rarelù useä fileó shoulä bå oî Disë ²  oæ 
+2®   Thió  wilì  makå installinç thå softwarå ontï thå harä  disë 
+much simpler.
+
+Wå shoulä alsï supplù á CENTRONICÓ driveò foò thå PUNCÈ devicå tï 
+gï alonç witè thå adapteò boarä whicè shoulä looë likå this:
+.paŠ;********************************************************
+;*  Centronics print routine.			        *
+;*  11/12/82  BJG					*
+;********************************************************
+
+BASE	EQU	48H
+GROUP	EQU	BASE + 7
+CLOCK	EQU	BASE + 2
+STROBE	EQU	BASE 
+DATA	EQU	BASE + 1 
+STATUS  EQU	BASE
+BUSY	EQU	20H		;PRINTER BUSY FLAG
+
+
+; MULT I/O PRINTER RESTORE SUBROUTINE (VIA GROUP PORT)
+; EXECUTE ONCE AT SYSTEM COLD BOOT
+
+
+MRESTR:	MVI A,0H
+	OUT GROUP
+	MVI A,0C0H
+	OUT STROBE		;TURN DATA STROBE OFF
+	MVI A,30H
+	OUT GROUP		;TURN RESTORE ON
+	MVI A,20H		;TURN RESTORE OFF
+	OUT GROUP
+
+;  WB I/O PRINTER RESTORE ROUTINE 	
+;  EXECUTE ONCE AT SYSTEM COLD BOOT
+
+WRESTR: MVI A,0FFH
+	OUT 48H			;TURN STROBES OFF
+	MVI A,0C0H
+	OUT CLOCK		;TURN ON DRIVERS
+	MVI A,07FH		;SEND RESTORE
+	OUT STROBE
+	MVI A,0FFH
+	OUT STROBE	
+
+
+;  ENTER ROUTINE WITH CHARACTER TO PRINT IN "C"
+;  CP/M LST PRINT ROUTINE
+
+PRINT:	IN STATUS		;CHECK IF PRINTER READY
+	ANI BUSY
+	JZ PRINT		;LOOP TILL READY
+
+.paŠMCHECK: IN 049H			;READ MOTHERBOARD SWITCH
+	CPI 0FFH		;FF MEANS MULT I/O
+	JZ PMULT
+
+	MOV A,C
+	OUT DATA		;DATA VALID
+	MVI A,0BFH		;STROBE LOW
+	OUT STROBE
+	XTHL			;STALL 10 uS
+	XTHL			
+	MVI A,0FFH		;STROBE HIGH	
+	OUT STROBE
+	RET
+
+PMULT:  MOV A,C
+	OUT STROBE
+	MVI A,0BFH		;STROBE LOW
+	OUT DATA
+	XTHL			;STALL 10 uS
+	XTHL			
+	MVI A,0FFH		;STROBE HIGH	
+	OUT DATA
+	RET
+
+
+	END
+
+
+
+Wå shoulä alsï supplù á simplå utilitù tï swað thå PUNCÈ and LISÔ 
+devicå  betweeî  thå seriaì porô anä centronicó porô tï  makå  iô 
+easier on the customer when he runs the application packages.
+
+Iæ  wå  haä aî AUTO.COí commanä likå iî thå  Micrï  Decision¬  wå 
+coulä  executå thå abovå prograí oî poweò uð tï seô whicè  device
+will normally be the LIST device.
+
+Wå  neeä thå abovå softwarå completeä bù NCÃ foò releaså witè thå 
+new computer.  The new documentation relies on these changes.

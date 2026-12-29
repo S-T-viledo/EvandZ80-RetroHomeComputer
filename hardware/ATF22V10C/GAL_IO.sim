@@ -1,0 +1,108 @@
+%SIGNAL
+PIN   8 =  A0 
+PIN   7 =  A1 
+PIN   6 =  A2 
+PIN   5 =  A3 
+PIN   4 =  A4 
+PIN   3 =  A5 
+PIN   2 =  A6 
+PIN   1 =  A7 
+PIN  17 =  CF_CS0_N 
+PIN  18 =  CF_CS1_N 
+PIN  16 =  CTC_CE_N 
+PIN  19 =  EXT_CS_N 
+PIN  22 =  IORD_N 
+PIN  13 =  IORQ_N 
+PIN  21 =  IOWR_N 
+PIN   9 =  M1_N 
+PIN  15 =  PIO_CE_N 
+PIN  20 =  RAM_BANK 
+PIN  11 =  RD_N 
+PIN  14 =  SIO_CE_N 
+PIN  10 =  WR_N 
+%END
+
+%FIELD
+%END
+
+%EQUATION
+CF_CS0_N =>
+    !A3 & A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+CF_CS0_SEL =>
+    !A3 & A4 & !A5 & !A6 & !A7
+
+CF_CS1_N =>
+    A3 & A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+CF_CS1_SEL =>
+    A3 & A4 & !A5 & !A6 & !A7
+
+CTC_CE_N =>
+    !A2 & A3 & !A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+CTC_SEL =>
+    !A2 & A3 & !A4 & !A5 & !A6 & !A7
+
+EXT_CS_N =>
+    A6 & !A7 & !IORQ_N & M1_N
+
+EXT_SEL =>
+    A6 & !A7
+
+IORD_N =>
+    IORQ_N
+  # RD_N
+  # !M1_N
+
+IOWR_N =>
+    IORQ_N
+  # WR_N
+  # !M1_N
+
+IO_CYCLE =>
+    !IORQ_N & M1_N
+
+PIO_CE_N =>
+    A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+PIO_SEL =>
+    A2 & !A3 & !A4 & !A5 & !A6 & !A7
+
+RAM_BANK =>
+    0 
+
+SIO_CE_N =>
+    !A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+SIO_SEL =>
+    !A2 & !A3 & !A4 & !A5 & !A6 & !A7
+
+CF_CS0_N.oe  =>
+    1 
+
+CF_CS1_N.oe  =>
+    1 
+
+CTC_CE_N.oe  =>
+    1 
+
+EXT_CS_N.oe  =>
+    1 
+
+IORD_N.oe  =>
+    1 
+
+IOWR_N.oe  =>
+    1 
+
+PIO_CE_N.oe  =>
+    1 
+
+RAM_BANK.oe  =>
+    1 
+
+SIO_CE_N.oe  =>
+    1 
+
+%END

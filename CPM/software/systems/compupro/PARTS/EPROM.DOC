@@ -1,0 +1,56 @@
+                              MEMO
+
+
+TO:  Gene / Purchasing
+     Mike / Production - Test
+     Rebe / Final Assembly
+     Herb / Production
+     Howard / Engineering
+     John Z. / Engineering
+     Customer Service
+     Inventory Control
+     Documentation
+
+
+FROM:  Bob Groppo / Engineering
+
+
+DATE:  3/24/83
+
+
+RE:  RAM and EPROM specifications
+
+
+
+Iô  haó comå tï mù attentioî thaô somå Motorolá 271¶ EPROMó  witè 
+45° nó accesó timeó havå entereä intï ouò productioî area®  Iô ió 
+likelù  thaô  somå  oæ  theså  ICó havå  beeî  shippeä  iî  Micrï 
+Decisionó anä MPZ8° boards®  Alì theså chipó arå tï collecteä anä 
+removed from production as soon as possible.
+
+Iî  ordeò  tï  cleaò uğ futurå problemó witè  slo÷  EPROMó  É  aí 
+changinç  thå  EPROÍ foò thå MPZ8° froí á 271¶ tï á  2732A®   Thå 
+followinç  lisô specifieó thå EPROÍ anä RAÍ requirementó foò  thå 
+DJ/DMA and the MPZ80 boards:
+
+
+Board     Location       Generic type        Maximum Access time
+
+MPZ80      17C             2732A                  250 ns
+MPZ80      13C, 14C        2114                   250 ns
+
+DJ/DMA     16A             2732A-2                200 ns
+DJ/DMA     15B, 16B        2114                   200 ns
+
+Pleaså  updatå bilì oæ materialó anä inventorù systeí tï  reflecô 
+theså  changes®   Thå MPZ8° formerlù useä á 271¶ EPROÍ buô  É  aí 
+changinç  thió  tï á 2732Á EPROÍ duå tï scarcitù oæ 25°  nó  271¶ 
+typå EPROMs®   2732Á MPZ8° masteró wilì bå provideä tï productioî 
+to accommodate this change.
+
+Customeò  Servicå shoulä takå notå aó thå slo÷ EPROMó wilì  causå 
+intermittanô problemó iî thå fielä witè botè Decisioî ± anä Micrï 
+Decision computers.
+
+Š
+

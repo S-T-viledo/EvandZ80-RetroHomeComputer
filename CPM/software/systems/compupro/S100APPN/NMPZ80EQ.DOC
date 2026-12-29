@@ -1,0 +1,77 @@
+
+
+              P I N    A S S I G N M E N T S
+
+1.  /MEMRQ   ( I0 )           20.  VCC
+2.  /IORQ    ( I1 )           19.  OUT    ( B9 )
+3.  /RDSTB   ( I2 )           18.  INP    ( B8 )
+4.  NULLBUS  ( I3 )           17.  INTA   ( B7 )
+5.  /REFRESH ( I4 )           16.  /WO    ( B6 )
+6.  /M1      ( I5 )           15.  /BEGIN ( B5 )
+7.   02      ( I6 )           14.  INST   ( B4 )
+8.   S0      ( I7 )           13.  MEMR   ( B3 )
+9.   S1      ( BI0 )          12.  ENINT  ( B2 )
+10. GND                       11.  /WM1   ( B1 )
+
+
+
+                 E Q U A T I O N S
+
+
+SMEMR     =         / /MEMRQ  *  / /RDSTB   *   / NULLBUS
+
+
+INST      =         / /MEMRQ  *   / /M1     *   / NULLBUS     
+
+
+BEGIN     =         / /MEMRQ  *  / /RDSTB                 ( MEMORY READ )
+               +    / /MEMRQ  *    /RDSTB  *   /REFRESH   *   / INTA  *   / 02
+							  ( MEMORY WRITE )
+               +    / /IORQ   *   / 02                    ( I/O CYCLE )
+               +    / /MEMRQ  *  /REFRESH                 ( MEMORY CYCLE )   
+
+
+/Wœ†      Ω†        Ø /MEMR—  ™  /REFRES»  ™† /RDST¬† *   / NULLBUS 
+               +    Ø /IOR—†  ™† /RDSTB†   *  /M1     *   / NULLBUS
+               
+                    
+INT¡††    Ω†        Ø /M±†    ™†  / /IOR—††*  / NULLBUS           
+               ´†    INT¡†    ™†   Ø INS‘   ™†  ENIN‘†   ™† / NULLBUS
+
+
+ENINT     =           /MEMRQ
+               +    / /RDSTB
+               +      / 02
+	       +    / /REFRESH 	
+ 
+INP       =         / /IORQ   *   / /RDSTB    *   / NULLBUS
+
+
+OUT       =         / /IORQ   *     /RDSTB    *    /M1  *   / NULLBUS
+
+
+/WM1      =          / /M1     *   / /MEMRQ                ( WAIT ON M1 )
+                     Ø /M±     ™   Ø /IOR—                 ® WAI‘ OŒ INTA )
+                     Ø /MEMR—  ™     /REFRES»   *  / S0    ® WAI‘ OŒ MEMORŸ )
+                     Ø /IOR—   ™     Ø S±                  ® WAI‘ ON I/O ) ä		       INTA    *     /RDSTB     *  / /MREQ  *   /REFRESH
+							    ( WAIT ON PUSH FOLLOWING INTA )     
+
+
+
+NOTES ON CURRENT ARTWORK REGARDING 82S153 ADDITION:
+
+1. LIFT PIN 11 OF CHIP TO DISCONNECT ARTWORK TRACE BETWEEN 11 AND 12
+   (PIN 12 IS NOW USED AS AN INTERNAL FEEDBACK ONLY)
+
+2Æ† JUMPE“ /WM± (TERÕ B1¨† PIŒ 11© OUTPU‘ Tœ /M± INPU‘ O∆ 74LS17µ ç
+    OŒ BOARƒ FO“ WAI‘ STATE” INSTEAƒ O∆ CURREN‘ SETUP.
+
+3Æ† REMOV≈ TH≈ 74S1∞ USEƒ Tœ INVER‘ BEGIŒ OU‘ O∆ 82S15≥ ANƒ JUS‘ ç
+    USE THE INVERTED BEGIN INSTEAD.
+
+4Æ†  PROVID≈† FO“ JUMPER” Tœ PIN” ∏ ANƒ π O∆ 82S15≥ Tœ GRONƒ THEÕ ç
+     FO“ TH≈ OPTIONAÃ WAI‘ OŒ MEMORŸ ANƒ I/œ CYCLESÆ†  THES≈ PIN” ç
+     SHOULD BE TIED HIGH THROUGH 4.7k PULLUPS.
+
+
+

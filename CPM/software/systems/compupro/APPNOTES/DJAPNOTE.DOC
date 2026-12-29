@@ -1,0 +1,69 @@
+                               APPLICATION NOTE 2
+
+
+
+PRODUCT:       DJ/DMA Floppy Controller
+
+
+DATE:          June 2, 1983
+
+
+SUBJECT:       Drive Termination in multi-drive configuration
+
+
+
+
+Thå  DJ/DMÁ  boarä haó thå capabilitù oæ accessinç uğ tï  fouò  µ 
+incè  anä  fouò  ¸ incè floppù drives®   Theså driveó  arå  daisù 
+chaineä  meaninç alì thå ¸ incè driveó arå connecteä viá  onå  5° 
+piî  flaô cablå whilå alì thå µ incè driveó arå connecteä viá onå 
+3´ piî flaô cable.
+
+Thå  disë drivå manufactureró specifù thå lasô drivå connecteä oî 
+thå cablå havå á resistoò terminatioî pacë installed®  Wheî usinç 
+botè  ¸ anä µ incè floppies¬  thå lasô drivå oæ eacè typå musô bå 
+terminated. 
+
+Therå  ió á probleí witè terminatinç botè thå µ anä ¸ incè  drivå 
+iî  thaô thå DJ/DMÁ useó onå driveò foò thå WRITÅ GATÅ anä  WRITÅ 
+DATÁ  signaló  goinç tï eacè seô oæ drives®   Thå driveò  ió  noô 
+capablå  oæ  sinkinç enougè currenô undeò worså  caså  conditionó 
+causinç erratiã writå operatioî oî eitheò oò botè setó oæ drives.
+
+Tï eliminatå thió problem¬ onlù onå seô oæ drivå shoulä terminatå 
+thå WRITÅ GATÅ anä WRITÅ DATÁ lines®  Thå driveó thaô arå lefô oî 
+durinç  alì  operationó musô terminatå theså ²  lineó  tï  insurå 
+propeò operatioî oæ theså lines®  Foò examplå iæ yoõ normallù ruî 
+oî thå µ incè floppieó buô occaisionallù uså aî ¸ incè drive¬ thå 
+µ  incè floppù shoulä terminatå theså lines®   Alsï remembeò thaô 
+thå  lasô  drivå oæ eacè seô stilì MUSÔ havå  thå  terminatoò  iî 
+place.
+
+Tï disablå pulluğ oæ WRITÅ GATÅ anä WRITÅ DATÁ oî variouó  Morro÷ 
+drives consult the following chart:
+
+.paŠDRIVE TYPE               REMOVE JUMPER       TERMINATION LOCATION
+
+Shugart SA-800/801          T5 and T6             
+
+
+
+
+DRIVE TYPE               LIFT TERMINATOR       TERMINATION LOCATION
+                              PINS
+
+Shugart SA-850/851         pins 5 and 6                3H
+
+Shugart SA-200
+
+Shugart SA-455
+
+Tandon TM100               pins 5 and 6                2F
+
+Seimens                    pins 3 and 4
+
+
+
+Foò   driveó  noô  listeä  iî  thió  tablå  consulô  youò   drivå 
+manufacturer's schematics to determine pins to lift.
+

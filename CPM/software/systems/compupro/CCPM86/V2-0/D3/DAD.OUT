@@ -1,0 +1,347 @@
+GENerate SYStem image for Concurrent CP/M-86 2.0
+Constructing new CCPM.SYS file
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [A:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [N]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? OSLABEL
+
+Display/Change Operating System Label
+Current message is:
+<null>
+
+Add lines to message.  Terminate by entering only RETURN:
+Concurrent CP/M-86   Version 2.0    4/8/83
+5-12-83 work on serial..
+
+     oslabel        Display/Change Operating System Label
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [A:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [N]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? DESTDRIVE=B:
+   destdrive [B:]   CCPM.SYS Output To (Destination) Drive
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [B:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [N]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? 
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [B:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [N]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? DELETESYS
+   deletesys [Y]    Delete (instead of rename) old CCPM.SYS file
+
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [B:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [Y]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? SYSPARAMS
+
+
+Display/Change System Parameters
+    sysdrive [B:]   System Drive
+    tmpdrive [B:]   Temporary File Drive
+  cmdlogging [N]    Command Day/File Logging at Console
+  compatmode [Y]    CP/M FCB Compatibility Mode
+      memmax [4000] Maximum Memory per Process (paragraphs)
+     openmax [20]   Open Files per Process Maximum
+     lockmax [20]   Locked Records per Process Maximum
+
+     osstart [1008] Starting Paragraph of Operating System
+  nopenfiles [  40] Number of Open File and Locked Record Entries
+     npdescs [14]   Number of Process Descriptors
+       nqcbs [20]   Number of Queue Control Blocks
+    qbufsize [ 400] Queue Buffer Total Size in bytes
+Changes? sysdrive=A: tmpdrive=A: cmdlogging=on osstart=1008
+    sysdrive [A:]   System Drive
+    tmpdrive [A:]   Temporary File Drive
+  cmdlogging [Y]    Command Day/File Logging at Console
+     osstart [1008] Starting Paragraph of Operating System
+
+
+Display/Change System Parameters
+    sysdrive [A:]   System Drive
+    tmpdrive [A:]   Temporary File Drive
+  cmdlogging [Y]    Command Day/File Logging at Console
+  compatmode [Y]    CP/M FCB Compatibility Mode
+      memmax [4000] Maximum Memory per Process (paragraphs)
+     openmax [20]   Open Files per Process Maximum
+     lockmax [20]   Locked Records per Process Maximum
+
+     osstart [1008] Starting Paragraph of Operating System
+  nopenfiles [  40] Number of Open File and Locked Record Entries
+     npdescs [14]   Number of Process Descriptors
+       nqcbs [20]   Number of Queue Control Blocks
+    qbufsize [ 400] Queue Buffer Total Size in bytes
+Changes? 
+   sysparams        Display/Change System Parameters
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [B:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [Y]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? 
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [B:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [Y]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? MEMORY
+
+
+          Addresses          Partitions    (in paragraphs)
+ #      Start    Last       Size      Qty 
+ 1.      400h    6000h       400h     17h 
+
+
+Display/Change Memory Allocation Partitions
+         add        ADD Memory Partition(s)
+      delete        DELETE Memory Partition(s)
+Changes? delete=* 
+      delete        DELETE Memory Partition(s)
+
+
+          Addresses          Partitions    (in paragraphs)
+ #      Start    Last       Size      Qty 
+
+
+Display/Change Memory Allocation Partitions
+         add        ADD Memory Partition(s)
+      delete        DELETE Memory Partition(s)
+Changes? add=40,3000,100
+         add        ADD Memory Partition(s)
+
+
+          Addresses          Partitions    (in paragraphs)
+ #      Start    Last       Size      Qty 
+ 1.       40h    3000h       100h     2Fh 
+
+
+Display/Change Memory Allocation Partitions
+         add        ADD Memory Partition(s)
+      delete        DELETE Memory Partition(s)
+Changes? 
+      memory        Display/Change Memory Allocation Partitions
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [B:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [Y]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? DISKBUFFERS
+Display/Change Disk Buffer Allocation
+
+	*** Disk Buffering Information ***
+      Dir  Max/Proc   Data Max/Proc   Hash   Specified
+Drv   Bufs Dir Bufs   Bufs Dat Bufs   -ing   Buf Pgphs
+===   ==== ========   ==== ========   ====   =========
+ A:    ??     0        ??     0        yes     ??      
+ B:    ??     0        ??     0        yes     ??      
+ C:    ??     0        ??     0        yes     ??      
+ D:    ??     0        ??     0        yes     ??      
+ E:    ??     0        ??     0        yes     ??      
+ M:    ??     0       fixed            fixed   ??      
+Total paragraphs allocated to buffers: 0
+Drive (<CR> to exit) ? A:
+Number of directory buffers, or drive to share with ? 8
+Maximum directory buffers per process [8]? 4
+Number of data buffers, or drive to share with ? 4
+Maximum data buffers per process [4]? 2
+Hashing [yes] ? hashing
+Display/Change Disk Buffer Allocation
+
+	*** Disk Buffering Information ***
+      Dir  Max/Proc   Data Max/Proc   Hash   Specified
+Drv   Bufs Dir Bufs   Bufs Dat Bufs   -ing   Buf Pgphs
+===   ==== ========   ==== ========   ====   =========
+ A:     8     4         4     2        yes      340   
+ B:    ??     0        ??     0        yes     ??      
+ C:    ??     0        ??     0        yes     ??      
+ D:    ??     0        ??     0        yes     ??      
+ E:    ??     0        ??     0        yes     ??      
+ M:    ??     0       fixed            fixed   ??      
+Total paragraphs allocated to buffers: 340
+Drive (<CR> to exit) ? *:		;for all remaining drive questions
+Number of directory buffers, or drive to share with ? A:		;share dir bufs with A:
+Number of data buffers, or drive to share with ? A:		;share data bufs with A:
+Hashing [yes] ? hashing		;hashing all around
+Display/Change Disk Buffer Allocation
+
+	*** Disk Buffering Information ***
+      Dir  Max/Proc   Data Max/Proc   Hash   Specified
+Drv   Bufs Dir Bufs   Bufs Dat Bufs   -ing   Buf Pgphs
+===   ==== ========   ==== ========   ====   =========
+ A:     8     4         4     2        yes      340   
+ B:   shares A:       shares A:        yes       40   
+ C:   shares A:       shares A:        yes      100   
+ D:   shares A:       shares A:        yes      100   
+ E:   shares A:       shares A:        yes      100   
+ M:   shares A:       fixed            fixed      0   
+Total paragraphs allocated to buffers: 680
+Drive (<CR> to exit) ? 
+ diskbuffers        Display/Change Disk Buffer Allocation
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [B:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [Y]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? RSPS
+
+RSPs to be included are:
+       VOUT.RSP        TMP.RSP        PIN.RSP        DIR.RSP
+      CLOCK.RSP      ABORT.RSP
+
+
+Display/Change RSP list
+
+     include        Include RSPs
+     exclude        Exclude RSPs
+Changes? 
+        rsps        Display/Change RSP list
+
+
+
+*** Concurrent CP/M-86 2.0 GENCCPM Main Menu ***
+        help        GENCCPM Help
+     verbose [Y]    More Verbose GENCCPM Messages
+   destdrive [B:]   CCPM.SYS Output To (Destination) Drive
+   deletesys [Y]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memory        Display/Change Memory Allocation Partitions
+ diskbuffers        Display/Change Disk Buffer Allocation
+     oslabel        Display/Change Operating System Label
+        rsps        Display/Change RSP list
+
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Changes? GENSYS
+      gensys        I'm finished changing things, go GEN a SYStem
+
+Generating new SYS file
+Generating tables
+Appending RSPs to system file
+Doing fixups
+SYS image load map:
+        Code starts at 1008
+        Data starts at 1648
+       Tables start at 1C1F
+         RSPs start at 20BC
+ XIOS buffers start at 248F
+          End of OS at 290F
+Trimming memory partitions. New list:
+
+          Addresses          Partitions    (in paragraphs)
+ #      Start    Last       Size      Qty 
+ 1.       40h    1007h       100h      Fh 
+ 2.     2940h    3000h       100h      6h 
+Wrapping up
+Y]    Delete (instead of rename) old CCPM.SYS file
+
+   sysparams        Display/Change System Parameters
+      memor

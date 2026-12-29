@@ -1,0 +1,39 @@
+Name     GAL_IO;
+PartNo   ATF22V10C-U19;
+Date     2026-08-11;
+Revision 03;
+Designer Evander;
+Company  Personal;
+Assembly Z80 mainboard;
+Location U19;
+Device   g22v10;
+
+ORDER:
+  A7, A6, A5, A4, A3, A2, A1, A0, %2, M1_N, WR_N, RD_N, IORQ_N, %4,
+  SIO_CE_N, PIO_CE_N, CTC_CE_N, CF_CS0_N, CF_CS1_N, EXT_CS_N, RAM_BANK, IOWR_N, IORD_N;
+
+VECTORS:
+$msg "00h read: SIO and IORD only";
+ 00000000  1 1 0 0    L H H H H H L H L
+$msg "04h write: PIO and IOWR only";
+ 00000100  1 0 1 0    H L H H H H L L H
+$msg "08h read: CTC";
+ 00001000  1 1 0 0    H H L H H H L H L
+$msg "10h read: CF CS0";
+ 00010000  1 1 0 0    H H H L H H L H L
+$msg "18h read: CF CS1";
+ 00011000  1 1 0 0    H H H H L H L H L
+$msg "20h reserved: no peripheral CE; RAM_BANK remains low";
+ 00100000  1 1 0 0    H H H H H H L H L
+$msg "40h write: EXT; RAM_BANK remains low";
+ 01000000  1 0 1 0    H H H H H L L L H
+$msg "0Ch reserved: no CE, IORD asserted";
+ 00001100  1 1 0 0    H H H H H H L H L
+$msg "80h reserved: no CE, IORD asserted";
+ 10000000  1 1 0 0    H H H H H H L H L
+$msg "F0h boot-control window: GAL_IO selects no device, IOWR asserted";
+ 11110000  1 0 1 0    H H H H H H L L H
+$msg "Interrupt acknowledge: no peripheral CE and no I/O strobe";
+ 00000000  0 1 1 0    H H H H H H L H H
+$msg "IORQ inactive: no peripheral CE and no I/O strobe";
+ 00000000  1 1 0 1    H H H H H H L H H

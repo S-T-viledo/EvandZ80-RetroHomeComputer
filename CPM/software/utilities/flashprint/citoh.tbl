@@ -1,0 +1,168 @@
+**********************************************************************
+*		                                                     *
+*		FLASHPRINT!! TABLE FOR CITOH 8510B	             *           
+*               FLASHPRINT!! IS COPYRIGHT 1984 JAMES TUCKER          *
+*							             *
+**********************************************************************
+
+* FLASHKEY!! ENTRIES FOLLOW
+
+* ALWAYS INCLUDE THE ^ CHAR AND KEY IT TWICE TO REALLY GET ONE
+K '^ '^
+
+* ^F DISPLAYS CURRENT VERSION OF FLASHPRINT!! TABLE ON SCREEN
+
+K 'F	'F'L'A'S'H'.'O'V'R' 'C'O'N'F'I'G'U'R'E'D\
+	' 'F'O'R' 'C'I'T'O'H ^M
+
+* ^ FOLLOWED BY CARRIAGE RETURN DOES 10 OF THEM 
+
+K ^M	13 13 13 13 13 13 13 13 13 13
+
+**********************************************************************
+
+* COMMAND TABLE ENTRIES FOLLOW
+
+C 'I	27 '[		* @I = incremental print
+C 'i	27 ']		* @i = logic print
+C 'L	27 ']		* @L = logic print
+C 'l	27 ']		* @l = logic print
+C 'P	27 'P		* @P = proportional
+C 'p	27 'N		* @p = normal print (unproportional)
+C 'N	27 'N		* @N = normal print
+C 'n	27 'N		* @n = normal print
+C 'E	27 'E		* @E = elite print
+C 'e	27 'N		* @e = normal print (unelite)
+C 'C	27 'Q		* @C = compressed print
+C 'c	27 'N		* @c = normal print (uncompressed)
+C 'F	27 'f		* @F = forward line spacing
+C 'R	27 'r		* @R = reverse spacing
+C 'r	27 'f		* @r = forward spacing (cancel reverse)
+C 'B	27 '!		* @B = bold print
+C 'b	27 '"		* @b = unbold print
+C 'U	27 'X		* @U = underline
+C 'u	27 'Y		* @u = not underline
+C 'A	27 '$		* @A = ascii characters
+C 'a	27 '$		* @a = ascii characters
+C 'H	27 '&		* @H = greek (Helenic) characters
+C 'h	27 '$		* @h = ascii characters
+C 'G	27 '#		* @G = graphic characters
+C 'g	27 '$		* @g = ascii characters
+C 'W	0eh		* @W = wide characters
+C 'w	0fh		* @w = unwide characters
+
+* @M/@m SETS/RESETS CITOH MARGIN TO 8 AND ZERO. USING THIS IS BETTER
+* THAN WS .PO AS MARGIN IS A CONSTANT WIDTH REGARDLESS OF WIDTH OF
+* CURRENT CHARACTERS OR UNDERLINING.
+
+C 'M	27 'L'0'0'8	; @M = 8 character margin
+C 'm	27 'L'0'0'0	; @m = no margin
+
+* THESE ENTRIES ALLOW COMMAND CHARS TO PRINT
+
+C '@	'@		; @@ prints @
+C '#	'#		; @# prints #
+
+* LINE SPACE = Tnn/144 LINES PER INCH. AS CONFIGURED @n WILL SPACE
+* n LINES PER INCH. @0 SHOULD BE USED FOR GRAPHICS WHERE THE
+* TOP AND BOTTOM OF EACH LINE SHOULD TOUCH.
+
+C '0	27 'T'1'4		; @0 = line spacing for graphics
+C '1	27 'T'9'9		; @1 = maximum  99/144 spacing
+C '2	27 'T'7'2
+C '3	27 'T'4'8
+C '4	27 'T'3'6
+C '5	27 'T'2'9
+C '6	27 'A
+C '7	27 'T'2'0
+C '8	27 'B
+C '9	27 'T'1'6
+
+**********************************************************************
+
+* TRANSLATION TABLE CHARACTERS. ALL CHARACTERS BETWEEN @[ and ]
+* NOTE: ECH (AN 8-BIT CODE) WILL NOT WORK IF YOU CHOSE TO TURN ON
+* GRAPHICS WITH SWITCH 2-6 IN THE 7-BIT POSITION ON OUR CITOH.
+
+T '+	ECH		* + prints a blob		
+
+* % PRINTS A CAR FACING RIGHT
+
+T '%	27 'S'0'0'3'5\
+	40H 70H 78H 78H f8H fcH feH f3H f1H\
+	71H 71H 71H 71H 71H\
+	71H 7fH 7fH 71H 71H 71H 71H 71H 71H\
+	73H 76H 7cH f8H f8H f8H f8H f8H f8H\
+	78H 70H 20H
+
+* & PRINTS A BOAT FACING RIGHT
+
+T '&	27 'S'0'0'3'5\
+	00H 0EH 76H 76H 06H 0EH\
+	1EH 38H 78H 78H 78H 78H 78H 78H 79H 79H 79H 7FH 7FH\
+	79H 79H 79H 79H 79H 79H 7BH 7EH 7CH\
+	78H 38H 38H 18H 18H 08H 08H
+
+* AN ASTERISK IN TRANSLATIONS PRINTS A SOLID SQUARE
+
+T '*	27 'S'0'0'0'8	255,255,255,255,255,255,255,255
+
+**********************************************************************
+
+* BIT IMAGE TABLE. CHARS BETWEEN @( and )
+
+B 32	32		* PRINT A SPACE FOR A SPACE
+B 'a	27 'S'0'0'0'8	128,128,128,128,128,128,128,128
+B 'b	27 'S'0'0'0'8	192,192,192,192,192,192,192,192
+B 'c	27 'S'0'0'0'8	224,224,224,224,224,224,224,224
+B 'd	27 'S'0'0'0'8	240,240,240,240,240,240,240,240
+B 'e	27 'S'0'0'0'8	248,248,248,248,248,248,248,248
+B 'f	27 'S'0'0'0'8	252,252,252,252,252,252,252,252
+B 'g	27 'S'0'0'0'8	254,254,254,254,254,254,254,254
+B 'h	27 'S'0'0'0'8	255,255,255,255,255,255,255,255
+B 'i	27 'S'0'0'0'8	127,127,127,127,127,127,127,127
+B 'j	27 'S'0'0'0'8	063,063,063,063,063,063,063,063
+B 'k	27 'S'0'0'0'8	031,031,031,031,031,031,031,031
+B 'l	27 'S'0'0'0'8	015,015,015,015,015,015,015,015
+B 'm	27 'S'0'0'0'8	007,007,007,007,007,007,007,007
+B 'n	27 'S'0'0'0'8	003,003,003,003,003,003,003,003
+B 'o	27 'S'0'0'0'8	001,001,001,001,001,001,001,001
+B 'p	27 'S'0'0'0'8	255,000,000,000,000,000,000,000
+B 'q	27 'S'0'0'0'8	255,255,000,000,000,000,000,000
+B 'r	27 'S'0'0'0'8	255,255,255,000,000,000,000,000
+B 's	27 'S'0'0'0'8	255,255,255,255,000,000,000,000
+B 't	27 'S'0'0'0'8	255,255,255,255,255,000,000,000
+B 'u	27 'S'0'0'0'8	255,255,255,255,255,255,000,000
+B 'v	27 'S'0'0'0'8	255,255,255,255,255,255,255,000
+B 'w	27 'S'0'0'0'8	255,255,255,255,255,255,255,255
+B 'x	27 'S'0'0'0'8	000,255,255,255,255,255,255,255
+B 'y	27 'S'0'0'0'8	000,000,255,255,255,255,255,255
+B 'z	27 'S'0'0'0'8	000,000,000,255,255,255,255,255
+B 'A	27 'S'0'0'0'8	000,000,000,000,255,255,255,255
+B 'B	27 'S'0'0'0'8	000,000,000,000,000,255,255,255
+B 'C	27 'S'0'0'0'8	000,000,000,000,000,000,255,255
+B 'D	27 'S'0'0'0'8	000,000,000,000,000,000,000,255
+B 'E	27 'S'0'0'0'8	255,254,252,248,240,224,192,128
+B 'F	27 'S'0'0'0'8	255,254,254,252,252,248,248,192
+B 'G	27 'S'0'0'0'8	128,192,224,240,248,252,254,255
+B 'H	27 'S'0'0'0'8	192,240,248,252,252,254,254,255
+B 'I	27 'S'0'0'0'8	255,127,063,031,015,007,003,001
+B 'J	27 'S'0'0'0'8	255,127,127,063,063,031,015,003
+B 'K	27 'S'0'0'0'8	001,003,007,015,031,063,127,255
+B 'L	27 'S'0'0'0'8	003,015,031,063,063,127,127,255
+B 'M	27 'S'0'0'0'8	063,015,007,003,001,001,000,000
+B 'N	27 'S'0'0'0'8	000,000,001,001,003,007,015,063
+B 'O	27 'S'0'0'0'8	252,240,224,192,128,128,000,000
+B 'P	27 'S'0'0'0'8	000,000,128,128,192,224,240,252
+
+B '>	27 'S'0'0'0'8	127,127,062,062,028,028,008,008
+B '<	27 'S'0'0'0'8	008,008,028,028,062,062,127,127
+
+* THE FOLLOWING IS FOR DEMO PURPOSES ONLY
+
+K '?	'P'R'O'O'F' 'T'H'A'T' 'F'L'A'S'H'K'E'Y\
+	' 'F'U'N'C'T'I'O'N'S' 'C'A'N' 'B'E\
+	' 'A'N'Y'W'H'E'R'E' 'I'N' 'Y'O'U'R' 'T'A'B'L'E ^M
+
+* END OF CITOH TABLE
+

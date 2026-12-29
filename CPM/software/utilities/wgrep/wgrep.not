@@ -1,0 +1,61 @@
+WGREP
+=====
+
+Recently I found myself being beamed back into the 80s, making an old CP/M
+computer work again. Soon I was debugging a BIOS and felt the need of having
+a capable find-a-string-in-several-files tool at hand. Of course I stumbled
+over FGREP, which is available on several of the CP/M archives, only to find
+that this version of grep will not allow using wildcards for the files to be
+searched.
+
+A grep without wildcard support is of very rudimentary use only. Searching for
+references to global symbols in multiple files is more than annoying with a
+tool that wants you to type each single file at the command line, therefore I
+sought a way to enhance fgrep - the result is WGREP, where the W stands for
+"wildcard (support)".
+
+Basically, all I did was to recompile FGREP with the latest version of the
+HITECH C compiler, which allows for automatic wildcard expansion of the command
+line, and do some minor adaptions to the use of the argv vector as well as
+enhance the code to remove some compiler warnings. In addition, I added an
+output line telling the file that's being examined. This will be useful
+especially in cases where no matches are found. This output will then tell
+you which set of files has actually been processed.
+
+An example: searching for any references to the string LOGIN in all source
+and library files for my BIOS, I would use the syntax
+
+WGREP LOGIN *.MAC *.LIB
+
+and WGREP would happily search each .MAC and .LIB file within the current drive.
+Each of the (wildcarded) file names can optionally be prefixed with a drive
+letter as well.
+
+
+Some legal stuff...
+
+Citing from the source code of FGREP, this is what the author has to say
+about using the software:
+
+"
+* Copyright 1985:    Ian Ashdown
+*                    byHeart Software
+*                    1089 West 21st Street
+*                    North Vancouver, B.C. V7P 2C6
+*                    Canada
+*
+* This program may be copied for personal, non-commercial use
+* only, provided that the above copyright notice is included inI
+* all copies of the source code.  Copying for any other use
+* without previously obtaining the written permission of the
+* author is prohibited.
+"
+
+I do not claim any rights on my version, it is being offered to the public
+without any changes to the above original disclaimer. If you happen to
+actually make money with such an ancient CP/M tool however, please tell
+me - I would be highly interested in knowing how you achieved that! :-)
+
+Have fun using the tool!
+
+-- Thilo Lauer, May 2022

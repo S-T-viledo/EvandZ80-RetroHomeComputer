@@ -1,0 +1,73 @@
+             The standard Rackmount Decision 1 configurations:
+
+
+
+Floppy Disk       Hard Disk       Boards               Cost        List
+----------------------------------------------------------------------
+
+2 - SA-800          none         1 - DJ/DMA
+                                 1 - MM65K16S
+                                 1 - MPZ80
+                                 1 - MULT I/O
+
+2 - SA-850          none         1 - DJ/DMA
+                                 1 - MM65K16S
+                                 1 - MPZ80
+                                 1 - MULT I/O
+
+1 - SA-800          1 - M5       1 - DJ/DMA
+                                 1 - MM65K16S
+                                 1 - MPZ80
+                                 1 - MULT I/O
+                                 1 - HDC/DMA
+
+1 - SA-850          1 - M5       1 - DJ/DMA
+                                 1 - MM65K16S
+                                 1 - MPZ80
+                                 1 - MULT I/O
+                                 1 - HDC/DMA
+
+1 - SA-800          1 - M16      1 - DJ/DMA
+                                 1 - MM65K16S
+                                 1 - MPZ80
+                                 1 - MULT I/O
+                                 1 - HDC/DMA
+
+1 - SA-850          1 - M16     1 - DJ/DMA
+                                1 - MM65K16S
+                                1 - MPZ80
+                                1 - MULT I/O
+                                1 - HDC/DMA
+
+1 - SA-800          1 - M10     1 - DJ/DMA
+                                1 - MM65K16S
+                                1 - MPZ80
+                                1 - MULT I/O
+                                1 - HDCA3
+
+1 - SA-850          1 - M10     1 - DJ/DMA
+                                1 - MM65K16S
+                                1 - MPZ80
+                                1 - MULT I/O
+                                1 - HDCA3
+.paŠFloppy Disk        Hard Disk     Boards               Cost        List
+----------------------------------------------------------------------
+
+1 - SA-800          1 - M20      1 - DJ/DMA
+                                 1 - MM65K16S
+                                 1 - MPZ80
+                                 1 - MULT I/O
+                                 1 - HDCA3
+
+1 - SA-850          1 - M20      1 - DJ/DMA
+                                 1 - MM65K16S
+                                 1 - MPZ80
+                                 1 - MULT I/O
+                                 1 - HDCA3
+
+
+Bob Groppo
+821214
+
+
+

@@ -1,0 +1,868 @@
+               M5 Winchester Testing
+
+
+
+1.°   Iô  ió  thå  purposå oæ thió documenô tï  detaiì  thå  tesô 
+procedureó  foò  thå  Morro÷ Designó 5.2µ  incè  Winchesteò  Disë 
+products.
+
+
+
+1.1  Initial screen (assembly personel)
+
+     A)  Removå heaä locë mechanisí foò disë drive.
+
+     B)  Instalì  Disë  intï cabineô anä connecô poweò supplù  tï              
+         drive.
+
+     C)  Removå Drivå erroò loç sheeô froí manufactureò anä attatcè 
+         to disk drive or cabinet.
+
+     D)  Remove drive head lock mechanism.
+
+     E)  Applù AÃ poweò tï thå drivå cabineô.
+
+     F)  Afteò abouô 3° secondó drivå headó shoulä theî movå tï 
+         tracë °.
+
+     G)  Connecô á slidå jumpeò betweeî piî 3² anä 3± oî thå 3´ piî 
+         connectoò oî thå drivå backpaneì (aó vieweä froí thå rear¬ 
+         thå seconä piî froí thå righô top-tï bottom)® Reä lighô oî 
+         front panel should now be on. Remove slide jumper.
+
+          
+1.2  Preliminary drive testing. (Assembly personel)
+
+      A) Connecô drivå tï HD-DMÁ controlleò boarä (botè 3´ piî 
+         controì cablå anä 2° piî datá cable)® 
+
+      B) From the CPM prompt "A>" type:
+
+          FORMATMW SEAGATE SIZE 1024 TEST  <CR>
+
+          where <CR> means hit the carriage return key.
+
+      C) Afteò á couplå seconds¬ thå drivå headó shoulä bå movinç 
+         anä thå terminaì wilì saù "FORMATTING"®  Iæ thió doeó noô 
+         occuò thå drivå shoulä bå suspecteä oæ beinç baä anä senô 
+         to tech for varification.
+
+      D) Afteò abouô 3° minutes¬ thå prograí wilì saù "Tesô 
+         Complete¢ anä reporô anù errors®  Writå dowî thå wordó 
+         "PASÓ  ± ¢ anä recorä thå erroró ontï á sheeô alonç witè 
+         thå seriaì numbeò oæ thå drivå anä thå manufactureò  anä 
+         attatcè  iô tï thå fronô oæ thå drive®  Iæ thå drivå haó 
+         morå thaî 1¶ harä erroró iô musô bå rejecteä anä  markeä Š         witè  á REÄ stickeò readinç "EXCESÓ REAÄ ERRORS"®   Thió 
+         alsï  applieó iæ á drivå haó morå thaî ² baä sectoró  oî 
+         onå track.
+
+
+1.3   Extended 24 hour active burn-in (assembly personel)
+
+      A) Thió tesô wilì ruî fouò driveó aô á timå anä requireó thå 
+         drives to be jumpered as follows:
+
+         Removå bluå resistoò packó (1´ piî packagå aô locatioî 6Ã 
+         oò 6Ä dependinç oî thå drivå revisioî level© iî alì driveó 
+         but the # 1 drive.
+
+         Removå configuratioî headeró nexô tï bluå resistoò pacë 
+         (aô eitheò 6Ä oò 6C).
+
+         Inserô configuratioî headeró markeä ± - ´ iî thå 
+         appropriate drives.
+
+         Pluç drivå cableó iî makinç surå drivå £ headeò anä datá 
+         cablå # match (i.e. #1 drive to #1 cable etc.)
+
+      B) From the CP/M prompt  "A>" type:
+
+               SUBMIT FOUR     <CR>
+
+         wherå "<CR>¢ representó thå carriagå returî key®  Thió 
+         test will:
+
+          1® Formaô  eacè  drivå anä tesô foò baä  sectors®  Baä 
+             sectoró  wilì bå writteî intï thå baä sectoò mağ  oî 
+             tracë 0.
+
+          2® Piğ (copy© fileó betweeî floppù anä harä diskó untiì 
+             thå computeò "STOP¢ switcè ió presseä oò untiì aî 
+             erroò occurs®  Iæ aî erroò occuró á techniciaî shoulä 
+             bå consulteä beforå thå systeí ió toucheä whï wilì 
+             intepreô thå severitù oæ thå problem®  Makå á notå oæ 
+             thå erroò messagå anä whicè drivå haó itó fronô paneì 
+             red lamp lit.
+
+      C) Afteò 2´ houró oæ tesô anä nï errors¬  thå computeò STOP             
+         switcè    anä    THEÎ   thå   reseô    switcè    presseä             
+         (thå  ordeò  ió importanô tï avoiä  sectoò  writes  froí              
+         occurring)®  
+
+      D)  From CP/M type:
+
+               SHIP      <CR>
+
+          Thå prograí wilì puô alì thå headó oæ alì thå driveó tï 
+          their shipping zone.
+          
+Š      E© Thå  driveó  maù bå powereä ofæ aô  thió   point®  Thå 
+         resistoò  terminatoró anä thå drivå selecô  headeró  re
+         moveä  iî parô Á oæ sectioî 1.³ shoulä no÷ bå  reinstal
+         led.
+
+
+
+
+1.4  Passive oven burn-in (assembly personel)
+
+      A) Puô driveó intï burn-iî oveî witè jumperó inserteä iî     
+         3´ piî connectoò oî reaò paneì aó iî steğ Ç oæ sectioî 
+         1.1®  AÃ poweò corä tï bå shippeä witè uniô shoulä bå  
+         useä anä poweò applieä whilå iî thå oveî anä thå driveó 
+         shoulä remaiî cyclinç iî thå oveî foò 2´ hours.
+
+      B) Removå drivå froí oveî anä selecô controlleò anä cableó 
+         whicè  thå  drivå ió tï bå shippeä with®   Removå  slidå 
+         jumpeò  installeä intï thå 3´ piî sockeô prioò  tï  burî 
+         in.
+
+      C) Witè thå poweò tï thå computeò off¬ pluç iî thå HD-DMÁ 
+         controlleò intï thå buó witè thå cableó attatcheä botè tï 
+         thå controlleò anä thå drive® Poweò thå drivå anä thå 
+         computer on.
+
+
+
+1.5  Post burn-in test (technician)
+
+      A) Brinç uğ CP/Í oî thå systeí anä theî geô intï DÕ (thå CPÍ 
+         disk utility program).
+
+      B) Type:
+
+               CHECK     <CR>
+
+          Thå prograí wilì prompô foò drivå typå anä sectoò size®  
+          Thå  Mµ  optioî  shoulä  bå  selecteä  witè  102´  bytå 
+          sectors® Thå prograí wilì no÷ reaä  alì sectoró oî  thå 
+          drive® Iæ therå arå anù errors¬ thå prograí wilì report
+          theí anä thå drivå shoulä bå labeleä witè  whaô sectoró 
+          arå  baä  anä theî re-tested®  Thå drivå wilì   restorå 
+          wheî alì sectoró arå reaä and return to CPM.
+
+      C)  After returning to CP/M, type:
+
+               FORMATMW SEAGATE SIZE 1024 TEST    <CR>
+
+          Afteò abouô 3° minutes¬ thå prograí wilì returî tï CP/Í 
+          anä  reporô  anù baä sectoró oî thå  disk®   Writå  thå 
+          wordó  "PASÓ  2¢ anä anù erroò messageó ontï thå  erroò 
+          loç papeò attatcheä tï thå drive.
+
+      D)  From CPM type:Š
+               SHIP      <CR>
+
+          The drive heads will now be ready to lock for shipping.
+
+
+
+
+PEOPLE TIME:
+
+     Installation & check:              30 minutes
+     
+     Preliminary formatting:            30 minutes       
+
+     Burn-in oven operation:            30 minutes
+
+     Post burn in read test:            10 minutes
+     
+     Post burn-in format:               30 minutes
+
+     Pre-shipment prep:                 10 minutes      
+
+
+Total time / drive:                     2 hours and 20 minutes
+
+
+
+
+
+MINIMUM EQUIPMENT FOR 4 DRIVES / DAY:
+
+1    -    4MHZ Z80 system with single floppy & 64K ram
+          with HD-DMA for prelminary formatting.
+
+1    -    4Mhz Z80 system with single floppy & 64K ram
+          with HD-DMA for active burn in (4 drive test)
+
+1    -    4Mhz Z80 system with single floppy and 64K ram
+          for final formatting.
+
+
+MINIMUM EQUIPMENT FOR 8 DRIVES / DAY:
+
+1    -    4MHZ Z80 system with single floppy & 64K ram
+          with HD-DMA for prelminary formatting.
+
+2    -    4Mhz Z80 system with single floppy & 64K ram
+          with HD-DMA for active burn in (4 drive test)
+
+1    -    4Mhz Z80 system with single floppy and 64K ram
+          for final formatting.
+
+
+
+Š
+
+
+
+               HDC/DMA Controller Screening
+
+
+2.°   Iô ió thå purposå oæ thió section  tï describå thå  methodó 
+      oæ  screeninç thå HDC/DMÁ controlleò foò production®   Thió 
+      screeninç  procesó wilì bå performeä bù  assemblù  personeì 
+      who are competent with a volt/ohmeter.
+
+2.1   Preliminary Check - power supply short test
+     
+     ON COMPONENT SIDE OF PC BOARD
+
+       A®    Measurå  betweeî S-10° edgå connectoò oî HDC/DMÁ  (thå 
+             connectoò  witè  golä contactó aô bottoí oæ PÃ  board© 
+             piî  ± anä 5° (± ió thå leftmosô contact¬  5°  ió  thå 
+             rightmosô  contact®   Therå shoulä bå nï lesó thaî 50° 
+             ohms of resistance.
+
+
+     ON SOLDER SIDE OF PC BOARD
+
+       B®    Measurå betweeî pinó 5± anä 10° (agaiî thå  outermosô 
+             contacts®   Therå  shoulä bå nï lesó thaî 50° ohmó  oæ 
+             resistance.
+
+       C®    Measurå  betweeî piî 5² anä 100®   Therå shoulä bå nï 
+             less than 500 ohms resistance.
+
+
+     Iæ anù oæ thå abovå testó fail¬ dï noô pluç thå boarä intï á 
+     system until a tech has had a chance to examine the board.
+
+
+2.2  Function Test  -    Go / No Go
+
+       A.    Hardware  Requirements
+
+             The following is required for the Function Test:
+
+
+               1    -    S100 Chassis and power supply
+
+               1    -    MPZ80 CPU board with MON3.73M EPROM
+
+               1    -    24K minimum memory card
+
+               1    -    Mult I/O or Wunderbus I/O
+
+               1    -    CRT Terminal
+
+               1    -    M5 Hard Disk (formatted)Š       
+               ±     -   Seô  oæ  HDC/DMÁ  Controlleò  cableó  markeä 
+                         "HDC/DMÁ CONTROLLER TESÔ ONLY"
+     
+
+
+     The Switches on the MPZ80 CPU card should be set as follows:
+
+                    S1   -    ON
+                    S2   -    ON
+                    S3   -    ON
+                    S4   -    ON
+                    S5   -    OFF
+                    S6   -    ON
+                    S7   -    ON
+                    S8   -    ON
+
+       B. Procedures
+
+          1) Plug board into S100 bus with power off.
+
+          2) Turn AC power switch on.
+
+          3) Press the RESET button on the computer.
+
+          4© Waiô foò messagå oî terminal®  Iæ nï messagå appearó 
+             oî  terminaì afteò 3° seconds¬  turî poweò  ofæ  anä 
+             removå board®  Marë boarä witè REÄ STICKEÒ anä write 
+             thå words: "NÏ  MESSAGE"  on the red sticker.
+
+             Iæ  messagå aô terminaì readó ¢ H040° "¬  theî  marë 
+             thå  boarä  witè á REÄ STICKEÒ witè thå  wordó  "BAÄ 
+             CMD CHANNEL" written on it.
+
+             Iæ  thå  messagå  readó H060° oî it¬  theî  pluç  iî 
+             cableó tï drivå anä hiô reseô again®   Iæ thå  H060° 
+             messagå continues¬ marë thå boarä witè á REÄ STICKEÒ 
+             with the words "BAD SEEKS" written on it.
+     
+             Iæ   thå  messagå  readó  H000°  oò  FFFÆ  marë  thå 
+             controlleò witè á  GREEÎ STICKEÒ witè nï writinç  oî 
+             it®   Thå controlleò ió no÷ readù tï havå thå  POTÓ 
+             adjusteä bù thå tesô department.
+
+
+       C®   Separatå  thå boardó witè GREEÎ froí thå boardó  witè 
+            RED stickers.
+
+
+
+
+
+
+
+Š               HDC/DMA PRE-BURN-IN TESTS
+
+                  (Tech Department) 
+
+
+3.°   Iô  ió  thå purposå oæ thió section tï  detaiì  thå  stepó 
+      required to verify an HDC/DMA as being good.
+
+3.1  Hardware Requirements
+
+               1    -    S100 Chassis and power supply
+
+               ±     -    DJ2/Â floppù controlleò (F800h© and drive
+
+               1    -    MPZ80 CPU board with MON3.73M EPROM
+
+               1    -    60K minimum memory card
+
+               1    -    Mult I/O or Wunderbus I/O
+
+               1    -    CRT Terminal
+
+               1    -    M5 Hard Disk (formatted)
+       
+               ±     -   Seô  oæ  HDC/DMÁ  Controlleò  cableó  markeä 
+                         "HDC/DMÁ CONTROLLER TESÔ ONLY"
+          
+               1    -    100 Mhz minimum scope with two probes
+
+
+3.2   Procedures
+      
+      Aó  receiveä froí thå Controlleò  Screening¬  thå  HDC/DMÁ 
+      boarä  wilì  havå onå oæ ² coloò stickeró oî it¬  greeî  oò 
+      red®   Boardó  witè  reä  stickeró wilì bå  dealô  witè  iî 
+      anotheò  document®   Boardó  witè greeî  stickeró  witè  nï 
+      writinç indicatå theù arå awaitinç theiò Phase-lockeä loopó 
+      adjustment®   Theså  boardó shoulä bå adjusteä accordinç tï 
+      thå  documenô "HDC/DMÁ PLÌ Adjustmen"®   Afteò thå PLÌ  haó 
+      been adjusted, proceed with the following steps:
+
+
+     A®  Attacè  controlleò tï thå drivå cableó  markeä  "HDC/DMÁ 
+         controlleò  Tesô Only"®   Theså cableó wilì prevenô  thå 
+         controlleò   froí  writinç  oî  á  disë  iæ  it'ó  writå 
+         circuitrù ió malfunctioning®   Pluç HDC/DMÁ intï buó anä 
+         power bus and drive on.
+
+
+     B.  Set MPZ80 board switches as follows:
+
+               S1   -    on
+               S2   -    on
+               S3   -    on
+               S4   -    onŠ               S5   -    off
+               S6   -    on
+               S7   -    on
+               S8   -    on
+
+          Thió wilì forcå thå MPZ8° tï reaä á sectoò froí thå  Mµ 
+          harä  disë  anä reporô thå statuó (notå thå drivå  musô 
+          havå  beeî previouslù formatteä foò 102´ bytå  sectors®  
+          Iæ thå looğ ió workinç correctly¬ thå messagå FFFÆ wilì 
+          appeaò oî thå console®   Iæ thå boarä reportó erroró aô 
+          thió  time¬  theiò  musô  bå  á  probleí  iî  thå  reaä 
+          circuitrù anä thå boarä shoulä bå taggeä witè á REÄ taç 
+          witè thå wordó Looğ Adjusted/Baä Reads.
+
+      C®  Assuminç thå boarä haó nï erroró iî steğ B¬  continuå aó 
+          follows:
+
+          1©   Instalì  cableó whicè arå tï bå shippeä  witè  thå 
+               controlleò later® 
+
+          2©   Seô switcheó oî thå MPZ8° foò bootinç CP/Í uğ  iî 
+               your system and boot up CP/M.
+
+          3)   From the console type:
+
+                   FORMATMW SEAGATE DRIVE 0 SIZE 1024 <CR>
+
+               Thå  prograí  wilì formaô thå disë anä  theî  reaä 
+               bacë  everù sectoò tï checë thå disë ¯ controller®  
+               Iæ  thå  controlleò ió good¬  therå shoulä  bå  nï 
+               erroró (provideä thå drivå ió erroò free)®  Iæ thå 
+               controlleò  failó  (won'ô reaä correctlù  oò  getó 
+               lotó  oæ errors)¬  marë thå controlleò witè á  REÄ 
+               stickeò witè thå wordó LOOĞ ADJUSTED/BAÄ FORMAÔ oî 
+               it.
+
+          4©   Assuminç steğ ³ haó succesfullù  completed¬  movå 
+               datá cablå tï drivå porô 2¬  re-configurå drivå tï 
+               responä aó drivå ² anä type:
+
+                    FORMATMW SEAGATE DRIVE 1 SIZE 1024   <CR>     
+
+               Thió timå iæ theiò arå errors¬ marë thå drivå witè 
+               á  REÄ  stickeò witè thå baä porô £ listeä  oî  iô 
+               (e.ç PORÔ ª BAD)®  Repeaô thió steğ untiì alì fouò 
+               ports have been tested.
+
+          5)   From the console type:
+
+                    PIP E:=A:*.*[V]
+
+               Thió  wilì  copù alì thå fileó froí thå floppù  tï 
+               thå  harä  disë anä verifù á gooä  copù  haó  beeî 
+               made®    Iæ  á  verifù  erroò  occurs¬   marë  thå 
+               controlleò  witè á REÄ stickeò witè thå wordó  PIĞ Š               VERIFY ERROR on it.  
+
+
+
+          6)   From CP/M type:
+               
+               CHECK     <CR>
+
+               Thå  prograí wilì prompô foò drivå typå anä sectoò 
+               size®  Thå  Mµ optioî shoulä bå selecteä witè 102´ 
+               bytå  sectors®  Thå  prograí  wilì no÷  reaä   alì 
+               sectoró oî thå drive® Iæ therå arå anù errors¬ thå 
+               prograí  wilì reporô theí anä thå drivå shoulä  bå 
+               labeleä  witè   whaô sectoró arå baä anä theî  re-
+               tested®  Thå drivå wilì  restorå wheî alì  sectoró 
+               arå reaä anä returî tï CPM®     
+
+
+          7)   From CP/M  type:
+                    
+                          DMALOOP       <CR>
+
+               Thió  wilì  causå thå prograí DMALOOĞ tï  execute®  
+               Thió prograí loopó constantlù issuinç thå  HDC/DMÁ 
+               loaä  constantó  commands®   Placå "A¢ channeì  oæ 
+               scopå  probå  oî paä markeä Jµ iî areá 3Ä  oæ  thå 
+               HDC/DMÁ  board®   Thió  linå  shoulä  bå  togglinç 
+               betweeî  µ  voltó  anä ground®   Iæ  thió  ió  noô 
+               occurrring¬  marë  thå boarä witè á "RED¢  stickeò 
+               with the words "BAD INT" written on it.
+
+
+          8©   Iæ alì thå stepó abovå completå successfully¬  puô 
+               á  GREEÎ  lablå witè thå wordó  "WAITINÇ  BURN-IN¢ 
+               written on it.
+
+
+
+
+
+               HDC/DMA Burn-in  (STATIC)
+
+                 (Assembly personel)
+
+
+4.°   Iô ió thå purposå oæ thió section tï describå thå  procesó 
+      of burning in the HDC/DMA in the burn in oven.
+
+4.±    Alì  HDC/DMÁ  boardó whicè havå á greeî stickeò  froí  thå        
+       post-screeî  sectioî wilì receivå 2´ houró oæ statiã burn-
+       in® Thió burî iî wilì consisô of:
+
+          A®  Alì  boardó  musô bå pluggeä intï aî s10° buó  witè 
+              poweò  appllieä  foò á perioä oæ nï  lesó  thaî  2´ 
+              hours.Š
+          B®  Durinç thió time¬ thå boarä wilì bå cycleä oî anä 
+              off no less than 8 times.
+
+          C®  Thå  maximuí ambienô oveî temperaturå wilì reach 10µ 
+              degreeó  Æ  whilå thå minimuí  ambienô  temperaturå 
+              will reach 65 degrees F during this period.
+
+          D®  Alì  boardó wilì bå removeä froí thå oveî afteò 2´ 
+              houró  anä  markeä witè á GREEÎ stickeò  witè  thå 
+              wordó  "BURNEÄ IN¢ oî iô anä senô tï thå post-burn-
+              in test area.
+
+
+
+
+
+
+
+                    Post-Burn-In Test    (HDC/DMA board)
+
+                    (Tech Department)
+
+
+5.°   Iô ió thå purposå oæ thió sectioî tï detaiì thå  procedureó       
+      foò   verifyinç  thå  correcô  functioî  oæ   thå   HDC/DMÁ 
+      subsequent to the 24 hour static burn-in.
+
+
+5.1  Hardware Requirements
+
+               1    -    S100 Chassis and power supply
+
+               ±    -    DJ2/Â floppù controlleò (F800h© and drive
+
+               1    -    MPZ80 CPU board with MON3.73M EPROM
+
+               1    -    60K minimum memory card
+
+               1    -    Mult I/O or Wunderbus I/O
+
+               1    -    CRT Terminal
+
+               ±    -    Mµ  Harä  Disë  tï  bå  shippeä   witè 
+                         controlleò   froí  drivå  staginç   areá 
+                         (formatteä witè nï errors).
+       
+               ±    -    Seô  oæ HDC/DMÁ Controlleò cableó  tï  bå 
+                         shipped with controller / drive.
+          
+               1    -    100 Mhz minimum scope with two probes
+
+
+
+Š5.2  Procedures
+
+     A®  Pluç  iî thå HDC/DMÁ controlleò anä brinç uğ CP/M®   Thå 
+         controlleò shoulä bå connecteä tï á formatteä drivå witè 
+         the cables which are to be shipped with the drive.
+
+     B.  From the console type:
+
+          FORMATMW SEAGATE DRIVE 0 SIZE 1024 TEST    <CR>
+
+         Thió tesô wilì takå abouô 3° minuteó anä wilì formaô thå 
+         drivå  witè differenô biô patternó anä reporô anù erroró 
+         upoî completion.
+
+
+     C®   Iæ  thå controlleò reportó erroró froí  thå  formattinç 
+          otheò thaî soft¬  anä thå drivå ió knowî good¬ marë thå 
+          drivå  witè  á REÄ stickeò witè thå wordó "FORMAÔ  TESÔ 
+          BAD¢ writteî oî it.
+
+     D®   Iæ  thå controlleò doeó noô geô erroró marë thå  boarä 
+          witè á GREEÎ stickeò witè thå wordó "PASÓ POSÔ BURN¢ oî 
+          it and send to area for 24 hour dynamic burn in.
+
+
+
+
+
+               24 Hour Dynamic Burn-in
+
+		     (POSTBURN)
+
+          (Assembly and technical personnel)
+
+
+6.°  Iô ió thå purposå oæ thió sectioî tï detaiì thå procedureó       
+     requireä  tï  determinå  thå fulì functionalitù oæ  aî  Mµ 
+     systeí  whilå  operatinç CP/Í oveò aî extendeä  perioä  oæ 
+     time.
+
+6.1   Hardware requirements:
+     
+               1    -    S100 Chassis and power supply
+
+               ±    -    DJ2/Â floppù controlleò (F800h© and drive
+
+               1    -    MPZ80 CPU board with MON3.73M EPROM
+
+               1    -    60K minimum memory card
+
+               1    -    Mult I/O or Wunderbus I/O
+
+               1    -    CRT Terminal
+
+               ±    -    Mµ  Harä Disë  froí  post-burn-iî abovå Š                         (formatteä witè nï errors)
+
+
+6.2  Procedure
+
+
+     A®  Inserô  HDC/DMÁ  whicè haó passed thå posô oveî  burn-iî          
+         testinç intï computeò system®  Thå MPZ8° switcheó shoulä 
+         bå seô aó follows:
+
+
+
+                    S1   -    On
+                    S2   -    On
+                    S3   -    On
+                    S4   -    On
+                    S5   -    Off
+                    S6   -    On
+                    S7   -    On
+                    S8   -    On     
+
+     B®   Attatcè  thå Mµ (whicè haó passeä alì posô oveî burn-iî 
+          tests©  witè thå cableó thå systeí ió tï bå shippeä  tï 
+          the HDC/DMA.
+
+     C.   Press the computer "RESET" button and the messsage:
+
+                         :FFFF
+
+          shoulä bå displayeä oî thå terminal®  Iæ á messagå witè 
+          thå  letteò  "H¢ iî iô ió displayeä therå ió  eitheò  á 
+          drivå  oò controlleò problem®   Isolatå thå probleí  bù 
+          swapping first the HDC/DMA and then the drive or cables.
+
+
+     D.   Now using the monitor substitue command type:
+
+                    S15       <SPACE key>
+
+          Thå  computeò wilì responä bù printinç thå contentó  oæ 
+          locatioî  1µ anä waiô foò yoõ tï typå á  number®   Typå 
+          the number:
+
+                    00        <SPACE key>
+
+          Thå computeò wilì no÷ responä bù printinç thå  contentó 
+          oæ the nexô location.  Now type in the number:
+
+                    F8        <CR>
+
+          Wherå "CR¢ representó thå carriagå returî key® No÷ typå 
+          the letter:
+
+                    B
+Š          Thå computeò wilì no÷ attempô tï "Boot¢ thå floppù disë 
+          attatcheä  tï thå DJ2/Â anä shoulä returî witè thå sigî 
+          on message and the "A>" prompt.
+
+
+     E.   SECTOR READ/WRITE TEST
+
+          Type the letters:
+
+                    DU        <CR>
+
+          Thió  wilì  loaä iî thå CP/Í Disë Utilitù  prograí  anä 
+          should display the ":" prompt®   No÷ type:
+
+                    LE        <CR>
+
+          This will log on drive E, the M5 drive.  Next type:
+
+                    Q;-8;R;W;/     <CR>
+
+    
+          Thió  wilì  causå thå prograí tï reaä anä  writå  everù 
+          sectoò  oî  thå  M5®   Iæ therå  arå  anù  errors¬  thå 
+          prograí  wilì lisô them®   Afteò abouô µ  minutes¬  onå 
+          completå pasó should have completed without any errors.
+
+          Now type:
+
+                    "Controì  key¢ anä "C¢  
+ 
+          aô thå samå timå anä thå ":¢ prompô shoulä return®   Aô 
+          this point type:
+
+                     X        <CR>
+
+          anä  yoõ  shoulä returî baã tï CP/Í (prompô  "A>¢  wilì 
+          appear)
+
+          
+     F:   PUTTING A SYSTEM ON THE M5
+
+          Iî  ordeò tï ruî thå 2´ houò postburî test¬  á copù  oæ 
+          thå  CP/Í operatinç systeí musô residå oî thå  M5®   Tï 
+          put the system on the M5 type:
+
+                         MOVCPM * *     <CR>
+
+          CP/M will respond by typing "Constructing 62K CP/M ..."
+          and then return with the "A>" prompt.  Now type:
+
+                         SYSGEN         <CR>
+
+          Thå computeò wilì theî asë foò thå sourcå drive®   Jusô 
+          typå:
+                                   <CR>Š          No÷ thå computeò wilì  asë for a destination drive.  Type:
+
+                         E         <CR>
+
+          Thå  computeò tilì asë iæ yoõ wanô tï dï anotheò  drivå 
+          but just type:
+
+                                   <CR>
+     
+          anä  thå  prograí  shoulä enä anä prinô  ouô  thå  "A>¢ 
+          prompt.
+               
+    
+     G:   PUTTING THE FILES ONTO THE M5
+
+          Thå  postburî tesô requireó fileó oî thå Mµ iî ordeò tï 
+          execute® Usinç thå CP/Í PIĞ prograí wilì copù thå fileó 
+          from the floppy to the M5.  Type:
+
+                    PIP E:=A:*.*[V}          <CR>
+
+          Wheî alì thå fileó havå beeî successfullù  copied¬  thå 
+          prograí wilì returî witè thå "A>¢ prompt.
+
+     H.   STARTING THE POSTBURN TEST
+
+          To start the postburn test first type:
+
+                    BOOTMW    <CR>
+
+          Thió wilì causå thå systeí tï booô uğ froí thå M5®  No÷ 
+          type:
+
+                    SUBMIT POSTBURN     <CR>
+
+          Thå  prograí wilì ruî untiì á <CR¾ ió typeä oò aî erroò 
+          occurs.   Let the program run for 24 hours.
+
+     I®   Iæ  nï erroró occuò (NOTEº  erroró wilì normallù causå 
+          thå  tesô  tï stoğ witè á messagå "BDOÓ  erroò  oî  A"© 
+          simply type <CR> and the test will abort. Now type:
+
+                         DDT       <CR>
+          which will cause the DDT program to execute.  Now type:
+
+                         GF800     <CR>
+
+          whicè  wilì causå thå floppù disë tï booô agaiî anä thå 
+          M5 to become drive E again.  Now type:
+
+                         ERA E:*.*      <CR>
+          
+          CP/Í  wilì responä witè ¢ ALÌ Y/N¢ anä no÷ yoõ  responä 
+          with:
+Š                         Y    <CR>
+
+          whicè  wilì  eraså alì thå fileó oî thå Mµ  anä  returî 
+          with the "A>" prompt.
+
+
+     J®   Nexô thå headó musô bå moveä tï thå shippinç zonå  foò 
+          safe shipping so type:
+
+                         SHIP      <CR>
+
+          Thå headó shoulä no÷ movå tï thå inneò mosô track® 
+
+
+     K®   Removå poweò anä theî disconnecô Mµ anä controller®  Bå 
+          surå  potó oî thå Mµ havå beeî secureä froí movemenô bù 
+          glyptoì  oò  likå substancå anä senä drivå tï  shippinç 
+          department.
+
+
+
+
+
+
+
+
+7.0       ERRORS
+
+          Iæ  durinç thå procedurå á BDOÓ erroò messagå  occurrs¬ 
+          iô mighô bå duå tï á marginaì biô iî á sector®  Iî thió 
+          event¬  thå  followinç  procedurå  shoulä  bå  useä  tï 
+          determinå  wherå thå baä sectoò ió locateä sï iô maù bå 
+          entereä  manuallù intï thå baä mağ (physicallù  locateä 
+          aô  track 0¬ heaä 2¬  sectoò 0®   Logicallù locateä  aô 
+          track 0 sector 145)® 
+
+          Firsô  yoõ musô looë aô thå HDC/DMÁ commanä channeì  tï 
+          determinå  thå baä sector®   Thió ió easiestlù donå  bù 
+          pressinç  thå computer'ó STOĞ switcè whicè  wilì  forcå           
+          entrù intï thå MPZ8° monitoò program.
+
+          From the monitor type:
+
+                         D1050,1052     <CR>
+
+          Thió  wilì  displaù ³ heø numberó whicè  arå  á  memorù 
+          addresó  pointeò tï thå HDC/DMÁ commanä  channel®   Thå 
+          lowesô addresó ió thå firsô number¬ thå higè addresó ió           
+          thå  middlå numbeò anä thå extendeä addresó bytå ió thå           
+          lasô number® 
+
+          Nexô  uså thå firsô twï numberó (aô 105° anä 105±  froí 
+          above© tï displaù thå channeì contents®   Foò instance¬ 
+          supposå  thå contentó oæ 105° werå 2³ anä thå  contentó 
+          oæ  105± werå EC®  Theî tï displaù thå commanä  channeì Š          yoõ woulä type:
+
+                         DEC23,EC32          <CR>
+
+          Thió wilì displaù thå contentó oæ thå commanä channnel®  
+          Thå  commandó  arå laiä ouô aó followó (agaiî  assuminç 
+          thå commanä channeì werå aô EC23):
+          
+    
+          ADDRESS             FUNCTION
+
+           EC23           Drive select/direction byte
+           EC24           Low byte # of steps to take
+           EC25           High byte # of steps to take
+           EC26           Select byte for Read/Write operations
+           EC27           DMA Data address (low byte)
+           EC28           DMA Data address (high byte)
+           EC29           DMA Data address (extended byte)
+           EC2A           Cylinder low byte for Read/Write
+           EC2B           Cylinder high byte for Read/Write
+           EC2C           Head byte for Read/Write
+           EC2D           Sector byte for Read/Write
+           EC2E           Command byte (0 = Read, 1 = Write)
+           EC2F           Status byte
+           
+                          00  =  no response
+                          01  =  not ready
+                          02  =  wrong cylinder
+                          03  =  wrong head
+                          04  =  header not found
+                          05  =  Data field not found
+                          06  =  overun error
+                          07  =  Data CRC error
+                          08  =  Write Fault
+                          09  =  Header CRC error
+                          FF  =  no errors
+
+           EC30           Link field address low byte
+           EC31           Link field address high byte
+           EC32           Link field address extended byte           
+
+
+          Bù examininç thå commanä channel¬ deteminå thå causå oæ 
+          thå erroró anä recorä thå cylinder¬  heaä anä sectoò iæ 
+          iô waó á read/writå erroò oî thå sheeô attatcheä tï thå 
+          drive®   Marë thå fronô oæ thå drivå witè á REÄ stickeò 
+          with the words " NEEDS MANUAL BADMAP".         
+
+
+	NOTEº  Iæ thå statuó bytå returneä ió á 00¬ thå probleí 
+	       ió  mosô likelù tï bå iî thå PLÌ oî thå  HDC/DMÁ 
+	       board®  Iæ thió haó drifteä froí initiaì settinç 
+	       oò  thå potó havå beeî bumped¬  thió erroò  wilì 
+	       occur®   Thå  boarä shoulä bå markeä witè á  REÄ 
+	       stickeò  witè  thå wordó "NEEDÓ PLÌ ADJUST¢  anä Š	       returneä   tï  thå  Tecè  departmenô   foò   re-
+               adjustment.
+
+	       

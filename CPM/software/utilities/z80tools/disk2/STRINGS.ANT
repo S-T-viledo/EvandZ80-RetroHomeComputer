@@ -1,0 +1,1091 @@
+	name	'STRHEX'
+	title	'STRHEX -- convert binary to string hex digits'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Convert a byte, word, or longword to hex digits and append
+; them to the string addressed by DE.
+;
+; interface: STRBBAX, STRBWAX, STRLWAX macros
+;
+; History
+; call @STEND from @STPLX too 8/17/84
+; initial code 19 March 84
+;===============================================================
+	maclib	smallz80
+
+	extrn	@STEND
+; this subroutine converts one byte to hex and appends it to
+; the string.  The code for converting a binary value to a
+; hex digit is from William Barden's column, "80 Microcomputing"
+; for August 1981
+
+PutTwo:
+	push	psw	; save input byte
+	call	hexleft ; get left digit
+	stax	d	; ..and store it
+	inx	d
+	pop	psw	; value again
+	call	hexright; get right digit
+	stax	d	; ..and store it
+	inx	d
+	ret
+
+hexleft:
+	rar ! rar ! rar ! rar
+hexright:		; when 0..9:	 when A..F:
+;			; A=	Cy  AxCy  A=	Cy  AxCy
+	ani	0fh	; 00-09  0   0	  0A-0F  0   0
+	adi	90h	; 90-99  0   0	  9A-9F  0   1
+	daa		; 90-99  0   0	  00-06  1   0
+	aci	40h	; D0-D9  1   0	  41-47  0   0
+	daa		; 30-39  1   0	  41-47  0   0
+	ret
+
+; @STPBX(A,DE): append A=xx to DE->string
+	public	@STPBX
+@STPBX:
+	push	psw	; save caller's A
+	call	@STEND	; get to end of string
+	call	PutTwo	; add the two digits
+
+; come here to finish up from all 3 routines
+Exit:	xra	a
+	stax	d	; terminate the string
+	pop	psw
+	ret
+
+; @STPWX(HL,DE): append HL=xxxx to DE->string
+	public	@STPWX
+@STPWX:
+	push	psw
+	call	@STEND
+	mov	a,h
+	call	PutTwo	; append the high byte,
+	mov	a,l
+	call	PutTwo	; and the low byte
+	jr	Exit
+
+; @STPLX(HL->lw,DE): append HL->xxxxxxxx to DE->string
+; A longword is stored with the least-significant byte at the
+; first address, so we have to start with the fourth byte and
+; work backwards.  Luckily, that returns HL to what it should
+; be, so we don't have to save it.
+	public	@STPLX
+@STPLX:
+	push	psw
+	call	@STEND
+	push	b
+	lxi	b,4
+	dad	b	; HL points past the fourth byte
+	mov	b,c	; B = loop count of 4
+Loop:
+	dcx	h	; point to next lower byte
+	mov	a,m
+	call	PutTwo	; convert it
+	djnz	Loop
+
+	pop	b
+	jr	Exit
+
+	end
+t of 4
+Loop:
+	dcx	h	; point	name	'STRPLW'
+	title	'STRPLW -- convert longword to decimal string'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; HL addresses a 4-byte integer (a longword) in storage. Convert
+; it to decimal and append the resulting display to the string
+; addressed by DE, returning DE updated to the end of the
+; string.  Register A contains a field-size, the minimum length
+; of the display.
+;
+; This display is unsigned.  A routine for display of a signed
+; longword could be added easily -- see @STPSW for an example.
+;
+; interface: STRLWAD macro
+;
+; History
+; initial code 20 March 84
+;===============================================================
+; this common is the interface to @STPND
+
+	common	/@10WRK/
+fieldsize	ds	1	; requested field width
+signbyte	ds	1	; appropriate sign character
+bcdcount	ds	1	; number of bcd BYTES (digits/2)
+stringadr	ds	2	; address of string to append on
+bcd		ds	5	; room for 10 bcd digits
+
+	dseg
+binary	ds	4	; working copy of the longword
+	cseg
+	maclib	smallz80
+	maclib	equates
+	extrn	@STPND
+	public	@STPLW
+@STPLW
+	push	psw
+	push	b
+	push	h
+	sta	fieldsize	; set fieldsize
+	mvi	a,AsciiBlank
+	sta	signbyte	; set sign character
+	mvi	a,5
+	sta	bcdcount	; we make 5 bcd bytes
+	sded	stringadr	; save string address
+
+; Get a copy of the longword -- we have to shift it bit by
+; bit, which would ruin the input copy.
+
+	lxi	b,4
+	lxi	d,binary
+	ldir
+
+; Clear the 5 bcd bytes to zero.  There's 0000 in BC now.
+
+	mov h,b ! mov l,c
+	shld	bcd
+	shld	bcd+2
+	shld	bcd+3
+
+; the process of converting 32 binary bits to 10 bcd digits
+; is just the same as converting 8 bits to 3 digits -- see
+; @STPBB for comments.	The maximum (unsigned) longword value
+; is decimal 4,294,967,295.  You could convert a value up to
+; 28 bits by dividing the longword by 10,000, then using
+; the heart of @STPBW to convert first the quotient and then
+; the remainder.  What we do here is slower -- it takes 8224
+; cpu cycles, or 2 milliseconds at 4MHZ -- but it handles
+; all longwords.
+
+	mvi	b,32	; 32 bits to convert
+Loop:
+
+; Shift the longword left once, with the high-order bit going
+; to the carry flag.  The Z80 instruction "RL (HL)" allows us
+; to do that directly in storage.  Note the longword is stored
+; in the usual (Intel) reversed order, least-significant byte
+; first.
+; The assembler's REPT construct makes it easy to "unroll" the
+; following two loops for simplicity and speed.  Assemble with
+; $-M to avoid listing the repeated code.
+
+	lxi	h,binary
+ rept 4
+	ralr	m
+	inx	h
+ endm
+
+; Double the 10-digit bcd number, adding the new bit in carry.
+; The bcd number is stored most-significant byte first.
+
+	lxi	h,bcd+4
+ rept 5
+	mov	a,m
+	adc	a
+	daa
+	mov	m,a
+	dcx	h
+ endm
+
+	djnz	Loop
+
+	call	@STPND		; finish the job
+
+	pop	h
+	pop	b
+	pop	psw
+	ret
+
+	end
+dc	a
+		name	'STRPBW'
+	title	'STRPBW -- convert words to decimal in string'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Convert the signed or unsigned word in HL to decimal, and
+; append the resulting display to the string addressed by DE.
+; Return DE updated to the end of the string.  Register A
+; contains a field-width indicating the minimum number of
+; characters in the display (like a Pascal field-spec).
+;
+; interface: STRBWAD and STRSWAD macros
+;
+; History
+; initial code 20 March 84
+;===============================================================
+; interface to @STPND
+	common	/@10WRK/
+fieldsize	ds	1	; requested field width
+signbyte	ds	1	; appropriate sign character
+bcdcount	ds	1	; number of bcd BYTES (digits/2)
+stringadr	ds	2	; address of string to append on
+bcd		ds	5	; room for 10 bcd digits
+
+	cseg
+	maclib	equates
+	maclib	smallz80
+	extrn	@STPND,@CPLBW
+
+; converting a signed word is just like doing an unsigned one,
+; except that if the number is negative, the sign character is
+; "-" not blank and the absolute value must be taken first.
+	public	@STPSW
+@STPSW:
+	push	psw
+	push	b
+	push	h
+	sta	fieldsize	; unload the fieldsize now
+	mov a,h ! ora a 	; check the sign..
+	jp	X002		; (positive, treat as unsigned)
+	call	@CPLBW		; complement the binary value
+	mvi	a,'-'		; and use minus sign
+	jr	X003		; (join common code)
+
+	public	@STPBW
+@STPBW:
+	push	psw
+	push	b
+	push	h
+	sta	fieldsize	; set fieldsize
+X002:	mvi	a,AsciiBlank
+X003:	sta	signbyte	; set sign character
+	mvi	a,3
+	sta	bcdcount	; we make 3 bytes of bcd
+	sded	stringadr	; save string address
+
+; see @STPBB for comments on this conversion to bcd
+
+	mvi	b,16		; 16 bits to convert
+	lxi	d,0
+	mov	c,d		; carry bcd in C,D,E
+
+Loop:
+	dad	h		; next bit to carry
+ mov a,e! adc a! daa! mov e,a	; double bcd number, adding bit
+ mov a,d! adc a! daa! mov d,a
+ mov a,c! adc a! daa! mov c,a
+	djnz	Loop
+
+	lxi	h,bcd+4 	; low-order bcd byte
+	mov m,e ! dcx h
+	mov m,d ! dcx h
+	mov m,c 		; all 3 stored
+	call	@STPND		; convert to ascii and append
+	pop	h
+	pop	b
+	pop	psw
+	ret
+
+	end
+v m,d ! dcx h
+	mov m,c 		; all 3 stored
+	call	@STPND		; convert to ascii and append
+	pop	h
+	pop	b
+	pop	psw	name	'STRPBB'
+	title	'STRPBB -- convert byte to decimal in string'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Convert the byte in A to decimal and append the resulting
+; four-byte display " ddd" to the string addressed by DE. Return
+; DE pointing to the end of the string.
+;
+; interface: STRBBAD macro
+;
+; History
+; initial code 20 March 84
+;===============================================================
+
+; this common area is the interface to the @STPND routine.
+	common	/@10WRK/
+fieldsize	ds	1	; requested field width
+signbyte	ds	1	; appropriate sign character
+bcdcount	ds	1	; number of bcd BYTES (digits/2)
+stringadr	ds	2	; address of string to append on
+bcd		ds	5	; room for 10 bcd digits
+
+	cseg
+	maclib	equates
+	maclib	smallz80
+	extrn	@STPND
+	public	@STPBB
+@STPBB:
+	push	psw
+	push	b
+	push	h
+
+	mov	h,a		; save the byte to convert
+	mvi	a,0
+	sta	fieldsize	; set default fieldsize
+	mvi	a,AsciiBlank
+	sta	signbyte	; set "sign"
+	mvi	a,2
+	sta	bcdcount	; we build 2 bytes of bcd
+	sded	stringadr	; save address of string
+
+; In the 8080/Z80, the simplest way to convert binary to decimal
+; is to use the DAA instruction.  If the input to an arithmetic
+; operation is proper bcd, and if DAA is applied aftwerward, the
+; result will also be bcd.
+; When converting from binary to decimal, we multiply a product
+; by 10 and add the new digit.	Just so, in converting from dec-
+; imal to binary, we multiply a product by 2 and add the new
+; digit (i.e., bit).  We can multiply by 2 and add the new bit
+; in one "ADC" operation, while the DAA following ensures the
+; result is decimal and propogates a decimal carry.
+
+	mvi	b,8		; 8 bits to convert
+	lxi	d,0		; carry bcd digits in DE
+
+Loop:
+	dad	h		; high bit to carry
+	mov	a,e
+	adc	a		; double and add new bit
+	daa			; keep it bcd
+	mov	e,a
+	mov	a,d
+	adc	a		; propogate carry to high byte
+	daa
+	mov	d,a
+	djnz	Loop		; repeat for all bits
+
+; the @STPND routine handles the details of converting bcd to
+; ascii and appending the result to the string.
+
+	lxi	h,bcd+4 	; HL->least significant bcd byte
+	mov	m,e
+	dcx	h
+	mov	m,d
+
+	call	@STPND		; finish the job
+
+	pop	h
+	pop	b
+	pop	psw
+	ret
+
+	end
+ sign	name	'STRPND'
+	title	'STRPND -- append numeric digits to string'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; This code is an internal subroutine to the decimal-conversion
+; functions: @STPBB, @STPBW, @STPSW and @STPLW.  Each of those
+; routines sets up data in the common area named /@10WRK/:
+;
+; fieldsize to the size of numeric field requested
+; signbyte to the sign character needed
+; bcdcount to the number of bcd BYTES prepared
+; stringadr to the address of the output string
+; bcd to the number to append, as 4, 6, or 10 bcd digits
+;
+; Here we convert the bcd digits to ascii characters in a work
+; area, strip leading zeros, and attach the sign.  Then we
+; append the number to the string, prefixed by padding blanks
+; as required to reach the field size.
+;
+; Register DE is returned addressing the new end of string. No
+; registers are preserved.
+;
+; History
+; don't increment D before appending NUL at end 3/21/84
+; increment D after unpack loop 3/21/84
+; initialized H, D wrong before unpacking 3/21/84
+; initial code 20 March 84
+;===============================================================
+
+	common	/@10WRK/
+fieldsize	ds	1	; requested field width
+signbyte	ds	1	; appropriate sign character
+bcdcount	ds	1	; number of bcd BYTES (digits/2)
+stringadr	ds	2	; address of string to append on
+bcd		ds	5	; room for 10 bcd digits
+
+	dseg
+ascii		ds	11	; 10-digit number plus sign
+	cseg
+	maclib	equates
+	maclib	smallz80
+	extrn	@STEND
+	public	@STPND
+
+@STPND:
+; Start by noting the count of bcd bytes (in B) and the count
+; of raw ascii digits -- twice the number of bytes -- in C.
+
+	lda	bcdcount
+	mov	b,a
+	add	a
+	mov	c,a
+
+; Unpack the bcd digits to ascii ones, working backwards thru
+; the bcd and ascii areas, from least-significant to most.
+; The Z80 instruction "RRD (HL)" allows us to move successive
+; bcd digits into the low-order nybble of reg A.
+
+	lxi	d,ascii+10	; low-order ascii digit
+	lxi	h,bcd+4 	; low-order bcd byte
+	mvi	a,'0'		; set high nybble of a digit
+L001:
+	rrd	m		; low digit into A
+	stax d ! dcx d		; ..stored
+	rrd	m		; high digit to A
+	stax d ! dcx d		; ..stored
+; one more "rrd" here would restore the bcd field
+	dcx	h		; back up to next bcd byte
+	djnz	L001
+	inx	d		; DE->last-stored digit
+	xchg			; make that HL
+
+; HL->the leftmost of [C] digits.  Scan off the leading zeros
+; but if the number is all-zero don't blank the last one.
+
+	mov	b,c
+	dcr	b		; (don't blank last byte)
+	mvi	a,'0'		; A = comparand '0'
+L002:
+	cmp	m		; still zero?
+	jrnz	X002		; (no, stop)
+	mvi	m,AsciiBlank	; yes, blank it
+	inx	h
+	djnz	L002
+X002:	inr	b		; correct count of digits
+
+; HL->the leftmost of [B] significant digits.  Back up once
+; more and install the sign.
+
+	dcx	h
+	lda	signbyte
+	mov	m,a
+	inr	b		; count the sign
+
+; HL->the leftmost of [B] necessary characters.  Get ready to
+; append them to the string.
+
+	lded	stringadr
+	call	@STEND		; DE->nul at end of string
+	mov	c,b
+	mvi	b,0		; BC=000n, length of number
+
+; If the field-size is less than or equal to the actual size
+; we will append just the number.  If it is greater, we have
+; to append some padding blanks first.
+
+	lda	fieldsize
+	sub	c		; A=fieldsize less number size
+	jrc	X003		; (number bigger than field)
+	jrz	X003		; (number equals field)
+	mov	b,a		; B=count of padding bytes
+	mvi	a,AsciiBlank	; A=pad character
+L003:
+	stax	d
+	inx	d
+	djnz	L003
+X003:
+; Ok, the padding is on, BC=000n the length of the number,
+; DE->byte after end of string, and HL->first byte of number.
+; Attach the number to the string and tack on a new NUL.
+
+	ldir			; leaves DE pointing to
+	xra	a		; byte after last one
+	stax	d		; moved: where nul goes
+
+	ret
+	end
+ a new NUL.
+
+	name	'STRTXT'
+	title  'STRTXT -- append text to string up to delimiter'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; HL addresses raw text, DE addresses a string.  Take bytes from
+; the text and append them to the string until a delimiter is
+; seen.  Then tack on a new NUL to end the string.  Return HL
+; and DE updated, and A containing the delimiter.  A delimiter,
+; for our purposes, is whatever makes @CKDLM return Z true: a
+; blank, comma, or any control character.
+;
+; interface: STRAPTXT macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+
+	extrn	@STEND,@CKDLM
+	public	@STTXT
+@STTXT:
+	call	@STEND	; get to end of string
+Loop:
+	mov	a,m	; is the next text byte
+	call	@CKDLM	; ..a delimiter?
+	jz	Done	; (yes, stop)
+	stax	d	; no, copy it
+	inx	d
+	inx	h
+	jmp	Loop
+Done:
+	xchg
+	mvi	m,0	; install a new NUL
+	xchg
+	ret
+
+	end
+yes, stop)
+	stax		name	'STRPUT'
+	title	'STRPUT -- append a byte to a string'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Append the byte in A to the string addressed by DE.  Return
+; DE updated to the (new) NUL at the end of the string.
+;
+; interface: STRPUT macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+	extrn	@STEND
+	public	@STPUT
+@STPUT:
+	call	@STEND		; get to end of string
+	xchg
+	mov	m,a		; append new byte
+	inx	h
+	mvi	m,0		; append new NUL
+	xchg
+	ret
+
+	end
+l	@STEND		; get to	name	'STRTAK'
+	title	'STRTAK -- copy a string for fixed size'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; In APL, TAKE(n,str) is a function that returns a string of
+; length exactly <n> whose leading characters are the leading
+; characters of <str> -- in other words, the output is the input
+; either truncated to n bytes or padded to it with blanks, as
+; required.  We add the additional function of supplying the
+; pad byte in register A, it needn't be the blank necessarily.
+; As usual with string functions:
+;	-- the input string is *HL++
+;	-- the output is appended to the string *DE++
+;	-- the length is in BC
+;	-- the pad byte is in A
+; If the input string is null, this generates a string of
+; BC bytes from reg A.
+;
+; History:
+;  initial code 09/12/85
+;===============================================================
+	maclib	smallz80
+	extrn	@STEND
+	public	@STAKE
+	dseg
+padder	db	0
+	cseg
+@STAKE:
+	push	psw	; preserve whole psw
+	push	b	; preserve count
+	sta	padder	; note pad value
+	call	@STEND	; advance to end of string *DE
+
+; assert: DE->null at end of output string
+; assert: HL->next byte of input string
+; assert: BC >= 0
+
+stake1: mov a,b ! ora c ; check count, stop at zero
+	jrz	stakend
+
+; assert: BC > 0
+; assert: DE->position of next output byte (of unkown value)
+; assert: HL->next input byte or null
+
+	mov	a,m	; pick up moved byte for test
+	ora	a	; is this the null?
+	jrz	stake2	; (yes, stop appending)
+
+; assert: HL->next input byte, not a null
+
+	ldi		; copy *de++ = *hl++; bc--
+	jmp	stake1
+
+stake2:
+; assert: BC > 0
+; assert: DE->position of next output byte (unknown value)
+; assert: HL->null at end of input string
+
+	lda	padder	; at least one more needed
+	stax	d	; ..store pad byte
+	inx	d	; point past it
+	dcx	b	; count it
+	mov a,b ! ora c ; continue till done
+	jnz	stake2
+
+stakend:
+; assert: BC = 0
+; assert: DE->position for null at end of output
+; assert: HL->byte after last one copied (none may have been)
+; assert: A = 0 (from testing BC)
+
+	stax	d	; ensure null at end of string
+	pop	b
+	pop	psw
+	ret
+
+	end
+e may have been)
+; assert: A = 0 (from testing BC)
+
+	stax	d	; ensure null at end of string
+	pop	b
+	p	name	'STRAPP'
+	title	'STRAPP -- append one string to another'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Append the string addressed by HL to the string addressed
+; by DE.  Return DE and HL updated to the ends of their
+; respective strings.
+;
+; interface: STRAPPND macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+	maclib	smallz80
+	extrn	@STEND
+	public	@STAPP
+@STAPP:
+	call	@STEND	; get to end of DE->string
+
+; We use the Z80 instruction LDI to copy bytes.  It incorporates
+; the move of a byte with incrementing both HL and DE.	As a
+; result it is faster than a simple "mov a,m/stax d" loop, at
+; least for strings of more than 5 bytes.  It takes four bytes
+; to work off the overhead of saving and restoring BC.
+
+	push	psw
+	push	b
+Loop:
+	mov	a,m	; save byte about to be moved
+	ldi		; in C: *DE++ = *HL++; BC--
+	ora	a	; did we just move the NUL?
+	jnz	Loop	; ..no, carry on
+
+; at this point, DE and HL have been advanced PAST the null
+; byte we just copied.	We have to back them up.
+
+	dcx	d
+	dcx	h
+	pop	b
+	pop	psw
+	ret
+
+	end
+een advanced PAST the null
+; byte we just copied.	We have to 	name	'STREND'
+	title	'STREND -- advance DE to end of string'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Advances register DE to the end of a string.	Basically the
+; same as finding the length of a string (see STRLEN) but
+; trimmed down for the simpler function, this routine is used
+; whenever something is to be appended to a string.
+;
+; interface: STREND macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+	maclib	smallz80
+	public	@STEND
+@STEND:
+	push	psw
+	ldax	d
+	ora	a	; already at the end?
+	jrz	atend	; (yes, skip it)
+	push	b
+	xra	a	; zero comparand for CPIR
+	mov	b,a
+	mov	c,a	; count of 65,536 for CPIR
+	xchg		; CPIR uses HL
+	cpir
+	dcx	h	; back up to the NUL we found
+	xchg		; string address back to DE
+	pop	b
+atend:	pop	psw
+	ret
+
+	end
+ses HL
+	cpir
+	dcx	h	; back up to the NUL we found
+	xchg		; string address back to DE
+	pop	b
+ate	name	'STRGSW'
+	title	'STRGSW -- convert signed digits to binary'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Advance DE to a nonspace and, if it is an arithmetic sign,
+; save it and advance over it.	Use STRGBW to convert following
+; digits to binary, and if a minus sign was seen, complement
+; the result.  As in other conversions, return the result in
+; HL and the byte that stopped the scan in A.
+;
+; interface: STRADSW macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+
+	extrn	@STSKP,@STGBW,@CPLBW
+	public	@STGSW
+@STGSW:
+	call	@STSKP		; skip any whitespace
+	push	b		; save work register
+	ldax	d
+	cpi	'+'		; plus sign?
+	jz	gotsign
+	cpi	'-'		; or a minus?
+	jnz	convert 	; (no -- assume digit)
+gotsign:
+	inx	d		; step over +/- sign
+convert:
+	mov	b,a		; save sign(?) byte
+	call	@STGBW		; convert following digits
+	mov	c,a		; save byte that stopped scan
+	mov	a,b		; recover sign(?)
+	cpi	'-'		; if it was a minus,
+	cz	@CPLBW		; ..complement the result
+	mov	a,c		; reset A as for conversion
+	pop	b
+	ret
+
+	end
+'-'		; if it was a minus,
+	cz	@CPLBW		; ..complement the result
+	mov	a,c		; reset A a	name	'STRGBW'
+	title	'STRGBW -- convert string digits to binary'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Advance DE to a nonblank byte.  Then convert decimal digits to
+; binary until a nondigit is seen.  Return the binary value in
+; HL, and the byte that stopped the scan in A.
+;
+; Note: no check is made for overflow.	If more than five
+; significant digits appear, the result will be wrong.
+;
+; interface: STRADBW macro
+;
+; History
+; initialize HL before starting 3/21/84
+; initial code 19 March 84
+;===============================================================
+
+	extrn	@STSKP
+	public	@STGBW
+@STGBW:
+	call	@STSKP	; get past whitespace
+	push	b	; save work register
+	lxi	h,0	; clear cumulative result
+Loop:
+	ldax	d
+	cpi	'9'+1
+	jnc	done	; (greater than 9)
+	cpi	'0'
+	jc	done	; (less than 0)
+	sui	'0'	; reduce to binary-coded decimal
+	mov b,h ! mov c,l ; copy the partial result
+	dad	h
+	dad	h	; result times 4
+	dad	b	; result times 5
+	dad	h	; result times 10
+	mov	c,a
+	mvi	b,0	; BC=000d
+	dad	b	; add in new digit
+	inx	d
+	jmp	Loop
+done:	pop	b
+	ret
+
+	end
+ad	h	; result times 10
+	mov	c,a
+	mvi	b,0	; BC=000d
+	dad	b	; add in new digit
+	inx	d
+	jm	name	'STRGXW'
+	title	'STRGXW -- convert hex string to binary'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Scan DE forward over a string to a nonspace.	Then convert
+; hex digits until a non-digit is found.  Return the resulting
+; binary word in HL, and the byte that stopped the scan in A.
+;
+; Note: there is no check for overflow -- if there are more than
+; four hex digits, HL will reflect the least significant four.
+;
+; interface: STRAXBW macro
+;
+; History
+; make proper correction for digits a-f 3/21/84
+; initial code 19 March 84
+;===============================================================
+
+	extrn	@STSKP,@CKHEX
+	public	@STGXW
+@STGXW:
+	call	@STSKP	; get over any blanks/tabs
+	lxi	h,0	; initialize result
+Loop:
+	ldax	d
+	call	@CKHEX	; see if hex, and make uppercase if so
+	rnz		; not hex, time to stop
+	cpi	'A'	; separate 0..9 from A..F
+	jc	isnum	; (is numeric digit)
+	sui	'A'-'9'-1 ; make A..F contiguous with digits
+isnum:	ani	0fh	; isolate binary value
+	dad	h
+	dad	h
+	dad	h
+	dad	h	; shift HL left by 4 bits
+	ora	l
+	mov	l,a	; and install new digit
+	inx	d
+	jmp	Loop
+
+	end
+	dad	h
+	dad	h
+	dad	h
+	dad	h	; shift HL left by 4 bits
+	ora	l
+	mov	name	'STRSKP'
+	title	'STRSKP -- skip whitespace in a string'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Advance DE over the string it points to until it points to
+; a non-whitespace byte.  Return that byte in A.
+;
+; interface: STRSKIP macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+	maclib	equates
+	public	@STSKP
+@STSKP:
+Loop:
+	ldax	d
+	cpi	AsciiBlank
+	jz	step
+	cpi	AsciiTAB
+	rnz
+step:	inx	d
+	jmp	Loop
+
+	end
+ates
+	public	@STSKP
+@STSKP:
+Loop:
+	ldax	d
+	cpi	Asci	name	'STRLOK'
+	title	'STRLOK -- look up a string in a table'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Perform a sequential search of a table of strings.  The table
+; is usually built with the STRTABLE and STRENTRY macros.  Such
+; a table consists of:
+;	db	size	; number of entries
+;	dw	string1
+;	dw	string2
+;	etc..
+; The comparison strings (string1, string2, etc) may be located
+; anywhere, although they usually follow the table.
+;
+; We look for a match to the string addressed by DE.  If there
+; is a match in the table, we return:
+;
+;	Z true
+;	A = number of the entry (counting from zero)
+;	HL->the NUL at the end of the matching entry.
+;
+; If no match is found we return
+;	Z false
+;	A=FFh
+;	HL->the byte following the table (a NUL, if STRTABLE
+;	built the table)
+;
+; interface: STRTABLE, STRENTRY, STRLOOK macros
+;
+; History
+; initial code 19 March 84
+;===============================================================
+	maclib	smallz80
+
+	extrn	@STCMP
+	public	@STLOK
+@STLOK:
+	push	b
+	mov	b,m	; B gets the count of entries
+	push	b	; (save that)
+
+Loop:
+	inx	h	; HL->first/next entry-address
+	mov	c,m	; address low byte
+	inx	h
+	push	h	; save half-way table pointer
+	mov	h,m
+	mov	l,c	; HL->entry string
+	push	d	; save comparison string
+	call	@STCMP	; compare em
+	pop	d	; recover comparison string
+	jrz	Match	; (we have a hit)
+	pop	h	; recover ->middle of this address
+	djnz	Loop	; continue if more to do
+
+; we have no match, and HL->middle of last address in the
+; table.  Increment it, and return A=FF, Z false.
+
+	inx	h
+	pop	b	; discard saved count
+	ori	255	; A=FF, Z false
+	pop	b
+	ret
+
+; we have a match.  HL->NUL at end of matching string.	Set
+; up A=index of matching entry and return Z true
+
+Match:
+	mov	a,b	; remaining loop count
+	pop	b	; BC=garbage (stacked HL)
+	pop	b	; B=original count
+	sub	b	; A = -(entry index)
+	cma ! inr a	; complement that
+	cmp	a	; force Z true
+	pop	b
+	ret
+
+	end
+	; B=original count
+	sub	b	; A = -(entry index)
+	cma ! inr a	; complement that
+	cmp	a	; force Z true
+	pop	b
+	re	name	'STRCMP'
+	title	'STRCMP -- compare two strings'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Compare the string addressed by DE to the string addressed
+; by HL.  Return the flags set as for subtracting the latter
+; from the former.  Return HL and DE updated to the unequal
+; byte (or to the matching NULs) and A containing the last
+; DE byte tested.
+;
+; interface: STRCMP macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+
+; note that when one string is a leading substring of the other,
+; as in "ABC" versus "ABCD", the shorter string will appear to
+; be the lesser one -- the comparison of NUL and not-NUL will
+; end the loop.  We only need to test specifically for a NUL
+; when the bytes are equal, and finding one then sets the flags
+; correctly (i.e. Z true)
+
+	public	@STCMP
+@STCMP:
+Loop:
+	ldax	d
+	cmp	m
+	rnz
+	ora	a
+	rz
+	inx	d
+	inx	h
+	jmp	Loop
+
+	end
+rectly (i.e. Z true)
+
+	public	@STCMP
+@STCMP:
+Loop:
+	ldax	d
+	cmp	m
+	rnz
+	ora	a
+	rz
+	inx	d
+	inx	h
+		name	'STRLEN'
+	title	'STRLEN -- compute length of string'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Count the number of bytes in a string, exclusive of the NUL
+; at its end.  Return the address of the NUL in DE and the
+; count in HL.
+;
+; interface: STRLEN macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+	maclib	smallz80
+; We use the Z80 instruction CPIR to find the NUL byte.  CPIR
+; decrements BC and increments HL for every byte compared, then
+; stops if [A] matches the byte HL used to point to.  If we
+; start BC at zero, it will contain the negative of (count+1)
+; when the instruction stops.  Inverting those bits yields
+; the count as a positive number.
+
+	public	@STLEN
+@STLEN:
+	push	psw
+	push	b
+
+	xra	a	; a zero for comparison
+	mov	b,a
+	mov	c,a	; initial count of zero in BC
+	xchg		; CPIR uses, increments, HL
+	cpir
+	dcx	h	; back up to the NUL
+	xchg		; string address back to DE
+
+	mov a,b ! cma ! mov h,a
+	mov a,c ! cma ! mov l,a
+
+	pop	b
+	pop	psw
+	ret
+
+	end
+L
+	xchg		; string address back to DE
+
+	mov a,b ! cma ! mov h,a
+	mov a,c ! cma ! mov l,a
+
+	pop	b
+	pop	psw
+	ret

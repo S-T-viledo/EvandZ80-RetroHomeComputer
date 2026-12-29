@@ -1,0 +1,568 @@
+                            Section I
+
+                          Introduction
+
+Thå DJ2/Â disë controlleò wheî combineä witè á CPÕ board¬  memorù  
+anä  CRÔ  Terminaì presentó thå useò witè á  floppù  baseä  S-10° 
+computeò  system®   Morro÷ Designó supplieó thå CP/Í Versioî  2.² 
+operatinç  systeí witè  systemó configureä foò thå DJ2/Â systems®  
+Normaì  configurationó uså thå seriaì porô oî thå dê aó thå  CP/Í 
+Consolå device® 
+
+CP/Í  ió  thå  industrù standarä operatinç  systeí  foò  8080/z8° 
+baseä systems®   Thå DJ2/Â readó anä writeó ¸ incè singlå densitù 
+IBÍ  374°  compatablå disketteó allowinç thå useò accesó tï  CP/Í 
+programó  whicè havå beeî recordeä oî  otheò  systems®   Althougè 
+singlå densitù allowó storagå oæ onlù 25¶ Kbyteó peò diskette¬ iô 
+ió  currentlù  thå  onlù  standarä oæ  compatibilitù  iî  ¸  incè 
+diskettes®  Alì disketteó recordeä oî youò DJ2/â systeí whicè arå 
+tï  bå  transferreä tï otheò CP/Í machineó shoulä bå recordeä  iî 
+single density format.
+
+                        Diskette Formats
+
+Softwarå  includeä  witè  thå DJ2/â  containó  á  formaô  prograí 
+(FORMT#.COM© whicè allowó thå useò tï formaô disketteó iî variouó 
+formats®   Thå  12¸ bytå singlå densitù formaô optioî allowó  thå 
+useò  maximuí  compatabilitù  witè  otheò  systemó  witè  minimuí 
+storage®   Iô  shoulä  bå  useä  onlù wheî disketteó  arå  tï  bå 
+transferreä  tï otheò noî DJ2/Â systems®   Wheî  maximuí  storagå 
+capacitù  ió  desireä oò wheî disketteó arå tï bå useä  iî  DJ2/Â 
+systemó  only¬  thå  102´  byte/sectoò formaô shoulä  bå  chosen® 
+
+NOTEº Duå tï thå sizå oæ thå Morro÷ Designó CP/Í implementation¬ 
+      disketteó  whicè arå tï havå thå operatinç systeí  residenô 
+      (ablå tï bå colä booteä from© oî theí MUSÔ bå iî 120´  bytå 
+      sectoò format®  Thå 12¸ byte¬ singlå densitù diskó arå datá 
+      disketteó   onlù  anä  cannoô  havå  thå  operatinç  systeí 
+      resident®   Thå Morro÷ Designó SYSGEN.COÍ prograí wilì  puô 
+      thå  operatinç  systeí ontï á 102´ bytå formatteä  diskettå 
+      buô  wilì reporô erroró iæ thå diskettå ió formatteä  otheò 
+      than 1024 byte / sector.
+
+Thå  CP/Í operatinç systemó reserveó thå firsô twï trackó oæ  thå 
+diskettå foò thå operatinç systeí (tracë ° anä 1)®   Iî addition¬ 
+tracë  °  sectoò  ±  (thå verù firsô  sectoò  oî  thå  diskette)¬ 
+containó á CP/Í colä booô loader®   Thió ió á prograí which¬ oncå 
+loadeä  intï  memorù  bù  thå  DJ2/Â  controller¬   commandó  thå 
+controlleò  tï loaä iî thå CP/Í operatinç systeí froí thå  systeí 
+trackó intï memorù anä theî enteò thå operatinç system®   Tracë ² 
+ió reserveä foò thå CP/Í directorù anä containó imformatioî abouô 
+thå fileó oî thå diskettå (e.g®  ho÷ biç thå filå ió anä wherå iô 
+ió  storeä  oî  thå  diskette)®   Iô ió likå á roaä  mağ  oæ  thå 
+diskette.
+
+Š
+
+                           Section II
+
+                   The 1791 Floppy Controller
+
+
+Thå  DJ2/Â disë controlleò makeó uså oæ thå Westerî Digitaì  179± 
+LSÉ  disë controlleò chiğ (optionallù thå Fujitsõ 886¶ oò  8876)®  
+Thió  reduceó thå partó anä softwarå overheaä  dramaticallù  froí 
+firsô generatioî controllers®  Thió controlleò chiğ wilì reaä anä 
+write single and double density disktettes.
+
+Thå  179±  chiğ haó ´ registeró whicè residå iî the DJ2/Â  memorù 
+map®   Thå  179±  haó  inverteä datá lineó whicè ió  whù  thå  DÊ 
+invertó thå datá buó internallù froí thå S-10° bus®   Thió  meanó 
+alì  179± functionó gï througè á doublå inversioî oò arå thå samå 
+iî  thå  179± registeró aó thå CPÕ registers®   Thió waó donå  tï 
+easå programminç requirementó foò softwarå foò thå DÊ board®  Thå 
+registers are as follows:
+
+
+          Memory Location          Function
+
+              FBFAè                179±  Statuó  Registeò  (reaä )
+
+              FBFAè                 179± Commanä registeò  (write)
+
+              FBFDh                Track register  (read/write)
+
+              FBFEh                Sector Register (read/write)
+
+              FBFFh                Data register
+
+
+                         Status Register
+
+(NOTEº  discussioî  herå abouô thå statå oæ bitó ió theiò  actuaì 
+        statå  aó reaä froí thå 179± controlleò anä ió  ho÷  theù 
+        would appear to the host CPU.)   
+
+Thå statuó registeò containó imformatioî regardinç thå completioî 
+oæ thå lasô commanä issueä thå controlleò chip®  Thió imformatioî 
+changeó depenadanô upoî thå commanä executed®   Upoî receipô oæ á 
+command¬  thå  busù statuó biô (datá biô 0© ió seô higè  anä  alì 
+otheò statuó bitó arå cleareä tï 0.
+
+Datá  biô  ±  oæ  thió  registeò ió thå  Indeø  signaì  froí  thå 
+selecteä disë drivå wheneveò á seeë commanä ió issued®   Wheneveò 
+á commanä whicè requireó readinç oò writinç tï thå diskettå  thió 
+statuó  biô becomeó thå DRÑ (DATÁ REQUEST© line®    Wheî thió biô 
+ió higè durinç á reaä operation¬ iô meanó thå Datá registeò haó á 
+bytå  oæ datá tï bå transferreä tï thå CPU®   Thió datá  musô  bå 
+reaä bù thå CPÕ beforå thå nexô bytå comeó froí thå diskettå intï 
+thå  datá  register®   Wheî  thió  biô ió  higè  durinç  á  writå Šoperation¬  thå  nexô characteò destineä foò thå diskettå musô bå 
+writteî  intï  thå datá register®   Thió statuó biô  ió  alsï  aî 
+actuaì  signaì outpuô oæ thå 179± controller®   Thå DÊ useó  thió 
+outpuô  ratheò  thaî samplinç thå statuó registeò (morå  oî  thió 
+later).
+
+Datá  biô  ²  wheî higè durinç á seeë operatioî ió  thå  Tracë  ° 
+signaì  froí thå selecteä disë drive®   Wheî higè thió  indicateó 
+thå  disë  drivå headó havå reacheä tracë 0®   Durinç á  reaä  oò 
+writå  operatioî  thió  biô becomeó Losô Data®   Wheî  higè  thió 
+indicateó thaô thå CPÕ diä noô responä correctlù tï thå DRÑ line®  
+Thió  meanó  thaô  thå datá registeò  overfloweä  durinç  á  reaä 
+operation.
+
+Datá biô ³ ió thå CRÃ erroò linå which¬  wheî high¬ indicateó thå 
+lasô commanä waó noô sucessfuì becauså thå CRÃ patterî aô thå enä 
+oæ á headeò oò datá fielä diä noô matcè whaô waó writteî ontï thå 
+diskette. 
+
+Datá  biô  ´ wheî high¬  indicateó á seeë errï occurreä durinç  á 
+disë  drivå  heaä seeë operatioî (headó arå noô  oî  thå  correcô 
+tracë  oî  completioî oæ thå command)®  Wheî higè durinç  á  disë 
+read/writå  operatioî indicateó thaô thå tracë anä sectoò  numbeò 
+whicè  waó  tï  bå reaä oò writteî coulä noô bå  matcheä  bù  thå 
+controller chip.
+
+Datá  biô µ wheî high¬  indicateó thå headó arå loadeä subsequenô 
+tï á seeë typå operatioî (settled¬  oî tracë anä iî contacô  witè 
+thå media)®   Durinç á writå operatioî thió biô indicateó á writå 
+faulô   wheî  higè  (drivå  becamå  noô  readù  durinç  á   writå 
+operation).
+
+Datá  biô  ¶ wheî high¬  indicateó thå diskettå iî teè  currentlù 
+selecteä  drivå haó beeî writå protecteä (writå protecô notcè  oî 
+diskette is not covered).
+
+Datá biô 7¬  wheî high¬ indicateó thå currentlù selecteä drivå ió 
+noô readù (diskettå ió noô inserteä oò poweò haó noô beeî applieä 
+or the drive is not jumpered/connected correctly).
+
+
+
+                        Command Register
+
+Thå  commanä registeò ió á writå onlù register®   Valueó  writteî 
+intï  thió  registeò  wilì causå thå 179± tï  begiî  executinç  á 
+command®   Thå 179± commandó arå listed below.
+
+
+             (tables 1-5 of the WD manual pages 4-6)
+
+
+
+
+                     Š
+
+
+          
+
+
+
+                         Track Register
+
+Thå  tracë  registeò containó thå numbeò oæ thå tracë  whicè  thå 
+currentlù  selecteä  drivå  headó arå on®   Durinç  á  read/writå 
+operation¬  thå  contentó  oæ thió registeò arå compareä  tï  thå 
+tracë  bytå  iî thå headeò fielä tï insurå á  matcè  (oî  correcô 
+track)®  Iæ  thå byteó dï noô compare¬  datá biô ´ oæ thå  statuó 
+registeò ió set®   Oî á seeë operation¬  thå contentó oæ thå datá 
+registeò  wilì  contaiî  thå  ne÷  tracë  thå  headó  arå  tï  bå 
+positioneä  oî  anä  ió  compareä tï  thå  tracë  register®   Thå 
+controlleò wilì thå steğ thå headó iî thå appropriatå  direction¬ 
+thå  numbeò oæ stepó requireä tï puô thå headó oî thå ne÷  track®  
+Thå  tracë  registeò  ió  theî updateä oî  thå  completioî  oæ  á 
+successful seek operation.
+
+
+                         
+                         Sector Register
+
+Thå  sectoò  registeò ió onlù pertinenô tï read/writå  operationó 
+anä containó thå nexô sectoò whicè ió tï reaä oò written®   Iô ió 
+compareä tï thå sectoró oî thå currenô tracë foò á match®   Iæ nï 
+matcè ió found¬  datá biô ´ oæ thå statuó registeò wilì bå seô 
+and the command will be aborted.
+
+
+                          Data Register
+
+
+Thå 179± Datá registeò containó thå tracë whicè thå headó oæ  thå 
+selecteä  drivå  arå  tï bå positioneä durinç á  seeë  operation®  
+Durinç á reaä operation¬  thió registeò containó thå bytå oæ datá 
+whicè haó beeî reaä froí thå disë drive®    Thió datá musô bå raä 
+bù  thå  hosô CPÕ beforå thå neø bytå oæ datá  arriveó  froí  thå 
+drivå  oò   Datá  biô  ²  oæ thå  statuó  registeò  wilì  bå  seô 
+indicatinç  thå  controlleò haó losô somå data®   Durinç á  writå 
+operatioî thió registeò containó thå datá whicè ió tï bå  writteî 
+tï thå diskette®   Foò eacè ne÷ bytå writteî tï thå diskettå thió 
+register will be updated by the host CPU.
+
+
+
+
+
+
+
+
+Š
+
+
+
+                           Section III
+
+                          Drive Control
+
+Thå  DÊ  haó beeî designeä tï interfacå witè industrù  standarä  ¸ 
+incè floppù drivå viá á 5° piî flaô cable®  Thió cablå plugó intï 
+the DJ board at top of board (connector P2).
+
+Alì  signaì  lineó  cominç froí thå disë  driveó  arå  terminateä 
+(pulleä uğ tï +µ voltó througè á 18° resistor)®   Alì lineó whicè 
+gï tï thå disë driveó arå driveî witè TTÌ typå driveró capablå oæ 
+sinkinç 2´ ma®   Alì odä numbereä lineó oî thå 5° piî flaô  cablå 
+are grounded on the controller to reduce cable crosstalk.
+
+Thå  DÊ controlleò caî controì uğ tï ´ eighô incè drives®   Theså 
+driveó  "share¢  thå drivå signaì lineó goinç tï thå  controller®  
+Onlù onå disë drivå ió alloweä tï drivå thå signaì lineó bacë  tï 
+thå  controlleò  buô  alì driveó "listen¢ tï thå  controì  signaì 
+lineó cominç froí thå controller®    Thió ió accomplisheä bù  uså 
+oæ thå drivå selecô lines®   Wheî multiplå driveó arå used¬  theù 
+musô  bå  jumpereä tï determinå whicè drivå theù wilì responä  tï 
+(Drivå 1- drivå 4)®  Wheî á commanä ió senô tï á drive¬  onlù thå 
+drivå  thaô  matcheó  thå selecô lineó froí thå  controlleò  wilì 
+respond®   Alì  otheò driveó wilì ignorå thå command®   Thå  booô 
+drivå (CP/Í 'A§ drive© witè alì Morro÷ softarå ió drivå 1.
+
+Thå  onlù directlù programmablå controì oveò thå disë drivå  froí 
+softwarå  ió thå drivå selecô registeò (aô memorù addresó FBF9h)®  
+Thå  lo÷ µ bitó oæ thió registeò selecô á drivå  and¬  oî  doublå 
+sideä drives¬  á heaä oî thå selecteä drive®  Thå bitó arå mappeä 
+aó follows:
+
+Bit 3     Bit 2     Bit 1     Bit 0        Drive selected
+
+ 1         1          1         0            Drive 1 ('A')
+ 1         1          0         1            Drive 2 ('B')
+ 1         0          1         1            Drive 3 ('C')
+ 0         1          1         1            Drive 4 ('D')
+
+NOTE: Only one of the lower four bits can be low at one time or
+      morå  thaî onå drivå wilì bå selecteä causinç  datá  erroró 
+      when reading.
+
+Iî  additioî tï thå bitó abovå thió porô alsï controló whicè sidå 
+oæ á doublå sideä drivå ió selected®  Biô ´ oæ thió registeò wheî 
+higè  selectó sidå ° anä wheî lo÷ selectó sidå ±  driveó ®  
+
+Controì  oæ  alì thå otheò drivå signaì lineó ió handleä  bù  thå 
+179±  Floppù Disë Controlleò chiğ anä arå noô directlù accessablå 
+tï thå programmeò trrougè registers.
+Š
+               DJ Drive Interface Signal summary:
+
+
+Pin       Direction      Description
+
+46        from drive     Read Data - Composite clock and
+                         data from the read heads of the 
+                         drive.
+
+44        from drive     Write Protect - low when the diskette
+                         currently in drive is write protected.
+
+42        from drive     Track 0   -    low when the heads of
+                         the drive have reached track 0
+
+4°         tï  drivå     Writå Gatå -  Wheî lo÷  indicateó  thå 
+                         controller is writing data to the drive
+                         on the write data line.
+
+3¸         tï  drivå     Writå Datá - containó thå  datá  whicè 
+                         will be recorded on the diskette when
+                         write gate is active.
+
+3¶         tï  drivå     Steğ - lo÷ goinç pulså  commandó  thå 
+                         headó  oæ thå drivå tï movå tï thå  nexô 
+                         tracë.
+
+3´         tï  drivå     Directioî - wheî higè thå  headó  wilì 
+                         movå  tï tracë zerï wheî á steğ pulså ió 
+                         issued®   Wheî low¬  thå headó wilì movå 
+                         awaù  froí tracë ° wheî á steğ pulså  ió 
+                         issued.
+
+3²        tï drivå       Drivå Selecô ´ - Wheî lo÷ enableó  drivå 
+                         4 to be accessed.
+
+3°        tï drivå       Drivå Selecô ³ - Wheî lo÷ enableó drivå 
+                         3 to be accessed.
+
+28        tï drivå       Drivå Selecô 2 - Wheî lo÷ enableó drivå 
+                         2 to be accessed.
+
+26        tï drivå       Drivå Selecô 1 - Wheî lo÷ enableó drivå 
+                         1 to be accessed.
+
+2²        froí drivå     Readù - lo÷ wheî thå selecteä drivå  ió 
+                         readù  tï accepô á commanä (diskettå  ió 
+                         inserteä  correctlù  anä ió spinninç  aô 
+                         thå correcô speed).
+
+2°        froí drivå     Indeø - indicateó tï thå controlleò thaô 
+                         thå  diskettå iî thå selecteä drivå  haó 
+                         completeä onå revolution.
+Š.paŠ1¸         tï  drivå     Heaä Loaä - wheî lo÷  wilì  presó  thå 
+                         heads against the media in the selected 
+                         drive.
+
+16ª        tï drivå      Iî uså - wheî lo÷ wilì causå thå  activitù 
+                         lighô oî thå fronô dooò tï lighô (useä oî 
+                         singlå  sideä driveó onlù).
+
+14*        tï  drivå     Sidå Selecô - useä  oî  doublå  sideä 
+                         driveó  tï  selecô  whicè sidå  wilì  bå 
+                         accessed®   Wheî  higè  sidå °  wilì  bå 
+                         selected¬ wheî lo÷ wilì selecô sidå 1.
+
+1°         froí  drivå   Doublå Sideä - wheî lo÷ indicateó  thå 
+                         selecteä drivå ió doublå sideä anä haó á 
+                         doublå sideä diskettå installed.
+
+ ²         tï  drivå     Lo÷ currenô  - wheî lo÷  reduceó  thå 
+                         writå currenô applieä tï thå heaä durinç 
+                         á  writå operation®   Normallù thió linå 
+                         ió  broughô  lo÷ wheî writinç oî  trackó 
+                         beyonä  4³  duå tï thå increaså  iî  biô 
+                         densitù oî thå innermosô tracks.
+
+* These lines are connected together on teh DJ PC board.
+
+
+
+
+
+
+                           Section IV
+
+                           Serial Port
+
+Thå  DJ²  containó  á  hadwarå  Universaì  Asynchronouó  Receiveò 
+Transmitteò (UART© chip®   Thió chiğ replaceó severaì MSÉ anä SSÉ 
+circuitó  iî onå versatilå 4° piî package®   Thió UARÔ  (locatioî 
+14D©  provideó  aî  RS-23²  communicationó  interfacå  foò   easù 
+connection to a standard video display terminal.
+
+Thå  seriaì  porô caî communicatå witè deviceó aô speedó froí  5° 
+Bauä  tï  19.² Kbauä (selecatblå bù switcheó  aô  boarä  locatioî 
+13C)®   Iî  additioî tï bauä ratå selection¬  thå useò caî selecô 
+the number of data bits, stop bits and parity via these switches.
+Thå  vasô majoritù oæ useró wilì connecô theiò terminaì  tï  thió 
+porô  foò  thå  CP/Í  console®   Mosô populaò  terminaló  caî  bå 
+quickly interfaced to the DJ by setting the switches as follows:
+
+.paŠ                  Switch SW2 (located at 13C):
+
+          Paddle         State         Function
+
+            1             off           9     B
+            2             off            6     A
+            3             off             0     U
+            4              on              0     D
+            5             off           8 Data bits
+            6             off           2 Stop Bits
+            7             off           Even Parity
+            8             off           Inhibit Parity
+
+
+Therå  ió  onå  read/writå registeò anä onå  reaä  onlù  registeò 
+ascociateä witè thå seriaì port®   Alì datá ió transferreä tï anä 
+froí  thå UARÔ viá thå registeò aô memorù locatioî  FBF8h®   Datá 
+whicè  ió tï bå senô tï thå terminaì shoulä bå complementeä  (duå 
+tï  thå inverteä datá buó oî thå DJ© anä theî writteî  tï  memorù 
+locatioî  FBF8h®   Likewiså  datá tï bå receiveä froí thå  seriaì 
+porô   ió   obtaineä  bù  readinç  memorù  locatioî   FBF8è   anä 
+complementing the data obtained.
+
+Thå otheò registeò asociateä witè thå UARÔ ió thå Statuó registeò 
+locateä aô memorù addresó FBF9h®   Thió registeò musô bå examineä 
+iî ordeò tï telì iæ thå UARÔ haó jusô receiveä á characteò oò  ió 
+readù  tï accepô á characteò foò transmission®   Therå arå reallù 
+onlù  twï  bitó  oæ thió registeò whicè arå  applicablå  foò  thå 
+majority of applications: TBRE (bit 3) and DR (bit 2).  
+
+Thå TRBÅ biô musô bå examineä everytimå á characteò ió tï bå senô 
+tï thå seriaì porô tï assurå thå lasô charcateò senô haó finisheä 
+beforå  attemptinç  tï senä thå  nexô  charcater®   Upoî  readinç 
+locatioî FBF9è thå useò wilì expecô thió biô (biô 3© tï bå lo÷ iæ 
+thå  UARÔ  ió readù tï senä á characteò anä higè iæ thå  UARÔ  ió 
+busù sendinç ouô thå lasô character® (seå softwarå example)
+
+
+          org  100h
+
+status    equ  0FBF9h         ;DJ Uart status register
+data      equ  0FBF8h         ;DJ Uart data register
+
+»  calì routinå witè characteò tï prinô iî registeò c¬ registeò á 
+;  is not preserved upon return
+
+conout:   lda  status         ;read the uart status register
+          ani  08             ;check for TBRE high
+          jnz  conout         ;loop until TBRE goes low
+          mov  a,c            ;get the character to send
+          cma                 ;complement for DJ inverted bus
+          sta  data           ;write the uart data register
+          ret 
+
+ŠThå  DÒ  biô ió examineä eacè timå thå softwarå  ió  expectinç  á 
+characteò tï bå recieveä froí thå seriaì terminal®   Upoî readinç 
+memorù locatioî FBF8è thå useò wilì expecô thió biô (biô 2© tï bå 
+lo÷  iæ  thå UARÔ haó recieveä á characteò froí thå terminaì  anä 
+high if no character has been received. (see software example).
+
+          org  100h
+
+status    equ  0FBF9h         ;DJ Uart status register
+data      equ  0FBF8h         ;DJ Uart data register
+
+»  register a is not preserved and upon return contains character
+;  received from terminal
+
+conin:    lda  status         ;read the uart status register
+          ani  04             ;check for DR high
+          jnz  conout         ;loop until DR goes low
+          lda  data           ;get the character
+          cma                 ;complement for DJ inverted bus
+          ret 
+
+
+Thå  seriaì porô connectioî tï thå DJ2d/Â ió viá · piî Moleø typå 
+connectoò aô uppeò lefô corneò oæ thå board®   Thå connectoò  foò 
+thå  DÊ  boarä ió includeä witè thå board®   Mosô terminaló  wilì 
+requirå á DB-25Ğ (ITÔ Canon© typå connectoò aô thå terminaì  end® 
+Cablå  lengthó shoulä bå kepô aó shorô aó possiblå tï insurå datá 
+integrity.  Thå standarä seriaì connection would be:
+
+
+
+
+
+
+
+
+
+
+                    
+                            FIGURE 1
+
+
+
+                            Section V
+
+                   Software and Hardware Notes
+
+Thå  DJ2/Â controlleò haó somå uniquå hardwarå onboarä tï  handlå 
+thå  datá transferó tï anä froí thå diskettes®   Commandó sucè aó 
+seekinç anä readinç statuó oò issuinç á commanä arå  asynchronouó 
+commandó  whicè  meaî  theù maù bå executeä  aô  anytimå  withouô 
+regarä tï thå datá oî thå diskette®  Commandó whicè reaä oò writå 
+datá  meaî thå CPÕ musô bå synchronizeä tï thå disë drivå anä thå 
+1791®   Remembeò thaô oî á reaä operation¬ thå 179± caî holä onlù 
+onå  bytå froí thå disë anä thió bytå musô bå reaä bù thå CPÕ  oò Šaî  erroò wilì result®   Likewiså oî á writå operation¬  thå  CPÕ 
+musô  alwayó  writå thå datá tï thå 179± bytå bù bytå beforå  thå 
+datá  ió  senô tï thå diskette®   Thå DJ2/Â useó waiô  stateó  tï 
+accomplish this synchronization.
+
+Á  waiô  statå meanó thaô thå hosô CPU'ó readù linå  ió  asserteä 
+(piî  7² oî thå S-10° buó ió broughô low)®   Thió readù  linå  ió 
+controlleä  bù thå 179± DRÑ biô (Datá Request© forcinç thå CPÕ tï 
+becomå synchronouó witè thå 1791®   Datá ió typicallù writteî anä 
+reaä  froí  thå disë aô thå ratå oæ onå bytå everù 1¶  useã  (MFÍ 
+Doublå density)®  Thió meanó thaô thå CPÕ musô reaä oò writå thió 
+data every 16 usec.  
+
+Oî  á reaä operatioî thå CPÕ ió entereä intï á tighô  instructioî 
+looğ wherå iô readó á bytå oæ datá froí thå controlleò anä storeó 
+iô  untiì  thå INTRÑ linå oî thå 179± goeó higè  (indicatinç  thå 
+commanä haó completed®  Á typicaì reaä routinå mighô looë like:
+
+
+               org 100
+
+data   equ  0FBFFh                 ;1791 data register
+status equ  0FBFAh                 ;1791 status register
+
+          lxi  d,data              ;pointer to the data register
+          lxi  h,200h              ;destination of read data
+          mvi  c,ff                ;byte count for 1024 bytes
+rdloop:   ldax d                   ;get the data from 1791
+          mov m,a                  ;store it
+          inx  h                   ;bump pointer
+          ldax d
+          mov  m,a
+          inx  h
+          ldax d
+          mov  m,a
+          inx  h
+          dcr  c                   ;bump count
+          ldax d
+          mov  m,a
+          inx  h
+          jnz  rdloop
+          jmp 00
+          
+          end          
+                    
+Iô  ió  importanô  thå looğ bå tighô tï bå surå  thå  instructioî 
+executå  beforå thå nexô bytå froí thå disë tï thå 179±  arrives®  
+Thå stalì logiã oî thå DÊ hangó afteò eacè bytå ió reaä froí  thå 
+datá registeò untiì thå nexô DRÑ froí thå 179± arrives®   Thå CPÕ 
+theî haó 1¶ useã tï geô thå bytå anä storå it..®  hencå thå tighô 
+loop requirements.
+
+
+Thå  writå  operatioî  ió  thå samå  procedurå  iî  reverse®  Thå 
+followinç would be a typical write data to disk routine:Š
+data   equ  0FBFFh                 ;1791 data register
+status equ  0FBFAh                 ;1791 status register
+
+          lxi  d,data              ;pointer to the data register
+          lxi  h,200h              ;destination of read data
+          mvi  c,ff                ;byte count for 1024 bytes
+
+wrloop:   mov  a,m                 ;get write data from ram
+          inx  h
+          stax d                   ;write it to disk
+          mov  a,m
+          inx  h
+          stax d
+          mov  a,m
+          inx  h
+          stax d
+          dcr  c                   ;bump count
+          mov  a,m
+          inx  h
+          stax d
+          jnz  wrloop
+          jmp  00
+          
+          end
+
+
+
+
+
+
+
+                                                                               

@@ -1,0 +1,63 @@
+Name     GAL_MEM;
+PartNo   ATF22V10C-U18;
+Date     2026-09-20;
+Revision 04;
+Designer Evander;
+Company  Personal;
+Assembly Z80 mainboard;
+Location U18;
+Device   g22v10;
+
+/* ATF22V10C-10SU, SOIC-24.  Pin assignment is fixed by the schematic. */
+/* Inputs */
+PIN 1  = CLK;
+PIN 2  = A7;
+PIN 3  = A6;
+PIN 4  = A14;
+PIN 5  = A15;
+PIN 6  = M1_N;
+PIN 7  = RESET_N;
+PIN 8  = MREQ_N;
+PIN 9  = IORQ_N;
+PIN 10 = WR_N;
+PIN 11 = RD_N;
+PIN 13 = D0;
+
+/* Outputs */
+PIN 14 = ROM_CE_N;
+PIN 15 = RAM_CE_N;
+PIN 16 = NOT_WR;       /* legacy net name; SN74HCT245 data direction */
+PIN 17 = DATA_OE_N;    /* SN74HCT245 OE# */
+
+/* Pin 23 is not connected on the PCB.  Its macrocell is the state bit. */
+PINNODE 23 = ROM_DISABLED;
+
+/* A normal I/O write to any C0h-FFh port with D0=1 disables the ROM.
+ * M1_N must be 1, excluding Z80 interrupt acknowledge cycles.
+ */
+BOOT_WRITE = !IORQ_N & !WR_N & M1_N & A7 & A6 & D0;
+
+/* Registered, reset-dominant sticky state. */
+ROM_DISABLED.d  = ROM_DISABLED # BOOT_WRITE;
+ROM_DISABLED.ar = !RESET_N;
+ROM_DISABLED.sp = 'b'0;
+
+/* ROM enabled: 0000h-3FFFh is ROM; 4000h-FFFFh is RAM.
+ * ROM disabled: RAM occupies the complete 64 KiB space.
+ * Both chip enables remain inactive outside a memory-request cycle.
+ */
+ROM_CE_N = MREQ_N # A15 # A14 # ROM_DISABLED;
+RAM_CE_N = MREQ_N # (!ROM_DISABLED & !A15 & !A14);
+
+/* Keep the sole CPU/system 245 enabled. The Z80 data pins and all system-bus
+ * devices are tri-stated outside their own cycles, while DIR selects the one
+ * legal driver during reads/writes. Gating OE with /WR deasserted the buffer
+ * on the same edge that CF latches /IOWR, violating write-data hold time.
+ *
+ * Keep CPU -> system direction throughout idle and write cycles.  Using
+ * !WR_N directly changed direction at the same edge that deasserted /IOWR,
+ * violating the CF card's write-data hold time.  Normal reads and IM2
+ * acknowledge require system -> CPU direction.
+ */
+NOT_WR    = RD_N & (IORQ_N # M1_N);
+DATA_OE_N = 'b'0;

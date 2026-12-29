@@ -1,0 +1,141 @@
+                 Introducing the M16
+
+
+Thå  CMÉ  5¢ Winchesteò driveó arå no÷ beinç integrateä intï  ouò 
+producô linå foò thå HDC/DMA®   Theù arå thå samå sizå anä  mounô 
+thå  samå waù intï ouò currenô cabineô schemå aó thå Seagatå  ST-
+50¶ (M5)®  Theù alsï havå thå samå poweò anä grounä connectoró aó 
+welì  aó  thå samå  poweò supplù requirementó aó  thå  M5®   Thió 
+meanó theù shoulä bå easù tï brinç intï production.
+
+Thå  followinç  arå  somå  noteó  oî  thå  drivå  foò  productioî 
+personnel:
+
+1.0 Assembly Eratta
+
+Thå  officiaì  parô numbeò oæ thå drivå ió thå CMÉ 561¹  anä  thå 
+drivå  haó 1¶ Megabyteó (formatted© oæ storage®   Usinç ouò  pasô 
+schemå  oæ  nomenclaturå though¬  thå drivå theî becomeó  aî  M1¶ 
+(Morro÷ number)®  (CMÉ calló iô á 561¹ becauså iô ió µ incè size¬ 
+¶  headó  anä  unformatteä storagå oæ 1¹ Mbyteó  foò  thoså  facô 
+fancieró amongsô you).
+
+Eacè oæ theså driveó comeó witè á tesô resulô papeò whicè  shoulä 
+bå  kepô witè thå drivå aô alì times®   Thió papeò containó  tesô 
+resultó  foò  thå drivå (anä datå oæ test© froí CMÉ anä alsï  thå 
+bad sector report (typically none).
+
+Eacè  drivå ió seô uğ witè á bluå resistoò terminatoò pacë  (jusô 
+likå thå M5© anä ió seô tï bå drivå 0®  Alì driveó shoulä bå lefô 
+configureä  aó succè foò shippinç unlesó thå subsysteí ió aî "Adä 
+drive"®   Tï configurå thå drivå foò otheò thaî drivå ° refeò  tï 
+technical section.
+
+
+
+1.1 CP/M Eratta
+
+Ouò currenô implementatioî oæ CP/Í foò thió drivå divideó iô intï 
+²  (two©  ¸  Megabytå  logicaì driveó similaò  tï  ouò  M1°  HDCÁ 
+software®  Iî á typicaì systeí witè á DJ/DMÁ theî thå systeí wilì 
+boot off the DJ/DMA with:
+
+          A,B: DJ/DMA 8"
+          C,D: DJ/DMA 5"
+          E,F: M16 Hard disk
+
+Then after a MOVCPM command, the system will look like:
+
+          A,B: M16 Hard Disk
+          C,D: DJ/DMA 8"
+          E,F: DJ/DMA 5"
+
+Thå samå CP/Í programó applù tï thå M1¶ (e.é BOOTM× anä FORMATMW© 
+buô  havå beeî changeä slightlù foò thió drive®   Iô ió importanô 
+noô  tï  uså  olä Mµ softwarå oî thå M1¶  drive®   Uså  onlù  thå Šcurrenô  Revisioî Å moä ³ releaså oæ CP/Í foò thió  drive®   Thió 
+releaså haó alì thå M1¶ parameteró iî thå softwarå anä wilì  alsï 
+worë  witè thå M5®   Alì tesô disketteó shalì bå obviouslù markeä 
+with the words M16 TEST ONLY on them.
+
+
+FORMATM×  haó aî optioî builô intï iô foò thå M16®   Tï formaô aî 
+M1¶ foò CP/Í (102´ bytå sectors© type:
+
+     FORMATMW CMI   <CR>
+
+To format the drive for Micronix format (512 byte sectors) type:
+
+     FORMATMW CMI SIZE 512 SKEW 6  <CR> 
+
+
+Thå MPZ8° EPROÍ haó alsï beeî changeä tï handlå thió drive®   Thå 
+currenô  releaså  ió  eminenô anä wilì  bå  labeleä  MON3.7´  anä 
+MON4.45.  All systems with M16s should have this level of EPROM. 
+
+
+1.2 MICRONIX Eratta
+
+Microniø  no÷ haó thå abilitù tï uså M1¶ drives®   Firsô brinç uğ 
+MOÓ oî thå stanä alonå floppù (thå M1¶ musô bå formatteä 51² bytå 
+sectors) and type:
+               
+               source m16init   <CR>
+
+froí thå shelì prompt®   Thå prograí wilì theî puô á filå  systeí 
+oî  thå M1¶ drivå anä wilì takå abouô ¸ minutes®   No÷ rebooô thå 
+systeí anä type:
+
+               M16BOOT   <CR>
+
+from CP/M and MOS will now be up and running.
+
+
+
+
+1.3  Additional software
+
+Therå  arå twï programó oæ intereó here¬  CHECK.COÍ anä  SHIP.COÍ 
+whicè arå useä internallù only®   Tï uså thå Checë prograí selecô 
+the M19 (H) option.  To use the ship program type:
+
+          SHIP M16    <CR>
+
+from CP/M. This will place the heads on track 305 for shipping.
+
+.paŠ
+
+
+
+1.4 Low level software considerations:
+
+Thå drivå caî accepô steğ pulseó aô 20° uó intervals®   Thereforå 
+thå HDC/DMÁ Loaä Constantó commanä shoulä senä á 0² foò thå firsô 
+argument®   Sincå  thå  heaä  settlå  ió  includeä  iî  thå  seeë 
+complete¬  á ° shoulä bå senô aó thå seconä argument®  Wheneveò á 
+RECAÌ  ió  issueä tï thå drivå (Steğ ouô witè FFFFè steğ  pulses© 
+thå thå step ratå shalì noô exceeä 3.° mó (non-buffereä mode).
+
+
+
+1.5 Technical Specs
+
+Power requirements:	+12V  @  2.0 A typical
+			+12V  @  3.5 A Max at power up
+
+			+5V   @ 0.9 A typical
+			+5V   @ 1.0 A max.
+
+
+Cylinders:	306
+
+Heads:		6
+
+Platters: 	3
+
+Surfaces:	6
+
+Average Access time:	85 ms
+Maximum Access time:   185 ms (track 0 to 305)
+
+
+The following is the jumper scheme for drive select:

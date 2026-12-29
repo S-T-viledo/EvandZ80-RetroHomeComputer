@@ -1,0 +1,147 @@
+               Application Note 5
+
+
+PRODUCT:  Decision 1 System
+
+DATE:     September 15, 1982
+
+SUBJECT:  RS-232 Serial cable for Decision 1
+
+
+
+
+Thå  Decisioî ± haó thå abilitù tï communicatå witè RS-23² seriaì 
+deviceó   usinç  eitheò  XON/XOF¬   hardwarå  (CTÓ  etc.©  oò  nï 
+handshake®   CP/Í  disketteó  arå distributeä witè  variouó  bauä 
+rateó anä handshakinç foò thå LSÔ device®   Thå Decisioî desë toğ 
+computer¬  unlikå  thå Rackmounô whicè useó thå Mulô  I/Ï  board¬ 
+useó   thå  Wunderbuó  I/Ï  boarä  anä  haó  nï  provisionó   foò 
+configurinç thå RS-23² connectionó viá jumpers®   Iô ió thereforå 
+necessarù tï builä cableó whicè wilì supporô thå variouó devices®  
+Iî addition¬  thå desë toğ haó aî artworë erroò whicè assignó piî 
+µ aó Carrieò Detecô (RLSD© anä piî ¸ aó Cleaò Tï Senä (CTS)®  Thå 
+cableó detaileä belo÷ takå thió intï account.
+
+Threå  cableó wilì handlå alì thå user'ó requirementó foò  seriaì 
+communicationó  witè Morro÷ Designó software®   Theså cableó wilì 
+requirå  twï DB-25Ğ typå connectoró (ITÔ Cannoî oò AMP© oî eitheò 
+enä  anä á lengtè oæ eitheò ¸ conductoò 2² g®  shieldeä wirå  foò 
+modemó  oò 6 conductoò 2² g®  shieldeä wirå foò  printeò  cables®  
+Terminaì  cableó  maù  bå constructeä witè  ´  conductor¬  2²  g® 
+shieldeä  wirå  iæ cosô necessitates®   Thå cableó shoulä  bå  nï 
+longeò  thaî  2µ  feeô  foò reliablå  operation¬  shoulä  havå  á 
+shielded shell on both connectors and  bå constucteä aó follows:
+
+
+                     MODEMS (Desk top)
+
+Thå  pinouô oæ thå Decisioî ± desë toğ seriaì porô  supportó  thå 
+DCÅ protocoì whicè meanó thå computeò maù bå hookeä directlù tï á 
+printeò  oò  terminaì witè á straighô ³  wirå  connection®   Thió 
+howeveò meanó thaô wheî usinç thå Decisioî ± witè á MODEM¬ á nulì 
+modeí  cablå musô bå used®   
+
+Thå pinouô oæ á nulì modeí cablå foò the Desk top is as follows:
+
+               DECISION 1          MODEM
+
+                  1                 1
+                  2                 3
+                  3                 2
+                  5                 8
+                  6                 6
+                  7                 7
+                  8                 5
+                 20                20                  Š
+
+                     MODEMS (Rack mount)
+
+Thå  pinouô  oæ thå Decisioî ± racë mounô  seriaì  porô  supportó 
+eitheò  thå DCÅ oò DTÅ protocoló whicè meanó thå computeò maù  bå 
+hookeä directlù tï á printeò terminaì oò modeí bù simplù changinç 
+thå appropriatå jumperó oî thå Mulô I/Ï board® Belo÷ ió á lisô oæ 
+the jumpers required and the cable pinout for modem operation:
+
+     Jumpers   -    J1 configures serial port 1
+                    J2 configures serial port 2
+                    J3 configures serial port 3
+
+
+     Jumpeò  thå appropriatå seriaì porô foò modeí communicationó 
+     as follows:
+
+
+                    A    -    B
+                    C    -    J
+                    D    -    K
+                    E    -    L
+                    F    -    M
+                    G    -    N
+                    H    -    I
+
+     The jumper area should look like:
+
+
+
+
+
+
+
+
+
+
+     The cable to the modem should be constructed as follows:
+
+               DECISION 1          MODEM
+
+                  1                 1
+                  2                 2
+                  3                 3
+                  5                 5
+                  6                 6
+                  7                 7
+                  8                 8
+                 20                20                  
+
+
+
+
+.paŠ                   Terminals and Printers
+
+
+Thå  cablå requireä tï comunicatå witè á terminaì oò printeò  caî 
+bå  constructeä sï thaô iô wilì worë witè botè thå tablå toğ  anä 
+thå   racë  mounô  system®    Thió  assumeó  thaô  thå   hardwarå 
+handshakinç  oî thå printeò ió viá piî 2° (mosô printeró  supporô 
+this)®   Belo÷  ió á cablå descriptioî foò botè thå desë toğ  anä 
+racë mounô computeò systemsº 
+
+           Decision 1           Printer/Terminal
+
+               1                        1
+               2                        2
+               3                        3
+               7                        7
+         * 5,6,8                     * 20
+            * 20                     *  5,6,8
+
+ª Noteº  Foò mosô terminals¬  alì thaô neeä bå connecteä arå pinó 
+         2,³  anä 7®   Thå cablå decribeä abovå ió foò  operatinç 
+         eitheò  á  terminaì oò printeò anä haó thå advantagå  oæ 
+         requiring only one cable to be stocked for both devices.
+
+
+The jumper configuration for the Mult I/O is as follows:
+
+               A    -    H
+               B    -    I
+               C    -    J
+               D    -    K
+               E    -    L
+               G    -    N
+
+
+The Mult I/O jumper area should look like:
+
+
+

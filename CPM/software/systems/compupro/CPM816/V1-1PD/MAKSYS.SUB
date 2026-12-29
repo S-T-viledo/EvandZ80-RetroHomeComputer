@@ -1,0 +1,8 @@
+
+; Make CPM.SYS system file for 816
+;	
+SW! ACT86 GBCBIOS.a86 o=40h h=CBIOS.h86 $1 $2
+PIP CPMX.h86=CPM.h86,CBIOS.h86
+Gencmd CPMX 8080 code[A41]
+PIP CPM.sys=CPMX.cmd
+ 

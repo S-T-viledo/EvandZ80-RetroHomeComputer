@@ -1,0 +1,104 @@
+
+
+
+
+
+
+                  HDC/DMA Adjustments
+
+
+
+Durinç  thå usefuì producô lifå oæ thå HDC/DMÁ disë controlleò iô 
+maù bå necessarù tï adjusô thå phase-lockeä looğ circuit®   Therå 
+arå  twï  potentiometeró  oî thå PÃ boarä whicè  seô  thå  centeò 
+frequencù  oæ  thå PLÌ anä thå chargå pumğ currenô oæ  thå  loop®  
+Thå  potó  arå  useä  tï allo÷ foò  variationó  iî  thå  discretå 
+componentó  aó  welì  aó variationó iî  thå  performancå  oæ  thå 
+varicağ (MV1404© anä havå beeî adjusteä anä sealeä aô thå factorù 
+foò correcô operation®   Thió procedurå shoulä bå followeä iæ thå 
+PLÌ  ió beinç eitheò checkeä oò re-adjusteä anä assumeó thå  tec
+hniciaî  haó botè experiencå witè anä accesó tï  aî  oscilloscopå 
+witè á 10° Mhú bandwidtè (Tektroniø 46µ oò equiv.).  
+
+Sincå  thå  datá transfeò rate oæ thå µ incè winchesteró (ST-50¶ 
+type© ió differenô froí thå transfeò rateó oæ ¸ incè driveó  (SA-
+100°  type)¬  therå arå twï differenô centeò frequencieó foò  thå 
+phase-lockeä  loop®   Whereveò  theiò  ió  á  differencå  iî  thå 
+frequencù adjustmenô procedures¬  thå SA-100° adjustmentó wilì bå 
+giveî  iî parenthesis®   Thå transfeò ratå foò thå ST-50¶ ió  5.° 
+Mbit/s®  Thå transfeò ratå foò thå SA-100° ió 4.3´ Mbit/s.
+
+
+
+
+                    SCOPE SETUP
+
+
+Channel  1:         1.0 Volt / Division
+Channel  2:         0.2 Volt / Division  
+Sweep Mode:         Alternate
+Coupling:           DC (Both channels)
+Trigger:            Auto / Channel 1 / Negative edge
+Timebaseº           2° nó ¯ Divisioî (oò smallesô divisioî 
+                    possible for your scope)
+Sweep Dly:          Normal
+
+
+
+
+1®  Instalì  HDC/DMÁ intï systeí anä applù power®   Á disë  drivå 
+    need not be connected to controller yet. 
+
+2®  Usinç aî insulateä cliğ leaä (aó shorô aó  possible)¬  grounä 
+    TP² locateä  aô 1Ä (neaò thå toğ righô corneò oæ  thå  bottoí 
+    voltagå regulatoò  heaô sink).
+Š3®  Placå scopå probå foò channeì ± oî piî 1± oæ IÃ aô  locatioî 
+    4C®   Placå  scobå probå foò channeì ² oî tesô poinô ± (TĞ 1© 
+    located just under IC 1B (74LS00).
+
+4®  Seô thå frequencù adjusô poô (boarä locatioî 1D© tï itó maxi
+    muí clockwiså rotation.
+
+5®  Adjusô  thå chargå pumğ balancå poô (locateä aô 1C© sï  thaô 
+    thå baså linå oæ thå voltagå appearinç oî scopå channeì ² ió 
+    centereä abouô thå ° volô linå (i.e® nï DÃ offseô present©.
+
+6®  Adjusô thå frequencù controì poô aô locatioî 1Ä foò á 1° Mhú 
+    waveforí (8.6¸ Mhú foò SA-1000© oî scopå channeì 1®  Witè thå 
+    scopå  settinç above¬  thå perioä shoulä bå µ divisionó  (6.³ 
+    divisionó foò thå SA-1000)®  Keeğ adjustinç poô tï obtaiî thå 
+    minimuí amounô oæ ripplå oî thå channeì ² waveform®   Thå twï 
+    waveforms should now appear to be in "lock" with each other. 
+    
+
+7®  Removå  thå jumpeò tï grounä froí TĞ 2®   Thå signaló shoulä 
+    remain synchronized to each other. 
+
+8®  Attacè á formatteä disë drivå tï thå controlleò usinç thå  3´ 
+    piî controì (5° piî foò SA-1000© anä 2° piî datá cables.
+
+9®  Usinç thå CP/Í disë utilitù DU.COÍ oò á similaò program¬  loç     
+    ontï  oò  accesó thå harä disë drive®  Thå waveformó  oî  thå     
+    scopå  shoulä remaiî iî locë shiftinç slightlù everytimå  thå     
+    controlleò ió issueä á reaä commanä sï aó tï syncronizå  witè     
+    thå disë data®   Wheî noô readinç thå disë data¬ thå PLÌ wilì     
+    agaiî becomå synchronizeä tï thå onboarä 1° Mhú (8.6¸ foò SA-    
+    1000© crystal.
+
+10® Iô  ió no÷ necessarù tï poweò thå computeò ofæ anä  theî  oî 
+    agaiî  tï  bå surå thå looğ wilì synchronizå  correctlù  eacè 
+    timå   poweò ió applied®  Wheî thå boarä ió firsô powereä up¬ 
+    iô  ió likelù thå looğ haó synchronizeä tï á harmoniã oæ  thå 
+    onboarä crystal®   However¬ afteò thå firsô timå thå disë haó 
+    beeî accesseä (reaä commanä haó beeî issued)¬  thå controlleò 
+    shoulä locë tï thå 1° Mhú (8.6¸ foò SA-1000© crystaì anä  thå 
+    disë data®  Repeaô thå poweò off/oî anä reaä sequencå severaì 
+    timeó  tï bå surå thió ió consistant®   Iæ thå looğ doeó  noô 
+    locë  eacè time¬  adjusô poô aô locatioî 1Ã (adjusteä iî steğ 
+    5© sï thå waveforí foò channeì ² haó á slightlù morå positivå 
+    DÃ  leveì thaî beforå (rotatå clockwise)®   Repeaô thió  steğ 
+    until loop behavior is consistant.
+
+11® Usinç  glyptoì  oò similaò sealant¬  seaì  potó  tï  prevenô 
+    accidental mis-adjustments of these pots.
+

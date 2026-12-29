@@ -1,0 +1,73 @@
+FGREP.C - Search File(s) For Fixed Pattern(s)
+          Version 1.03      February 11th, 1985
+
+USAGE: fgrep [-vclnhyefxps] [strings] <files>
+
+where:
+
+-v	All lines but those matching are printed.
+-c	Only a count of the matching lines is printed.
+-l	The names of the files with matching lines are
+	listed (once), separated by newlines.
+-n	Each line is preceded by its line number in the
+	file.
+-h	Do not print filename headers with output lines.
+-y	All characters in the file are mapped to upper
+	case before matching.  (This is the default if the
+	string is given in the command line under CP/M,
+	as CP/M maps everything on the command line to
+	upper case.  Use the -f options if you need both
+	lower and upper case.) Not a true (UNIX) "fgrep"
+	option (normally available under "grep" only),
+	bit too useful to leave out.
+-e	<string>.  Same as a string argument, but useful
+	when the string begins with a '-'.
+-f	<file>.  The strings (separated by newlines) are
+ 	taken from a file.  If several strings are listed
+	in the file, then a match is flagged if any of
+	the strings are mathed.  If -f is given, any
+	following argument on the command line is taken
+	to be a filename.
+-x	Only lines matched in their entirety are printed.
+-p	Each matched line is preceded by the matching
+	substring(s).  Not a UNIX "fgrep" option, but too
+	useful to leave out.
+-s	No output is produced, only status.  Used when
+	"fgrep" is run as a process that returns a
+	status value to its parent process.  Under CP/M, a
+	non-zero value returned by "exit()" may terminate
+	a submit file that initiated the program,
+	although this is implementation-dependent.
+
+NOTES:
+
+This is a Public Domain version of the UNIX utility FGREP.  It
+was written by Ian Ashdown of byHeart Software, and was published
+in the September '85 issue of Dr Dobbs Journal.
+This code was input by hand from the magazine, it has been checked
+and appears to work correctly, however there are no guarantees.
+
+As it stands it compiles with Aztec C under CPM80, no effort has
+been made to check it out under other compilers or systems.
+
+The last paragraph of the covering article in DDJ states:
+
+"If you come up with an original and fascinating use for the
+Aho-Corasick algorithm, or if you derive new utilities from
+fgrep, by all means let me know about it.  Better yet, donate
+your code to a public domain software group.  That alone would
+repay me for developing the code and writing this article."
+                                       - Ian Ashdown
+
+The assignment to Public Domain from the source code:
+
+This program may be copied for personal, non-commercial use
+only, provided that the copyright notice is included in
+all copies of the source code.  Copying for any other use
+without previously obtaining the written permission of the
+author is prohibited.
+
+For further information read the first couple of pages in
+the source file.
+
+Paul Cumberworth - 22nd Oct 1985

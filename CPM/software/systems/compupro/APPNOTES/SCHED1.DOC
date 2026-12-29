@@ -1,0 +1,170 @@
+                  S-100 Product Schedule Items
+
+
+1. TECHNICAL and/or INSTALLATION MANUALS
+    
+a. 8" Floppy    - This manual is brief and describes how to add
+                  aî  ¸  ¢ floppù tï á Decisioî É witè á  DJ/DMA®  
+                  Thió  manuaì musô handlå terminatioî anä  drivå 
+                  selectioî foò SA-801/85° drives®  Alsï includeó 
+                  cablå  parô numberó etc®   Thió manuaì wilì  gï 
+                  ouô witè alì 8¢ floppù adä drives.
+
+
+b. 5" FLoppy    - This manual is brief and  describes how to add
+                  a  5 ¢ floppù tï á Decisioî  É  witè á  DJ/DMA®  
+                  Thió  manuaì musô handlå terminatioî anä  drivå 
+                  selectioî  foò  Tandon¬   Seimenó  anä  Shugarô 
+                  drives®  Alsï includeó cablå parô numberó etc.
+                  Thió manuaì wilì gï ouô witè alì 5¢ floppù  adä 
+                  drives.
+
+c. 5" Hard disk - This manual is brief and  describes how to add
+                  á µ ¢ winchesteò drivå  tï á Decisioî  É   witè 
+                  á DJ/DMA®  Thió manuaì musô handlå  terminatioî 
+                  anä   drivå  selectioî  foò  CMÉ  anä   Shugarô 
+                  drives®  Alsï includeó cablå parô numberó etc.
+                  Thió  manuaì wilì gï ouô witè alì 5¢ winchesteò 
+                  adä drives.
+
+
+d® Centronicó  -  Brieæ installatioî anä testinç guidå foò  thå 
+                  Daisy to Centronics converter board (500-DTC).
+
+
+e. Mult I/O    -  How to add more onto Micronix
+
+f® CPM/MOÓ      -  Ho÷  tï  upgradå youò systeí froí  singlå  tï 
+                   multi-user.
+
+g® DJ/DMÁ       -  Revie÷ ne÷ manual® Adä Sectionó oî interfacinç 
+                   to drives.
+
+h®  WÂ I/Ï       -  Changeó foò ne÷ artworë (seriaì configuratioî 
+                    jumpers and how to hook in a printer etc.
+.paŠ2. Schematics
+
+a. MPZ80       -  ECNs into schematics and Rev 3 changes.
+
+b. DJ/DMA      -  Resistor values, Rev 4 changes and ECNs.
+
+c. WBI/O       -  ECNs into schematics and Rev 3 changes.
+
+d. DTC         -  Daisy to Centronics converter schematics
+                  need to be drawn.
+
+e. Add drives  -  5 and 8 inch drive product schematics.
+
+f. Mult I/O    -  ECNs into schematics
+
+g. Decision    -  Internal wiring diagrams
+
+h. Bill of Materials for all products.
+
+
+
+3.Layout
+
+a®  MPZ8°     -   ECNó intï artwork¬  addeä MAĞ RAÍ bit¬ removå 
+                  FPĞ anä adä 2732A®   Adä waiô statå jumperó foò 
+                  I/Ï  anä  Memorù froí FPGA®   FIø  R10/IÏ  trağ 
+                  problem. Change silkscreen.
+
+b®   DJ/DMÁ    -  Changå 273² tï 2764®   Replacå 211´ RAMó  witè 
+                  one 6116 2K X 8 RAM.  Add RESET via S-100 port.
+                  Investigatå  wayó tï fiø regulatoò  overheatinç 
+                  and PLL ground planes.
+
+c®   HD/DMÁ    -  Investigatå wayó tï fiø regulatoò overheatinç                   
+                  anä  PLÌ  grounä  planes®    Checë  foò   8X30µ 
+                  changes.
+
+
+d®  DTÃ        -  Centronicó adaptoò needó markingó foò piî ± anä 
+                  solder/componenô sides®   Alsï printer/computeò 
+                  designation.
+
+.paŠ4. Other Tasks
+
+a. S-100 Stabilization
+  
+     1) Strengthen chassis
+
+     2) Finalize power supply
+
+     3) Finalize half-high floppy plan
+
+     4) Finalize/ clean up indicator lamp
+
+     5) Finalize top cover, bezel, backpanel and silkscreen
+
+     6) FCC and 110V labeling/warnings
+
+     7) S-100 boards (clean up artwork)
+
+     8) Finalize internal wiring
+
+     9) Testing tactics
+
+     10© Determinå  problemó oæ producinç anä keeğ  oî  Customeò 
+         Service problems.
+
+     11) Establish outgoing Q.C. criteria.
+
+
+
+b. FCC testing
+
+c. Prototype and debug: DJ/DMA Rev 4
+                        MPZ80  Rev 4
+                        WB I/O Rev 3
+
+d® Writå DOWN.COÍ. HD/DMÁ disë editor/fixeò (similaò tï DU.COÍ 
+   buô  witè  direcô HD/DMÁ commandó ratheò thaî  througè  CP/M)®  
+   Thió wilì helğ ouò dealeró tï repaiò driveó witè blowî data.
+
+e® Miscellaneouó  diagnosticó foò Tesô anä Tecè anä dealeró  anä 
+   Xerox®   Possiblù  á menõ driveî diskettå witè standarä Morro÷ 
+   tesô routines.
+
+f® Checë  MOÓ foò bugó (witè addeä MULTI/Os¬  differenô  driveró 
+   etc.)
+
+g. CMI write on power down
+
+h. Production diskette problems
+
+i. Production minnie floppy problems.
+
+j. Qubex tests into PROM.
+
+k. Serialization for MPZ80 EPROMsŠl. Training
+
+m. Possible  MULT I/O and MOS hardware problems.
+
+n® CP/Í  E.4¬  FDJ.COÍ  anä  DÊ REÖ  2.°  testing¬  releaså  anä    
+   documentation.
+
+o. MOS cloning
+
+
+
+5. Ongoing projects
+
+a. Floppy evaluation - 5 inch, micro floppy, large capacity
+
+b. Winchester evaluation - 5 inch 10 Meg to large capacity.
+
+c. Technical support for Customer Service.
+
+d. Technical support for the TEst, Tech and production dept.
+   including test programs and proceedures for MOS and CP/M.
+
+e. Organization of S-100 drawings, ECO, ECN and SCN proceedures.
+
+
+
+
+6. SLAVE PROCESSOR PROJECTS
+
+ 

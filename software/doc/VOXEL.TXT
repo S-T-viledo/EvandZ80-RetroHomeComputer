@@ -1,0 +1,26 @@
+SUNWELL - a voxel landscape for Z80 + Tang Nano 20K HDMI
+
+Shell: RUN /BIN/VOXEL.ZE
+Or:    RUN /BIN/VOXEL.ZE 42   (seed 1..65535; default 2073)
+Requires the HDMI host GPU with VOXSET and VOX. Not a standalone demo.
+
+W/S forward/back, A/D strafe. Move the mouse to look around.
+Left click digs, right click builds. Release before the next edit.
+M reopens the PS/2 mouse. The crosshair stays in the screen centre.
+SPACE jumps. Move while airborne to land on a one-block ledge.
+B on the ground turns 360 degrees and shows the 32-flip average FPS
+at the top left. The last result stays visible until the next test.
+Without a mouse, use arrows or I/J/K/L, F to dig and G to build.
+1 grass  2 stone  3 bark  4 leaves  5 brick  6 crystal  7 sandstone
+Q returns to the shell. There is no save file.
+
+From spawn, tap A four times and follow the sandstone trail with W.
+Walk through the arch to the hills and woods. Or use A/D along the
+east-west trail. The world wraps on both axes. Use SPACE to climb.
+Try right click then two left clicks to expose the pedestal. Reach is five blocks.
+Only the bottom layer is protected. Edits last until you exit.
+
+The Z80 generates a 64x64x8 world and updates a moving 16x16x8 view
+on the GPU. It samples 320x240 rays and expands each pixel 2x2 onto
+the hidden 640x480 RGB332 page. Textures are generated in hardware.
+Only changed blocks are sent after startup. No mouse or TF card needed.

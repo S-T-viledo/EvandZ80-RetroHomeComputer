@@ -1,0 +1,2434 @@
+;===============================================================
+;
+;		EQUATES macro library
+;
+; This library contains equates for the names needed in all, or
+; most, assemblies: names of locations in the CP/M base page
+; and names of the ASCII control characters.
+;
+; For names of BDOS services, see SERVICE.LIB.
+; For names of BIOS services, see BIOS.LIB
+; For fields of the File Control Record, see FCR.LIB
+; For inner macros and special names used in macros, see
+; PROGRAM.LIB.
+;
+; History
+; initial code 13 March 84
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+
+; these names can be used in any conditional assembly operation.
+
+CpmLevel	equ	30h	; SET TO 22h FOR CP/M 2.2
+true		equ	0ffffh	; allows IF to succeed
+false		equ	00000h	; forces IF to fail
+
+
+; important locations in storage
+
+WarmStart	equ	0000h	; vector to BIOS re-boot
+BdosJump	equ	0005h	; vector to CP/M BDOS
+BdosAddress	equ	0006h	; address in the Bdos jump
+CpmPass1	equ	0051h	; ->first password in tail
+CpmPass1Len	equ	0053h	; length of 1st password
+CpmPass2	equ	0054h	; ->second password in tail
+CpmPass2Len	equ	0056h	; length of 2nd password
+CpmFcb		equ	005Ch	; default FCB, file operand 1
+CpmFcb2 	equ	CpmFcb+10h ; file operand 2
+CpmBuffer	equ	0080h	; offset to file buffer 80..FFh
+CpmTailLen	equ	CpmBuffer ; length of command tail
+CpmTail 	equ	CpmBuffer+1 ; the tail itself
+TransientArea	equ	0100h	; start of the .COM file
+
+; important ASCII values
+
+AsciiBEL	equ	07h	; Bell
+AsciiBS 	equ	08h	; Backspace
+AsciiTAB	equ	09h	; Tab
+AsciiLF 	equ	0Ah	; LineFeed
+AsciiFF 	equ	0Ch	; Formfeed
+AsciiCR 	equ	0Dh	; CarrierReturn
+AsciiSO 	equ	0Eh	; Shift-out
+AsciiSI 	equ	0Fh	; Shift-in
+AsciiDC1	equ	11h	; turn device on (was XON)
+AsciiDC2	equ	12h	; another turn-on
+AsciiDC3	equ	13h	; turn device off (was XOFF)
+AsciiDC4	equ	14h	; another turn-off
+CpmEof		equ	1Ah	; ^Z, end of ascii file
+AsciiESC	equ	1Bh	; escape character
+AsciiBlank	equ	20h	; blank
+AsciiDEL	equ	7Fh	; DEL, highest valid byte
+
+; Names related to file-attribute operations
+
+FcrLen		equ	40h	 ; size of a filedef
+
+FilePMread	equ	80h	; password at read level
+FilePMwrite	equ	40h	; password at write level
+FilePMdelete	equ	20h	; password at delete level
+
+FileAttF1	equ	40h	; bits for encoding a file
+FileAttF2	equ	20h	; attribute mask in a
+FileAttF3	equ	10h	; single byte -- four user
+FileAttF4	equ	08h	; attributes from filename
+FileAttRO	equ	04h	; and three attributes in
+FileAttSY	equ	02h	; the filetype.
+FileAttAR	equ	01h
+; attributes from filename
+FileAttRO	equ	04h	; and three attributes in
+FileAttSY	equ;===============================================================
+;
+;		SMALLZ80 macro library
+;
+; Defines a set of Z80 Instructions for assembly with the RMAC
+; assembler.  Opcodes are compatible with Z80.LIB distributed by
+; Digital Research with their assemblers.  Not all instructions
+; are included.  For those relating to IY, to the set of
+; alternate registers, to hardware I/O, and to the unofficial
+; Z80 instructions (byte ops on IX/IY) see OTHERZ80.LIB.
+;
+; History:
+; add new ldbwx and stbwx macros 3/30/84
+; define missing cpi and cpir macros 3/19/84
+; fix typo in LDX 11/22/83
+; Initial code 16 Nov 83
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+ckdisp	macro	?disp	;; test 8-bit displacement in -80h..+7fh
+ if (?disp gt 7fh) and (?disp lt 0ff80h)
+    ++ displacement &disp too large
+ endif
+	endm
+lxix macro addr 	;; load IX with addr
+ db 0ddh,21h
+ dw addr
+	endm
+lded macro addr 	;; load DE from word at addr
+ db 0edh,5bh
+ dw addr
+	endm
+lbcd macro addr 	;; load BC from word at addr
+ db 0edh,4bh
+ dw addr
+	endm
+lspd macro addr 	;; load SP from word at addr
+ db 0edh,07bh
+ dw addr
+	endm
+lixd macro addr 	;; load IX from word at addr
+ db 0ddh,2ah
+ dw addr
+	endm
+sbcd macro addr 	;; store BC in word at addr
+ db 0edh,43h
+ dw addr
+	endm
+sded macro addr 	;; store DE in word at addr
+ db 0edh,53h
+ dw addr
+	endm
+sspd macro addr 	;; store SP in word at addr
+ db 0edh,73h
+ dw addr
+	endm
+sixd macro addr 	;; store IX in word at addr
+ db 0ddh,22h
+ dw addr
+	endm
+pushix macro		;; push IX onto stack
+ db 0ddh,0e5h
+	endm
+popix macro		;; pop IX from stack
+ db 0ddh,0e1h
+	endm
+xtix macro		;; exchange IX with top stack word
+ db 0ddh,0e3h
+	endm
+ldi macro		;; *DE++ = *HL++; BC--
+ db 0edh,0a0h
+	endm
+ldir macro		;; for(;BC;){ldi}
+ db 0edh,0b0h
+	endm
+ldd macro		;; *DE-- = *HL--; BC--
+ db 0edh,0a8h
+	endm
+lddr macro		;; for(;BC;){ldd}
+ db 0edh,0b8h
+	endm
+; note: "cpi" is a known opcode to r/mac
+cmpi macro		;; flags=A-*HL++; BC--
+ db 0edh,0a1h
+	endm
+cpir macro		;; for(;(not Z)and(BC);){cpi}
+ db 0edh,0b1h
+	endm
+ldx macro reg,disp	;; reg = *(IX+disp)
+ ckdisp disp
+ db 0ddh,reg*8+46h,disp
+	endm
+stx macro reg,disp	;; *(IX+disp) = reg
+ ckdisp disp
+ db 0ddh,70h+reg,disp
+	endm
+mvix macro byte,disp	;; *(IX+disp) = byte
+ ckdisp disp
+ db 0ddh,36h,disp,byte
+	endm
+addx macro disp 	;; A += *(IX+disp)
+ ckdisp disp
+ db 0ddh,86h,disp
+	endm
+adcx macro disp 	;; A += Cy + *(IX+disp)
+ ckdisp disp
+ db 0ddh,8eh,disp
+	endm
+subx macro disp 	;; A -= *(IX+disp)
+ ckdisp disp
+ db 0ddh,96h,disp
+	endm
+sbcx macro disp 	;; A -= *(IX+disp) + Cy
+ ckdisp disp
+ db 0ddh,9eh,disp
+	endm
+andx macro disp 	;; A &= *(IX+disp)
+ ckdisp disp
+ db 0ddh,0a6h,disp
+	endm
+xorx macro disp 	;; A ^= *(IX+disp)
+ ckdisp disp
+ db 0ddh,0aeh,disp
+	endm
+orx macro disp		;; A |= *(IX+disp)
+ ckdisp disp
+ db 0ddh,0b6h,disp
+	endm
+cmpx macro disp 	;; flags = A - *(IX+disp)
+ ckdisp disp
+ db 0ddh,0beh,disp
+	endm
+inrx macro disp 	;; *(IX+disp)++
+ ckdisp disp
+ db 0ddh,34h,disp
+	endm
+dcrx macro disp 	;; *(IX+disp)--
+ ckdisp disp
+ db 0ddh,035h,disp
+	endm
+neg macro
+ db 0edh,44h		;; A = -A
+	endm
+dadc macro dreg 	;; HL += dreg + Cy
+ db 0edh,dreg*8+4ah
+	endm
+dsbc macro dreg 	;; HL -= dreg + Cy
+ db 0edh,dreg*8+42h
+	endm
+dadx macro dreg 	;; IX += dreg + Cy
+ db 0ddh,dreg*8+09h
+	endm
+inxix macro		;; IX++
+ db 0ddh,23h
+	endm
+dcxix macro		;; IX--
+ db 0ddh,2bh
+	endm
+;; these macros facilitate loading and storing register
+;; pairs in a structure based on IX
+ldbwx macro dreg,disp
+ ckdisp disp+1
+ db 0ddh,(dreg+1)*8+46h,disp ;; ldx dreg+1,disp
+ db 0ddh,dreg*8+46h,disp+1 ;; ldx dreg,disp+1
+	endm
+stbwx macro dreg,disp
+ ckdisp disp+1
+ db 0ddh,70h+dreg+1,disp ;; stx dreg+1,disp
+ db 0ddh,70h+dreg,disp+1 ;; stx dreg,disp+1
+	endm
+;; values for "bit" operand
+BIT7	EQU	7
+BIT6	EQU	6
+BIT5	EQU	5
+BIT4	EQU	4
+BIT3	EQU	3
+BIT2	EQU	2
+BIT1	EQU	1
+BIT0	EQU	0
+bit macro bit,reg	;; Z = reg.bit
+ db 0cbh,bit*8+reg+40h
+	endm
+bset macro bit,reg
+ db 0cbh,bit*8+reg+0c0h;; reg.bit = 1
+	endm
+bres macro bit,reg	;; reg.bit = 0
+ db 0cbh,bit*8+reg+80h
+	endm
+bitx macro bit,disp	;; Z = *(IX+disp).bit
+ ckdisp disp
+ db 0ddh,0cbh,disp,bit*8+46h
+	endm
+bsetx macro bit,disp	;; *(IX+disp).bit = 1
+ ckdisp disp
+ db 0ddh,0cbh,disp,bit*8+0c6h
+	endm
+bresx macro bit,disp	;; *(IX+disp).bit = 0
+ ckdisp disp
+ db 0ddh,0cbh,disp,bit*8+86h
+	endm
+
+; this inner macro shortens the relative-jump macros
+@jr macro label,op
+ local disp
+disp set label-$-2
+ ckdisp disp
+ db op,disp
+	endm
+
+jr macro label
+ @jr label,18h
+	endm
+jrc macro label
+ @jr label,38h
+	endm
+jrnc macro label
+ @jr label,30h
+	endm
+jrz macro label
+ @jr label,28h
+	endm
+jrnz macro label
+ @jr label,20h
+	endm
+djnz macro label
+ @jr label,10h
+	endm
+
+rlcr macro reg		;; rotate left reg, copy to Cy
+  db 0cbh,00h+reg
+	endm
+rlcx macro disp 	;; rotate *(IX+disp) left, copy to Cy
+  ckdisp disp
+  db 0ddh,0cbh,disp,06h
+	endm
+ralr macro reg		;; rotate left Cy,reg as 9 bits
+  db 0cbh, 10h+reg
+	endm
+ralx macro disp 	;; rotate left Cy,*(IX+disp) as 9 bits
+  ckdisp disp
+  db 0ddh,0cbh,disp,16h
+	endm
+rrcr macro reg		;; rotate right reg, copy to Cy
+  db 0cbh,08h+reg
+	endm
+rrcx macro disp 	;; rotate right *(IX+disp), copy to Cy
+  ckdisp disp
+  db 0ddh,0cbh,disp,0eh
+	endm
+rarr macro reg		;; rotate right reg,Cy as 9 bits
+  db 0cbh,18h+reg
+	endm
+rarx macro disp 	;; rotate right *(IX+disp),Cy as 9 bits
+  ckdisp disp
+  db 0ddh,0cbh,disp,1eh
+	endm
+slar macro reg		;; shift left reg into Cy
+  db 0cbh,20h+reg
+	endm
+slax macro disp 	;; shift left *(IX+disp) into Cy
+  ckdisp disp
+  db 0ddh,0cbh,disp,26h
+	endm
+srar macro reg		;; algebraic shift right reg into Cy
+  db 0cbh,28h+reg
+	endm
+srax macro disp
+  ckdisp disp
+  db 0ddh,0cbh,disp,2eh
+	endm
+srlr macro reg		;; logical shift right reg into Cy
+  db 0cbh,38h+reg
+	endm
+srlx macro disp
+  ckdisp disp
+  db 0ddh,0cbh,disp,3eh
+	endm
+rld macro		;; rotate nybbles between A and *HL
+  db 0edh,6fh
+	endm
+rrd macro
+  db 0edh,67h
+	endm
+h,0cbh,disp,3eh
+	endm
+rld macro		;; rotate nybbles between A and *HL
+  db 0edh,6fh
+	e;===============================================================
+;
+;		PROGRAM macro library
+;
+; Defines a macro interface to several fundamental operations:
+;
+; prolog: set up environment on entry to a program
+; entersub: set up environment on entry to a linked subprogram
+; abort: conditionally terminate a program with a message
+; savetail: preserve the command tail as an array of strings
+; tailtokn: retrieve one token-string from the command tail
+; fillblok: propogate one byte throughout an area of storage
+; copyblok: copy one area of storage to another
+; testcon: test for pending console input
+; dslow, dshigh: dynamically allocate storage space
+; dslock, dsunlock: take control of dynamic allocation
+; dsroom?: inquire if a certain amount of space is available
+;
+; Also defines inner macros that handle register operands for
+; all other macros.
+;
+; History
+; add save of B, D to @BDOS, delete from TESTCON 8/18/84
+; add testcon macro 6/28/84
+; add @BDOS to PROLOG 5/17/84
+; fix macro error in ABORT 4/10/84
+; initial code 13 March 84
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+
+; these names are used as macro operands to signify that the
+; value of an operand is pre-loaded in a register.  The names
+; are equated to large numbers so that it will be very unlikely
+; that they can be confused with an address.
+
+@A		equ	0ffffh	; byte value in register A
+@H		equ	0fffeh	; word value in register HL
+@Hupdate	equ	0fffdh	; value in HL, don't save it
+@D		equ	0fffch	; word value in register DE
+@Dupdate	equ	0fffbh	; value in DE, don't save it
+@B		equ	0fffah	; word value in register BC
+
+; @@UNREL is a gimmick: by calling "@@unrel %item" a macro can
+; change "item," which may be a relocatable value, into an
+; absolute value which can be compared to another absolute
+; value (such as a register equate) with an IF statement.
+
+@@UNREL macro	anything
+@unrel	set	anything
+	endm
+
+; these names are used to control saving and restoring registers
+; when they are named as macro operands.
+
+@baka	set	false
+@bakb	set	false
+@bakd	set	false
+@bakh	set	false
+
+; These macros process the parameters of macros, checking
+; for register arguments and saving and loading registers.
+; The first, @opwr, handles operands that must be either
+; a word value or @B, @H, or @D.  An operand given as a
+; register is not saved; it is assumed to be protected
+; by the function that takes it as input.
+
+@opwr	macro	op,reg,msg,save?
+ if not nul op
+   @@unrel %op
+   if @unrel ne @&reg
+     if save?
+@bak&reg set true
+	push	reg
+     endif
+	lxi	reg,op
+   endif
+ else
+   +++ operand required as MSG or '@&reg&'
+ endif
+	endm
+
+; The second, @opwu, handles an operand that can be an
+; expression, or a register @D or @H, or an update register
+; @Dupdate or @Hupdate.  In this case, registers are always
+; saved unless they are named as "update".
+
+@opwu	macro	op,reg,msg
+ if not nul op
+   @@unrel %op
+   if @unrel ne @&reg&update
+@bak&reg set true
+	push	reg
+     if @unrel ne @&reg
+	lxi	reg,op
+     endif
+   endif
+ else
+   +++ operand required as MSG, '@&reg&', or '@&reg&update'
+ endif
+	endm
+
+; The third, handled by @opca, requires an operand to be
+; either a constant (so unrel isn't needed) or @A.
+
+@opca	macro	op,msg,save?
+ if not nul op
+   if op ne @A
+     if save?
+@baka set true
+	push	psw
+     endif
+	mvi	a,op
+   endif
+ else
+   +++ operand required as MSG or '@A'
+ endif
+	endm
+
+; The @bakem macro pops registers that have been saved as
+; operands.  It is given a list of registers that might have
+; been saved in the order they would be popped, in brackets,
+; as <D,H>
+
+@bakem	macro	list
+ irp r,<list>
+   if @bak&r
+     if r ne a
+	pop	r
+     else
+	pop	psw
+     endif
+@bak&r	set	false
+   endif
+ endm
+	endm
+
+; the PROLOG macro is expected to be used first in the code
+; section of a main program.  It should not be used in a linked
+; sub-program (use ENTERSUB instead).
+
+PROLOG	macro	;; no operands
+
+	local	Start,SetRet
+
+	extrn	@ZZPRG	;; end-of-.COM-file, must be last-linked
+	extrn	@RAMAA	;; initializes dynamic allocation
+
+	lhld	BdosAddress	;; hl->top of storage
+	mvi	l,0		;; round down to a page
+	sphl			;; set as top of stack
+	dcr	h		;; allow 1-page stack
+	lxi	d,@ZZPRG	;; de->end of program
+	call	@RAMAA		;; set up dynamic allocation
+	call	Start		;; commence execution
+
+; Normally the program will end with a "ret," bringing it back
+; here to terminate with a return code of "success"
+ if CpmLevel gt 22h ;; under CPM Plus, set return code
+	lxi	d,0	;; return code of "success"
+SetRet	equ	$
+	mvi	c,108 ;; BdosSetRet
+	call	BdosJump
+  endif ;; under CPM 2.2, just end
+	jmp	WarmStart
+
+; If the program (or a linked routine) executes an ABORT macro,
+; it will come here.  When debugging with SID, trap any aborts
+; by loading the program and the main-module symbols, then
+; set a pass-counter at this point:
+;   A>sid program.com program.sym
+;   -p.@error
+; On an abort, all registers are as they were when the ABORT
+; macro was entered; the top stack word is the address of the
+; abort; and the next stack word is either 0000 or the address
+; of a message.
+
+	public	@ERROR
+@ERROR: nop		;; allow one -T before spoiling regs
+	pop	h	;; abort-address
+	pop	d	;; message address
+	mov a,d ! ora e ;; is it zero?
+	mvi	c,9 ;;BdosString
+	cnz	BdosJump;; type the message if given
+ if CpmLevel gt 22h	;; under CPM Plus, set retcode
+	lxi	d,0fff0h;; return code of "failure"
+	jmp	SetRet	;; set program return code, exit
+ else ;; under 2.2 just quit
+	jmp	WarmStart
+ endif
+
+; This code is a public gateway to the CP/M BDOS.  It would
+; not be needed (call BdosJump would be sufficient) except
+; that certain CP/M BIOSes destroy IX/IY (the TRS-80 4 with
+; CP/M Plus, for one).	The BDOS is written in 8080 code and
+; it doesn't know IX/IY exist, but it calls the BIOS.  The
+; toolkit modules assume the BDOS is well-behaved.  This entry
+; ensures that it is so.
+
+	public	@BDOS
+@BDOS:	push	b
+	push	d
+	db	0ddh	;; manual-code PUSHIX in case
+	push	h	;; ..smallz80.lib not included
+	db	0fdh	;; PUSH IY
+	push	h
+	call	BdosJump
+	db	0fdh	;; POP IY
+	pop	h
+	db	0ddh	;; POP IX
+	pop	h
+	pop	d
+	pop	b
+	ret
+
+; the code of the program begins here.
+
+Start	equ	$
+	endm
+
+; The ENTERSUB macro is used at the head of the code of a
+; module that is assembled separately from the main program.
+; All it does is define @ERROR and @BDOS for use by macros.
+
+ENTERSUB MACRO
+	extrn	@ERROR	;; target of ABORT macro
+	extrn	@BDOS	;; target of SERVICE macro
+	endm
+
+; The ABORT macro terminates the program, conditionally or un-
+; conditionally, and with or without a message.
+
+ABORT	macro	?cond,?msg
+	local	do,dont
+; if a ?cond operand is given, it is a jump condition under
+; which the program should be terminated.
+ if not nul ?cond
+	j&?cond  do
+	jr	dont	;; skip abort if condition false
+do	equ	$
+ endif
+; the ?msg operand may be a label, or "@D" meaning DE->message,
+; or it may be omitted.  We have to stack something in any case
+; -- see the PROLOG macro, label @ERROR.
+ if not nul ?msg
+   @@unrel %?msg
+   if @unrel eq @D
+	push	d	;; stack message address
+   else
+	push	h	;; save HL
+	lxi	h,?msg
+	xthl		;; stack ->message, restore HL
+   endif
+ else
+	push	h
+	lxi	h,0
+	xthl		;; stack 0000 meaning no message
+ endif
+	call	@ERROR
+ if not nul ?cond
+dont	equ	$
+ endif
+	endm
+
+; The SAVETAIL macro calls @CMSAV, which preserves the command
+; tail as an array of token-strings and returns the count of
+; them in register A.
+
+SAVETAIL macro	;; no operands
+	extrn	@CMSAV
+	call	@CMSAV
+	endm
+
+; The TAILTOKN macro calls @CMTOK, passing the number of a token
+; the address of which is to be returned in DE.
+
+TAILTOKN macro	?number
+
+	@opca	?number,<token number>,true
+	extrn	@CMTOK
+	call	@CMTOK
+	@bakem	<A>
+	endm
+
+; FILLBLOK calls @RAMFL to propogate a byte value throughout
+; an area of storage.
+
+FILLBLOK macro	?adr,?len,?byte
+
+	@opwu	?adr,D,<block address>
+	@opwr	?len,B,length,true
+	@opca	?byte,<fill byte>,true
+	extrn	@RAMFL
+	call	@RAMFL
+	@bakem	<A,B,D>
+	endm
+
+; COPYBLOK implements the LDIR instruction, with the added
+; convenience of preserving registers.
+
+COPYBLOK macro	?to,?frm,?len
+	@opwu	?to,D,target
+	@opwu	?frm,H,source
+	@opwr	?len,B,length,true
+	ldir
+	@bakem	<B,H,D>
+	endm
+
+; TESTCON tests for pending console input using BDOS
+; function 11, and sets the Z flag true if NO key has
+; been hit.  All registers are preserved except for flags.
+
+TESTCON macro
+	push	h
+	push	psw
+	mvi	c,11 ;; BDOS function
+	call	@BDOS ;; call BDOS preserving IX/IY
+	ora	a ;; zero if no key hit
+	pop	h ;; psw to HL (A to H, flags to L)
+	mov	a,h ;; restore A
+	pop	h
+	endm
+
+; DSLOW and DSHIGH reserve blocks of storage at low and high
+; addresses, respectively.  The address of the allocated space
+; is returned in HL.
+
+DSLOW macro   ?size
+
+	@opwr	?size,B,length,true
+	extrn	@RAMLO
+	call	@RAMLO
+	@bakem	<B>
+	endm
+
+DSHIGH macro   ?size
+
+	@opwr	?size,B,length,true
+	extrn	@RAMHI
+	call	@RAMHI
+	@bakem	<B>
+	endm
+
+; SPACE? returns in BC the amount of storage that will remain
+; after an allocation of a certain size is made (use "space? 0"
+; to find out how much is available now).
+
+SPACE?	macro	?size
+	@opwr	?size,B,length,true
+	extrn	@RAMCK
+	call	@RAMCK
+	endm
+
+; DSLOCK disables dynamic space allocation and returns the
+; present boundaries of unallocated storage in DE (high) and
+; HL (low).
+
+DSLOCK	macro
+	extrn	@RAMLK
+	call	@RAMLK
+	endm
+
+; DSUNLOCK reenables dynamic allocation, resetting the low
+; and high boundaries of unallocated space to reflect what
+; the program has done with it while allocation was locked.
+
+DSUNLOCK macro	 ?low,?high
+
+	@opwr	?low,D,<low boundary>,true
+	@opwr	?high,H,<high boundary>,true
+	extrn	@RAMAA
+	call	@RAMAA
+	@bakem	<H,D>
+	endm
+
+
+	@opwr	?low,D,<low boundary>,true
+	@opwr	?high,H,<high boundary>,true
+	extrn	@RAMAA;===============================================================
+;
+;		SEQFILE macro library
+;
+; Defines the macros that form the interface to the sequential
+; file operations:
+;		declarative
+; filedef  File Control Record with buffsize, filespec
+; confile  FCR for console i/o (128-byte buffer)
+; msgfile  FCR for console output only (no buffer)
+; auxfile  FCR for aux i/o (no buffer)
+; lstfile  FCR for list output (no buffer)
+;		imperative
+; fassign  assign string to FCR as (part of) filespec (w/deflt)
+; fgetspec return (parts of) filespec from FCR as string
+; fdirbegn search directory for first matching filespec
+; fdircont search directory for next matching filespec
+; fgetattr return file attributes as bits in A
+; fputattr assign file attributes from bits in A
+; freset   open file for input from start (may be device, r/o)
+; frewrite open file for output from start (may be device)
+; fappend  open file for output at end (may be device)
+; fupdate  open file for direct i/o (only r/w disk)
+; freclen  set fixed record length other than 128
+; fcheckpt ensure output file is completely on disk
+; fclose   close any open file
+; fsize    return file size as longword of bytes
+; fnote    return file position as longword byte offset
+; fseek    set new file position from longword byte offset
+; frecseek position file to record from word of recno
+; frewind  checkpoint, then restore file position to start
+; feof?    set Z true if file positioned at end
+; frdonly? set Z true if file is read-only
+; fdevice? set Z true if file represents a device not a disk
+; fgetbyte return next byte in A (non-ASCII)
+; fputbyte write next byte (non-ASCII)
+; fgetword return next 2 bytes as word in HL
+; fputword write word as next two bytes
+; fgetlw   return next 4 bytes as HL->longword
+; fputlw   write HL->longword as next 4 bytes
+; fgetblok read block of bytes to storage
+; fputblok write block of bytes from storage
+; fgetchar return next byte in A (ASCII)
+; fputchar write next ASCII byte
+; fgetstr  return bytes to CR or EOF as string
+; fputstr  write bytes of string
+; fputline write bytes of string, then write CR
+; fskip    swallow blanks/tabs, return next byte
+; fgetaxbw get ascii-hex as binary word in HL
+; fgetadbw get ascii-digits as binary word in HL
+; fgetadsw get [sign]digits as signed word in HL
+; fputbbax put byte as 2 hex digits
+; fputbbad put byte as 1-3 decimal digits
+; fputbwax put word as 4 hex digits
+; fputbwad put word as 1-5 decimal digits
+; fputswad put signed word as [sign] 1-5 digits
+; fputlwax put longword from storage as 8 hex digits
+; fputlwad put longword from storage as 1-10 decimal digits
+;
+; History
+; part-spec-assignments: change fassign, add fgetspec 8/6/84
+; put in missing @bakem in fcheckpt 8/3/84
+; add freclen, frecsize, frecseek 7/24/84
+; filedef to set default reclen of 128 7/24/84
+; add frewind 6/28/84
+; revise feof? for lookahead test 6/26/84
+; initial code 3 April 84
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+
+; these are declarative macros, they produce static definitions
+; of File Control Records, usually in the data segment.
+
+FILEDEF macro	?size,?drive,?name,?type,?pass
+	local	here,size,there,drive
+ if not nul ?size
+   if ?size lt 128
+     +++ buffer size set to 128
+     size set 128
+   else
+     if ?size gt  07F80h
+       +++ buffer size is limited to 32,640
+       size set 32640
+     else
+       size set (?size+127) and 07F80h
+     endif
+   endif
+ else
+   size set 128
+   +++ buffer size assumed as 128
+ endif
+
+here	equ	$
+	db	0		;; drivecode
+	db	'        '	;; filename
+	db	'   '		;; filetype
+	db	0,0,0,0
+	dw	0,0,0,0,0,0,0,0 ;; the fcb datamap
+	db	0,0,0,0 	;; cr, record address
+	db	0,0		;; flags, retcode
+	dw	size		;; buffer size
+	dw	0,0,0		;; bufadr, -ptr, -eod
+	dw	128		;; direct reclen
+	ds	4		;; bytes 30-33 set by open
+	db	'        '	;; bytes 34-3B=blank passwd
+	ds	4		;; reserved
+there	equ	$
+
+ if not nul ?drive
+   drive set '&?drive'
+   if (drive ge 'A') and (drive le 'P')
+	org	here
+	db	drive-'A'+1
+   else
+     +++ drive must be single letter between A and P
+     exitm
+   endif
+ endif
+ if not nul ?name
+	org	here+1
+	db	'&?name'
+ endif
+ if not nul ?type
+	org	here+9
+	db	'&?type'
+ endif
+ if not nul ?pass
+	org	here+38h
+	db	'&?pass'
+ endif
+	org	there
+	endm
+
+CONFILE macro
+	local	here,there
+here	set	$
+	filedef 128,,CON:
+there	set	$
+	org	here+24h;; flags
+	db	11000100b ;; input, output, device, con
+	org	here+28h;; bufadr
+	dw	there
+	org	here+30h;; bdos ops
+	db	1,2	;; ..input, output
+	org	there
+	ds	128	;; buffer
+	endm
+MSGFILE macro
+	local	here,there
+here	set	$
+	filedef 128,,CON:
+there	set	$
+	org	here+24h;; flags
+	db	01000100b ;; output, device, con
+	org	here+30h;; bdos ops
+	db	1,2	;; ..input, output
+	org	there
+	endm
+LSTFILE macro
+	local	here,there
+here	set	$
+	filedef 128,,LST:
+there	set	$
+	org	here+24h;; flags
+	db	01000010b ;; output, device, lst
+	org	here+30h;; bdos ops
+	db	0,5	;; ..input, output
+	org	there
+	endm
+AUXFILE macro
+	local	here,there
+here	set	$
+	filedef 128,,AUX:
+there	set	$
+	org	here+24h;; flags
+	db	11000001b ;; input, output, device, aux
+	org	here+48 ;; bdos ops
+	db	3,4	;; ..input, output
+	endm
+
+; The rest are imperative macros, generating executable code.
+
+; This group of control macros is used on files before they
+; are opened or after they are closed.
+
+FASSIGN macro	?file,?string,?default,?parts
+	@opwr	?file,D,file,true
+	@opwu	?string,H,string
+ if not nul ?default
+	@opwr	?default,B,<default file>,true
+ else
+	@opwr	0,B,,true
+ endif
+ if not nul ?parts
+	@opca	?parts,<bitmask>,false
+ else
+	mvi	a,01111b ;; do all parts of spec
+ endif
+	extrn	@FASGN
+	call	@FASGN
+	@bakem	<B,H,D>
+	endm
+
+FGETSPEC macro	?file,?string,?parts
+	@opwr	?file,D,file,true
+	@opwu	?string,H,string
+ if not nul ?parts
+	@opca	?parts,bitmask,true
+ else
+	@opca	01111b,,true
+ endif
+	extrn	@FSTSP
+	call	@FSTSP
+	@bakem	<A,H,D>
+	endm
+
+FDIRBEGN macro	?file1,?file2
+	@opwr	?file1,D,<comparison file>,true
+	@opwr	?file2,H,<target file>,true
+	extrn	@FDIR1
+	call	@FDIR1
+	@bakem	<H,D>
+	endm
+
+FDIRCONT macro	?file1,?file2
+	@opwr	?file1,D,<comparison file>,true
+	@opwr	?file2,H,<target file>,true
+	extrn	@FDIR2
+	call	@FDIR2
+	@bakem	<H,D>
+	endm
+
+FGETATTR macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FGATT
+	call	@FGATT
+	@bakem	<D>
+	endm
+
+FPUTATTR macro	?file,?bits
+	@opwr	?file,D,file,true
+	@opca	?bits,constant,true
+	extrn	@FPATT
+	call	@FPATT
+	@bakem	<A,D>
+	endm
+
+; these macros are used to open a file in different ways
+
+FRESET	macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FOPNI
+	call	@FOPNI
+	@bakem	<D>
+	endm
+; three kinds of output-open use this inner macro
+@openo macro  ?file,?fill,?call
+	@opwr	?file,D,file,true
+ if not nul ?fill
+	@opca	?fill,constant,true
+ else
+	@opca	CpmEof,constant,true
+ endif
+	extrn	?call
+	call	?call
+	@bakem	<A,D>
+	endm
+
+FREWRITE macro	?file,?fill
+	@openo	?file,?fill,@FOPNO
+	endm
+
+FAPPEND macro	?file,?fill
+	@openo	?file,?fill,@FOPNA
+	endm
+
+FUPDATE macro	?file,?fill
+	@openo	?file,?fill,@FOPNU
+	endm
+
+; these operations are applied to an open file
+
+FRECLEN macro	?file,?rlen
+	@opwr	?file,D,file,true
+	@opwr	?rlen,H,<record length>,true
+	extrn	@FRLEN
+	call	@FRLEN
+	@bakem	<H,D>
+	endm
+
+FCLOSE	macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FCLOS
+	call	@FCLOS
+	@bakem	<D>
+	endm
+
+FSIZE	macro	?file,?lw
+	@opwr	?file,D,file,true
+	@opwu	?lw,H,<longword address>,true
+	extrn	@FSIZE
+	call	@FSIZE
+	@bakem	<H,D>
+	endm
+
+FNOTE	macro	?file,?lw
+	@opwr	?file,D,file,true
+	@opwu	?lw,H,<longword address>,true
+	extrn	@FNOTE
+	call	@FNOTE
+	@bakem	<H,D>
+	endm
+
+FSEEK	macro	?file,?lw
+	@opwr	?file,D,file,true
+	@opwu	?lw,H,<longword address>,true
+	extrn	@FSEEK
+	call	@FSEEK
+	@bakem	<H,D>
+	endm
+
+FRECSEEK macro	?file,?rnum
+	@opwr	?file,D,file,true
+	@opwr	?rnum,H,<record number>,true
+	extrn	@FRSEK
+	call	@FRSEK
+	@bakem	<H,D>
+	endm
+
+FREWIND macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FCKPT
+	call	@FCKPT ;; make sure file is secure
+	extrn	@FRWND
+	call	@FRWND ;; then rewind it
+	@bakem	<D>
+	endm
+
+FEOF?	macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FQEOF
+	call	@FQEOF
+	@bakem	<H,D>
+	endm
+
+; the @bitst macro tests a bit of the FCRflags byte
+
+@bitst	macro	?file,?bit
+	@opwr	?file,D,file,true
+	push	h
+	lxi	h,36
+	dad	d	;; HL->FcrFlags
+	mov	a,m
+	ani	?bit
+	pop	h
+	@bakem	<D>
+	endm
+
+FRDONLY? macro	?file
+	@bitst	?file,20h
+	endm
+
+FDEVICE? macro	?file
+	@bitst	?file,40h
+	endm
+
+FCHECKPT macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FCKPT
+	call	@FCKPT
+	@bakem	<D>
+	endm
+
+; these macros are used with non-Ascii files.
+
+FGETBYTE macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FSGBB
+	call	@FSGBB
+	@bakem	<D>
+	endm
+
+FPUTBYTE macro	?file,?byte
+	@opwr	?file,D,file,true
+	@opca	?byte,constant,true
+	extrn	@FSPBB
+	call	@FSPBB
+	@bakem	<A,D>
+	endm
+
+FGETWORD macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FSG2B
+	call	@FSG2B
+	@bakem	<D>
+	endm
+
+FPUTWORD macro	?file,?word
+	@opwr	?file,D,file,true
+	@opwr	?word,H,constant,true
+	extrn	@FSP2B
+	call	@FSP2B
+	@bakem	<H,D>
+	endm
+
+FGETLW	macro	?file,?lw
+	@opwr	?file,D,file,true
+	@opwu	?lw,H,<longword address>,true
+	extrn	@FSG4B
+	call	@FSG4B
+	@bakem	<H,D>
+	endm
+
+FPUTLW	macro	?file,?lw
+	@opwr	?file,D,file,true
+	@opwr	?lw,H,<longword address>,true
+	extrn	@FSP4B
+	call	@FSP4B
+	@bakem	<H,D>
+	endm
+
+FGETBLOK macro	?file,?adr,?len
+	@opwr	?file,D,file,true
+	@opwu	?adr,H,<target block>
+	@opwr	?len,B,blocksize,false
+	extrn	@FSGBK
+	call	@FSGBK
+	@bakem	<H,D>
+	endm
+
+FPUTBLOK macro	?file,?adr,?len
+	@opwr	?file,D,file,true
+	@opwu	?adr,H,<source block>
+	@opwr	?len,B,blocksize,true
+	extrn	@FSPBK
+	call	@FSPBK
+	@bakem	<B,H,D>
+	endm
+
+; these macros are used to operate on Ascii files
+
+FGETCHAR macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FSGAC
+	call	@FSGAC
+	@bakem	<D>
+	endm
+
+FPUTCHAR macro	?file,?byte
+	@opwr	?file,D,file,true
+	@opca	?byte,constant,true
+	extrn	@FSPAC
+	call	@FSPAC
+	@bakem	<A,D>
+	endm
+
+FGETSTR macro	?file,?str,?len
+	@opwr	?file,D,file,true
+	@opwu	?str,H,<target string>
+	@opwr	?len,B,<max length>,false
+	extrn	@FSGST
+	call	@FSGST
+	@bakem	<H,D>
+	endm
+
+FPUTSTR macro	?file,?str
+	@opwr	?file,D,file,true
+	@opwu	?str,H,<source string>
+	extrn	@FSPST
+	call	@FSPST
+	@bakem	<H,D>
+	endm
+
+FPUTLINE macro ?file,?str
+	@opwr	?file,D,file,true
+	@opwu	?str,H,<source string>
+	extrn	@FSPST
+	call	@FSPST
+	push	psw
+	mvi	a,13
+	extrn	@FSPAC
+	call	@FSPAC
+	pop	psw
+	@bakem	<H,D>
+	endm
+
+FSKIP	macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FSKIP
+	call	@FSKIP
+	@bakem	<D>
+	endm
+
+FGETAXBW macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FSGXW
+	call	@FSGXW
+	@bakem	<D>
+	endm
+
+FGETADBW macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FSGBW
+	call	@FSGBW
+	@bakem	<D>
+	endm
+
+FGETADSW macro	?file
+	@opwr	?file,D,file,true
+	extrn	@FSGSW
+	call	@FSGSW
+	@bakem	<D>
+	endm
+
+FPUTBBAX macro	?file,?byte
+	@opwr	?file,D,file,true
+	@opca	?byte,constant,true
+	extrn	@FSPBX
+	call	@FSPBX
+	@bakem	<A,D>
+	endm
+
+FPUTBBAD macro	?file,?byte
+	@opwr	?file,D,file,true
+	@opca	?byte,constant,true
+	extrn	@FSPBD
+	call	@FSPBD
+	@bakem	<A,D>
+	endm
+
+FPUTBWAX macro	?file,?word
+	@opwr	?file,D,file,true
+	@opwr	?word,H,constant,true
+	extrn	@FSPWX
+	call	@FSPWX
+	@bakem	<H,D>
+	endm
+
+FPUTBWAD macro	?file,?word,?width
+	@opwr	?file,D,file,true
+	@opwr	?word,H,constant,true
+	@opca	?width,<field width>,true
+	extrn	@FSPBW
+	call	@FSPBW
+	@bakem	<A,H,D>
+	endm
+
+FPUTSWAD macro	?file,?word,?width
+	@opwr	?file,D,file,true
+	@opwr	?word,H,constant,true
+	@opca	?width,<field width>,true
+	extrn	@FSPSW
+	call	@FSPSW
+	@bakem	<A,H,D>
+	endm
+
+FPUTLWAX macro	?file,?lw
+	@opwr	?file,D,file,true
+	@opwu	?lw,H,<longword address>,true
+	extrn	@FSPLX
+	call	@FSPLX
+	@bakem	<H,D>
+	endm
+
+FPUTLWAD macro	?file,?lw,?width
+	@opwr	?file,D,file,true
+	@opwu	?lw,H,<longword address>,true
+	@opca	?width,<field width>,true
+	extrn	@FSPLD
+	call	@FSPLD
+	@bakem	<A,H,D>
+	endm
+
+	@opwu	?lw,H,<longword address>,true
+	@opca	?width,<field width>,true
+	extrn	@F;===============================================================
+;
+;		STRINGS macro library
+;
+; Defines the interface to the string-handling routines:
+;
+;		declarative macros
+;
+;	strspace: declare a null string of a given size
+;	strconst: declare initialized string of given size
+;	strtable: declare a look-up table of strings
+;	strentry: declare next string within look-up table
+;
+;		imperative macros
+;
+;	strnull:  make a string null
+;	strend:   advance to the end of a string
+;	strlen:   return length of a string in HL
+;	strskip:  advance to a non-whitespace byte
+;	strlook:  search lookup table
+;	strput:   append a single byte to a string
+;	strcopy:  replace one string with another
+;	strappnd: append (or copy) a string to another
+;	strtake:  append from a string for a length
+;	straptxt: append text to a string up to a delimiter
+;	strcmp:   compare two strings
+;
+;		data-conversion (input)
+;	(each scans a string, skipping whitespace, to a
+;	 digit, then converts to binary.)
+;
+;	straxbw:  convert ascii-hex into a binary word
+;	stradbw:  convert ascii-decimal to binary word
+;	stradsw:  convert signed decimal to signed word
+;
+;		data-conversion (output)
+;	(each converts binary to hex or decimal digits
+;	 and appends the digits to a string.)
+;
+;	strbbax:  convert binary byte to ascii-hex
+;	strbwax:  convert binary word to ascii-hex
+;	strlwax:  convert longword to ascii-hex
+;	strbbad:  convert binary byte to ascii-decimal
+;	strbwad:  convert binary word to ascii-decimal
+;	strswad:  convert signed word to ascii-decimal
+;	strlwad:  convert longword to ascii-decimal
+;
+; History
+; add strtake macro 9/12/85
+; correct typo in strend 6/18/84
+; correct typo in straxbw 6/13/84
+; correct typo in name of straptxt 3/21/84
+; initial code 19 March 84
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+
+STRSPACE macro	?len
+	db	0	;; initialize to nul
+	ds	?len	;; set aside space
+	endm
+
+STRCONST macro	?literal,?len
+	local	here
+here	set	$
+	db	?literal
+	db	0
+  if not nul ?len
+	org	here+?len
+  endif
+	endm
+
+STRTABLE macro	?count
+	local	tabend
+tabend	set	$+(2*?count+1)
+	db	?count	;; number of entries
+@tabnxt set	$	;; where next entry assembles
+	rept	?count	;; point all words to null string
+	dw	tabend
+	endm
+	db	0	;; null string at end of table
+	endm
+
+STRENTRY macro	?literal
+	local	here
+here	set	$
+	org	@tabnxt ;; back into the table
+	dw	here	;; make next entry point here
+@tabnxt set	$	;; update next-entry addr
+	org	here
+	db	?literal
+	db	0
+	endm
+
+STRNULL macro	?str
+ if not nul ?str
+   @@unrel %?str
+   if (@unrel eq @D) or (@unrel eq @Dupdate)
+	xchg
+	mvi	m,0
+	xchg
+   else
+	push	h
+	lxi	h,?str
+	mvi	m,0
+	pop	h
+   endif
+ else
+   +++ string required as label or '@D'
+ endif
+	endm
+
+STREND	macro	?str
+  if not nul ?str
+    @@unrel %?str
+    if @unrel eq @Dupdate
+	extrn	@STEND
+	call	@STEND
+    else
+      +++ operand must be '@Dupdate'
+    endif
+  else
+    +++ operand required as '@Dupdate'
+  endif
+	endm
+
+STRSKIP macro	?str
+  if not nul ?str
+    @@unrel %?str
+    if @unrel eq @Dupdate
+	extrn	@STSKP
+	call	@STSKP
+    else
+      +++ operand must be '@Dupdate'
+    endif
+  else
+    +++ operand required as '@Dupdate'
+  endif
+	endm
+
+STRLEN	macro	?str
+	@opwu	?str,D,address
+	extrn	@STLEN
+	call	@STLEN
+	@bakem	<D>
+	endm
+
+STRLOOK macro	?str,?tab
+	@opwu	?str,D,<string address>
+	@opwu	?tab,H,<table address>
+	extrn	@STLOK
+	call	@STLOK
+	@bakem	<H,D>
+	endm
+
+STRAPPND macro	?st1,?st2
+	@opwu	?st1,D,<target string>
+	@opwu	?st2,H,<source string>
+	extrn	@STAPP
+	call	@STAPP
+	@bakem	<H,D>
+	endm
+
+STRCOPY macro	?st1,?st2
+	@opwu	?st1,D,<target string>
+	@opwu	?st2,H,<source string>
+	xchg
+	mvi	m,0	;; make first string null
+	xchg
+	extrn	@STAPP
+	call	@STAPP	;; append second to null first
+	@bakem	<H,D>
+	endm
+
+STRTAKE macro	?st1,?st2,?len,?pad
+	@opwu	?st1,D,<target string>
+ if not nul ?st2
+	@opwu	?st2,H,
+ else ;; omitted source means use null string
+	local	nulbyte
+nulbyte: nop
+	@opwu	nulbyte,H,
+ endif
+	@opwr	?len,B,<output length>,true
+ if not nul ?pad
+	@opca	?pad,,true
+ else ;; omitted pad means use blank
+	@opca	020h,,true
+ endif
+	extrn	@STAKE
+	call	@STAKE
+	@bakem	<A,B,H,D>
+	endm
+
+STRAPTXT macro	?str,?txt
+	@opwu	?str,D,<target string>
+	@opwu	?txt,H,<source text>
+	extrn	@STTXT
+	call	@STTXT
+	@bakem	<H,D>
+	endm
+
+STRCMP	macro	?st1,?st2
+	@opwu	?st1,D,<first string>
+	@opwu	?st2,H,<second string>
+	extrn	@STCMP
+	call	@STCMP
+	@bakem	<H,D>
+	endm
+
+STRPUT	macro	?st1,?byte
+	@opwu	?st1,D,<target string>
+	@opca	?byte,constant,true
+	extrn	@STPUT
+	call	@STPUT
+	@bakem	<A,D>
+	endm
+
+STRAXBW macro	?str
+	@opwu	?str,D,<numeric string>
+	extrn	@STGXW
+	call	@STGXW
+	@bakem	<D>
+	endm
+
+STRADBW macro	?str
+	@opwu	?str,D,<numeric string>
+	extrn	@STGBW
+	call	@STGBW
+	@bakem	<D>
+	endm
+
+STRADSW macro	?str
+	@opwu	?str,D,<numeric string>
+	extrn	@STGSW
+	call	@STGSW
+	@bakem	<D>
+	endm
+
+STRBBAX macro	?str,?byte
+	@opwu	?str,D,<target string>
+	@opca	?byte,constant,true
+	extrn	@STPBX
+	call	@STPBX
+	@bakem	<A,D>
+	endm
+
+STRBWAX macro	?str,?wrd
+	@opwu	?str,D,<target string>
+	@opwr	?wrd,H,constant,true
+	extrn	@STPWX
+	call	@STPWX
+	@bakem	<H,D>
+	endm
+
+STRLWAX macro	?str,?lw
+	@opwu	?str,D,<target string>
+	@opwu	?lw,H,<longword address>,true
+	extrn	@STPLX
+	call	@STPLX
+	@bakem	<H,D>
+	endm
+
+STRBBAD macro	?str,?val
+	@opwu	?str,D,<target string>
+	@opca	?val,constant,true
+	extrn	@STPBB
+	call	@STPBB
+	@bakem	<A,D>
+	endm
+
+STRBWAD macro	?str,?wrd,?len
+	@opwu	?str,D,<target string>
+	@opwr	?wrd,H,constant,true
+	@opca	?len,fieldsize,true
+	extrn	@STPBW
+	call	@STPBW
+	@bakem	<A,H,D>
+	endm
+
+STRSWAD macro	?str,?wrd,?len
+	@opwu	?str,D,<target string>
+	@opwr	?wrd,H,constant,true
+	@opca	?len,fieldsize,true
+	extrn	@STPSW
+	call	@STPSW
+	@bakem	<A,H,D>
+	endm
+
+STRLWAD macro	?str,?lw,?len
+	@opwu	?str,D,<target string>
+	@opwu	?lw,H,<longword address>,true
+	@opca	?len,fieldsize,true
+	extrn	@STPLW
+	call	@STPLW
+	@bakem	<A,H,D>
+	endm
+tring>
+	@opwu	?lw,H,<longword address>,true
+	@opca	?len,fieldsize,true
+	extrn	@STPLW
+	call	@STPLW
+	@bakem	<A,H,D>
+	;===============================================================
+;
+;		TESTS macro library
+;
+; Defines the interface to a group of character-classification
+; subroutines:
+;
+; Macro name	Tests for
+;
+; graphic?	ASCII printable character
+; control?	ASCII control character
+; white?	blank or tab (but not CR as in Pascal or C)
+; alnum?	alphabetic or numeric
+; alpha?	alphabetic
+; upper?	uppercase alphabetic
+; lower?	lowercase alphabetic
+; hdigit?	hexadecimal digit, converting a-f to A-F
+; digit?	digit
+; delim?	blank, tab, comma
+; fdelim?	blank, tab, comma, equals, . ; : [ ] < >
+;
+; toupper	returns byte in A converted to uppercase
+;
+; In every case the macro syntax is
+;	test	{ @A | @D | @H }
+; Each test sets the Z flag true if it succeeds or false if it
+; fails, and each loads the tested byte into register A if it
+; wasn't there to start with (@A).
+;
+; History
+; initial code 15 March 84
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+
+; @loada is a utility macro that generates an appropriate load
+; of register A from a test-macro operand.
+
+@loada	macro	?arg
+  if ?arg ne @A
+    if ?arg ne @D
+      if ?arg ne @H
+	+++ operand of '@A', '@D', or '@H' required
+	exitm
+      else
+	mov	a,m
+      endif
+    else
+	ldax	d
+    endif
+  endif
+	endm
+
+toupper macro ?arg
+ @loada ?arg
+ extrn @TOUPR
+ call  @TOUPR
+ endm
+
+graphic? macro ?arg
+ @loada ?arg
+ extrn @CKGRP
+ call @CKGRP
+ endm
+
+control? macro ?arg
+ @loada ?arg
+ extrn @CKCTL
+ call @CKCTL
+ endm
+
+white?	macro ?arg
+ @loada ?arg
+ extrn @CKWHT
+ call @CKWHT
+ endm
+
+alnum?	macro ?arg
+ @loada ?arg
+ extrn @CKALN
+ call @CKALN
+ endm
+
+alpha?	macro ?arg
+ @loada ?arg
+ extrn @CKALF
+ call @CKALF
+ endm
+
+upper?	macro ?arg
+ @loada ?arg
+ extrn @CKUPR
+ call @CKUPR
+ endm
+
+lower?	macro ?arg
+ @loada ?arg
+ extrn @CKLWR
+ call @CKLWR
+ endm
+
+hdigit? macro ?arg
+ @loada ?arg
+ extrn @CKHEX
+ call @CKHEX
+ endm
+
+digit? macro ?arg
+ @loada ?arg
+ extrn @CKDIG
+ call @CKDIG
+ endm
+
+delim? macro ?arg
+ @loada ?arg
+ extrn @CKDLM
+ call @CKDLM
+ endm
+
+fdelim? macro ?arg
+ @loada ?arg
+ extrn @CKFLM
+ call @CKFLM
+ endm
+arg
+ @loada ?arg
+ extrn @CKDLM
+ call @CKDLM
+ endm
+
+fdelim? macro ;===============================================================
+;
+;		INTEGERS macro library
+;
+; Defines operations on binary integers:
+;
+; -- operations mixing bytes and unsigned words --
+;
+;	addhla: add A into HL
+;	addhl2a: add twice A into HL (for indexing words)
+;	mpy816: multiply word by byte yielding word
+;	div816: divide a byte into an unsigned word
+;
+; -- operations on 16-bit words --
+;
+;	cplbw:	complement the word in DE or HL
+;	cmpbw:	compare unsigned 16-bit integers
+;	cmpsw:	compare signed integers
+;	mpybw:	multiply unsigned integers, yielding a longword
+;	mpysw:	multiply signed integers yielding a longword
+;	divbw:	divide unsigned word by unsigned word
+;	divsw:	divide signed word by signed word
+;
+; -- operations on 32-bit longwords --
+;
+;	storelw: store longword DEHL at address
+;	loadlw: load longword to DEHL
+;	srllw:	shift right a longword in DEHL
+;	slllw:	shift left a longword in DEHL
+;	cpllw:	complement the longword in DEHL
+;	divlwbw: divide longword DEHL by unsigned word
+;	addlwbw: add an unsigned word to a longword
+;	sublwbw: subtract unsigned word from longword
+;	addlw:	add to DEHL a longword in storage
+;	sublw:	subtract from DEHL a longword in storage
+;	cmplw:	compare DEHL to a longword in storage, set flags
+;
+; -- pseudorandom integer operations (not mentioned in book)
+;
+;	randsdbw: seed generator with binary word
+;	randsdlw: seed generator with longword
+;	randbw: get 16-bit pseudorandom integer to HL
+;	randmod: get pseudorandom integer mod some number to HL
+;	randlw: get 32-bit pseudorandom longword to DEHL
+;
+; History
+; fix typo in addhl2a 9/12/85
+; update randx macros for new generator 5/5/85
+; correct typo in mpybw 7/25/84
+; make cmpbw preserve HL when first op is @H 7/6/84
+; add randoms 6/16/84
+; initial code 16 March 84
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+
+ADDHLA	macro	;; no operands
+	extrn	@ADDAH
+	call	@ADDAH
+	endm
+
+ADDHL2A macro	;; no operands
+	extrn	@ADD2A
+	call	@ADD2A
+	endm
+
+MPY816	macro	?op1,?op2
+	@opwr	?op1,H,constant,false
+	@opca	?op2,constant,true
+	extrn	@MPYBB
+	call	@MPYBB
+	@bakem	<A>
+	endm
+
+DIV816	macro	?op1,?op2
+	@opwr	?op1,H,constant,false
+	@opca	?op2,constant,false
+	extrn	@DIVBB
+	call	@DIVBB
+	endm
+
+CPLBW	macro	?op1
+	@opwr	?op1,H,constant,false
+	extrn	@CPLBW
+	call	@CPLBW
+	endm
+
+; the unsigned comparison sets the flags based on subtracting
+; the second operand from the first.  The first operand may be
+; a constant or @H, the second a constant or @D. The comparison
+; is generated inline using the Z80 16-bit subtract.
+
+CMPBW	macro	?op1,?op2
+
+	@opwr	?op1,H,constant,true
+	@opwr	?op2,D,constant,true
+	ora	a
+ if not @bakh
+	push	h
+ endif
+	dsbc	d
+ if not @bakh
+	pop	h
+ endif
+	@bakem	<D,H>
+	endm
+
+; signed comparison is more difficult, so it is done in a
+; subroutine.
+
+CMPSW	macro	?op1,?op2
+	@opwr	?op1,H,constant,true
+	@opwr	?op2,D,constant,true
+	extrn	@CMPSW
+	call	@CMPSW
+	@bakem	<D,H>
+	endm
+
+; the following operations all return their results in HL
+; and DE, so the registers are not saved if loaded.
+
+@arith macro ?op1,?op2,?mod
+	@opwr	?op1,H,constant,false
+	@opwr	?op2,D,constant,false
+	extrn	?mod
+	call	?mod
+	endm
+
+MPYBW	macro	?op1,?op2
+	@arith	?op1,?op2,@MPYBW
+	endm
+
+MPYSW	macro	?op1,?op2
+	@arith	?op1,?op2,@MPYSW
+	endm
+
+DIVBW	macro	?op1,?op2
+	@arith	?op1,?op2,@DIVBW
+	endm
+
+DIVSW	macro	?op1,?op2
+	@arith	?op1,?op2,@DIVSW
+	endm
+
+STORELW macro	?where
+	@opwr	?where,B,<target address>,true
+	extrn	@STOLW
+	call	@STOLW
+	@bakem	<B>
+	endm
+
+LOADLW	macro	?where
+	@opwr	?where,B,<source address>,true
+	extrn	@LODLW
+	call	@LODLW
+	@bakem	<B>
+	endm
+
+SRLLW	macro	;; no operands, longwords are always DEHL
+	srlr	d
+	rarr	e
+	rarr	h
+	rarr	l
+	endm
+
+SLLLW	macro	;; no operands, always DEHL
+	dad	h
+	xchg
+	dadc	h
+	xchg
+	endm
+
+CPLLW	macro	;; no operands, use DEHL
+	extrn	@CPLLW
+	call	@CPLLW
+	endm
+
+DIVLWBW macro	?dvsr ;; dividend is DEHL
+	@opwr	?dvsr,B,divisor,true
+	extrn	@DIVLW
+	call	@DIVLW
+	@bakem	<B>
+	endm
+
+ADDLWBW macro	?value	;; longword in DEHL
+	local	skip
+	@opwr	?value,B,<added word>,true
+	dad	b
+	jrnc	skip
+	inx	d
+skip	equ	$
+	@bakem	<B>
+	endm
+
+SUBLWBW macro	?value	;; longword in DEHL
+	local	skip
+	@opwr	?value,B,<subtracted word>,true
+	ora	a
+	dsbc	b
+	jrnc	skip
+	dcx	d
+skip	equ	$
+	@bakem	<B>
+	endm
+
+ADDLW	macro	?lw
+	@opwr	?lw,B,<storage longword>,true
+	extrn	@ADDLW
+	call	@ADDLW
+	@bakem	<B>
+	endm
+
+SUBLW	macro	?lw
+	@opwr	?lw,B,<storage longword>,true
+	extrn	@SUBLW
+	call	@SUBLW
+	@bakem	<B>
+	endm
+
+CMPLW	macro	?lw
+	@opwr	?lw,B,<storage longword>,true
+	extrn	@CMPLW
+	call	@CMPLW
+	@bakem	<B>
+	endm
+
+; RANDBW gets a 16-bit number.	RANDMOD gets a number modulo
+; a constant or the unsigned number in D.
+
+RANDBW	macro
+	extrn	@PRIBW
+	call	@PRIBW
+	endm
+
+RANDMOD macro	?mod
+	@opwr	?mod,D,<modulus value>,true
+	extrn	@PRIMD
+	call	@PRIMD
+	@bakem	<D>
+	endm
+
+; RANDLW returns the 32-bit generator as a longword in DEHL,
+; while RANDSDLW seeds the generator from DEHL.  These two
+; are used together to save and restart a random sequence.
+
+RANDLW	macro
+	extrn	@PRILW
+	call	@PRILW
+	endm
+
+RANDSDLW macro
+	extrn	@PRSDL
+	call	@PRSDL
+	endm
+
+; RANDSDBW seeds the generator from HL or a constant.
+
+RANDSDBW macro	?seed
+	@opwr	?seed,H,<seed value>,true
+	extrn	@PRSDW
+	call	@PRSDW
+	@bakem	<H>
+	endm
+ HL or;===============================================================
+;
+;		SERVICES macro library
+;
+; Defines names for BDOS services, and the SERVICE macro used to
+; access them.
+;
+; History
+; save of B, D moved to @BDOS 8/13/84
+; make SERVICE go through @BDOS 5/17/84
+; initial code 13 March 84
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+
+BdosKeyin	equ	  1 ; one console input byte
+BdosType	equ	  2 ; type byte at console
+BdosAuxIn	equ	  3 ; input from AUX:
+BdosAuxOut	equ	  4 ; output to AUX:
+BdosPrint	equ	  5 ; print one byte
+BdosRawKbd	equ	  6 ; raw keyboard status or input
+BdosString	equ	  9 ; type 'string$' at console
+BdosLineIn	equ	 10 ; read a buffered console line
+BdosTestCon	equ	 11 ; test console, A>0 if key hit
+BdosVersion	equ	 12 ; get version number to HL
+BdosResetAll	equ	 13 ; reset all drives
+BdosSetDrive	equ	 14 ; select default drivecode
+BdosOpen	equ	 15 ; open a disk file
+BdosClose	equ	 16 ; close (output) file
+BdosSrch1	equ	 17 ; initial directory search
+BdosSrchn	equ	 18 ; successive directory searches
+BdosErase	equ	 19 ; erase a file
+BdosRead	equ	 20 ; read disk sequential
+BdosWrite	equ	 21 ; write disk sequential
+BdosMake	equ	 22 ; create a file directory entry
+BdosRename	equ	 23 ; rename file
+BdosDrive	equ	 25 ; get default drive number
+BdosSetBuffer	equ	 26 ; set file buffer address
+BdosSetAttr	equ	 30 ; set file attributes
+BdosDirRead	equ	 33 ; direct-access read
+BdosDirWrite	equ	 34 ; direct-access write
+BdosFileSize	equ	 35 ; get file size
+BdosGetRecno	equ	 36 ; get current record number
+; the following are available only in CP/M 3.0
+BdosSetMulti	equ	 44 ; set multi-sector count
+BdosErrMode	equ	 45 ; set error mode
+BdosBios	equ	 50 ; call the Bios for us
+BdosFileInfo	equ	102 ; get passlevel, timestamps
+BdosPutXFCB	equ	103 ; set password on file
+BdosDaTime	equ	105 ; get date and time
+BdosSetRet	equ	108 ; set program return code
+BdosParse	equ	152 ; parse filespec
+
+; The SERVICE macro calls the BDOS to perform a service.  It
+; preserves as many registers as possible.  It calls the BDOS
+; by way of the label @BDOS (defined by the PROLOG or ENTERSUB
+; macros), where the IX/IY registers are saved.
+
+SERVICE macro	?svc,?val,?hlret
+	@opwr	?svc,B,<service number>,true
+ if not nul ?val ;; some services need no DE value
+	@opwr	?val,D,,true
+ endif
+
+; if the third operand is @Hupdate, don't preserve HL.
+ if nul ?hlret
+@bakh	set	true
+	push	h
+ else
+   if ?hlret ne @Hupdate
+     +++ third operand assumed to be '@Hupdate'
+   endif
+ endif
+	call	@BDOS
+	@bakem	<H,D,B>
+	endm
+if ?hlret ne ;===============================================================
+;
+;		OTHERZ80 macro library
+;
+; Defines the Z80 Instructions that were omitted from SMALLZ80
+; and thus from ENVIRON.LIB -- those related to IY, I/O, and the
+; funny exchanges. Assumes the inner macros in SMALLZ80.LIB or
+; ENVIRON.LIB.
+;
+; History:
+; Initial code 7 Sep 85
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+; There are a number of unofficial, unsupported Z80 instructions
+; that work with every Z80 I've heard of but might not work with
+; some future one.  Any instruction that uses byte-reg H or L
+; but NOT register M -- for instance MVI L,6 or ADD H but never
+; MOV H,M -- can be made to work with the high or low byte of
+; register IX or IY simply by prefixing it with 0ddh for IX or
+; 0fdh for IY.	These two macros simply expand to those bytes.
+; For example, the sequence
+;	iynothl / mov h,b / iynothl / mov l,c
+; will copy BC into IY in most Z80s.
+ixnothl macro
+	db	0ddh
+	endm
+iynothl macro
+	db	0fdh
+	endm
+lxiy macro addr 	;; load IY with addr
+ db 0fdh,21h
+ dw addr
+	endm
+liyd macro addr 	;; load IY from word at addr
+ db 0fdh,2ah
+ dw addr
+	endm
+siyd macro addr 	;; store IY in word at addr
+ db 0fdh,22h
+ dw addr
+	endm
+pushiy macro		;; push IY onto stack
+ db 0fdh,0e5h
+	endm
+popiy macro		;; pop IY from stack
+ db 0fdh,0e1h
+	endm
+xtiy macro		;; exchange IY with top stack word
+ db 0fdh,0e3h
+	endm
+ldy macro reg,disp	;; reg = *(IY+disp)
+ ckdisp disp
+ db 0fdh,reg*8+46h,disp
+	endm
+sty macro reg,disp	;; *(IY+disp) = reg
+ ckdisp disp
+ db 0fdh,70h+reg,disp
+	endm
+mviy macro byte,disp	;; *(IY+disp) = byte
+ ckdisp disp
+ db 0fdh,36h,disp,byte
+	endm
+addy macro disp 	;; A += *(IY+disp)
+ ckdisp disp
+ db 0fdh,86h,disp
+	endm
+adcy macro disp 	;; A += Cy + *(IY+disp)
+ ckdisp disp
+ db 0fdh,8eh,disp
+	endm
+suby macro disp 	;; A -= *(IY+disp)
+ ckdisp disp
+ db 0fdh,96h,disp
+	endm
+sbcy macro disp 	;; A -= *(IY+disp) + Cy
+ ckdisp disp
+ db 0fdh,9eh,disp
+	endm
+andy macro disp 	;; A &= *(IY+disp)
+ ckdisp disp
+ db 0fdh,0a6h,disp
+	endm
+xory macro disp 	;; A ^= *(IY+disp)
+ ckdisp disp
+ db 0fdh,0aeh,disp
+	endm
+ory macro disp		;; A |= *(IY+disp)
+ ckdisp disp
+ db 0fdh,0b6h,disp
+	endm
+cmpy macro disp 	;; flags = A - *(IY+disp)
+ ckdisp disp
+ db 0fdh,0beh,disp
+	endm
+inry macro disp 	;; *(IY+disp)++
+ ckdisp disp
+ db 0fdh,34h,disp
+	endm
+dcry macro disp 	;; *(IY+disp)--
+ ckdisp disp
+ db 0fdh,035h,disp
+	endm
+dady macro dreg 	;; IY += dreg + Cy
+ db 0fdh,dreg*8+09h
+	endm
+inxiy macro		;; IY++
+ db 0fdh,23h
+	endm
+dcxiy macro		;; IY--
+ db 0fdh,2bh
+	endm
+ldbwy macro dreg,disp
+ ckdisp disp+1
+ db 0fdh,(dreg+1)*8+46h,disp ;; ldy dreg+1,disp
+ db 0fdh,dreg*8+46h,disp+1 ;; ldy dreg,disp+1
+	endm
+stbwy macro dreg,disp
+ ckdisp disp+1
+ db 0fdh,70h+dreg+1,disp ;; sty dreg+1,disp
+ db 0fdh,70h+dreg,disp+1 ;; sty dreg,disp+1
+	endm
+bity macro bit,disp	;; Z = *(IY+disp).bit
+ ckdisp disp
+ db 0fdh,0cbh,disp,bit*8+46h
+	endm
+bsety macro bit,disp	;; *(IY+disp).bit = 1
+ ckdisp disp
+ db 0fdh,0cbh,disp,bit*8+0c6h
+	endm
+bresy macro bit,disp	;; *(IY+disp).bit = 0
+ ckdisp disp
+ db 0fdh,0cbh,disp,bit*8+86h
+	endm
+rlcy macro disp 	;; rotate *(IY+disp) left, copy to Cy
+ ckdisp disp
+ db 0fdh,0cbh,disp,06h
+	endm
+raly macro disp 	;; rotate left Cy,*(IY+disp) as 9 bits
+ ckdisp disp
+ db 0fdh,0cbh,disp,16h
+	endm
+rrcy macro disp 	;; rotate right *(IY+disp), copy to Cy
+ ckdisp disp
+ db 0fdh,0cbh,disp,0eh
+	endm
+rary macro disp 	;; rotate right *(IY+disp),Cy as 9 bits
+ ckdisp disp
+ db 0fdh,0cbh,disp,1eh
+	endm
+slay macro disp 	;; shift left *(IY+disp) into Cy
+ ckdisp disp
+ db 0fdh,0cbh,disp,26h
+	endm
+sray macro disp ;; algebraic right shift *(IY+disp) into Cy
+ ckdisp disp
+ db 0fdh,0cbh,disp,2eh
+	endm
+srly macro disp ;; logical right shift *(IY+disp) into Cy
+ ckdisp disp
+ db 0fdh,0cbh,disp,3eh
+	endm
+exaf macro	;; exchange A, flags with alternate AF
+ db 08h
+	endm
+exx macro	;; exchange regs with alternates
+ db 0d9h
+	endm
+imode macro n	;; set interrupt mode 0, 1 or 2
+ if n gt 2
+	+++ improper interrupt mode &n
+ else
+	db	0edh
+   if n eq 0
+	db	046h
+   endif
+   if n eq 1
+	db	056h
+   endif
+   if n eq 2
+	db	05eh
+   endif
+ endif
+	endm
+ind macro	;; {*HL-- = port(C); B--}
+ db 0edh,0aah
+	endm
+indr macro	;; do ind while(B)
+ db 0edh,0bah
+	endm
+ini macro	;; {*HL++ = port(C); B--}
+ db 0edh,0a2h
+	endm
+inir macro	;; do ini while(B)
+ db 0edh,0b2h
+	endm
+inp macro reg	;; reg = port(C)
+; "inp m" sets flags only
+; contents of B go on hi 8 bits of addr bus
+ db 0edh,reg*8+40h
+	endm
+outd macro	;; {port(C) = *HL--; B--}
+ db 0edh,0abh
+	endm
+otdr macro	;; do outd while (B)
+ db 0edh,0bbh
+	endm
+outi macro	;; {port(C) = *HL++; B--}
+ db 0edh,0a3h
+	endm
+otir macro	;; do outi while (B)
+ db 0edh,0b3h
+	endm
+outp macro reg	;; port(C) = reg
+; "outp m" not defined
+; contents of B probably go on bus as in inp
+ db 0edh,reg*8+41h
+	endm
+reti macro	;; do a ret, signal a device
+ db 0edh,04dh
+	endm
+retn macro	;; do a ret, restore int. mask
+ db 0edh,045h
+	endm
+eti macro	;; do a ret, signal a device
+ db 0edh,04dh
+	endm
+retn mac;===============================================================
+;
+;		BIOSCALL macro library
+;
+; Defines names for the Bios services that are valid under both
+; CP/M 2.2 and CP/M Plus, and defines the BIOSCALL macro with
+; which they may be invoked.
+;
+; History
+; initial code 15 March 84
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+
+; Bios functions related to character I/O
+
+BiosBoot	equ	 1 ; same as "jmp 0"
+BiosConist	equ	 2 ; get console input status
+BiosConin	equ	 3 ; read one keystroke from CON:
+BiosConout	equ	 4 ; write one character to CON:
+BiosLstout	equ	 5 ; write one character to LST:
+BiosAuxin	equ	 6 ; read one byte from AUX:
+BiosAuxout	equ	 7 ; write one byte to AUX:
+BiosLstost	equ	15 ; get LST: output status
+
+; character I/O functions unique to CP/M PLUS
+
+BiosConost	equ	17 ; get console output status
+BiosAuxist	equ	18 ; get AUX: input status
+BiosAuxost	equ	19 ; get AUX: output status
+BiosDevTable	equ	20 ; get address of character I/O table
+
+; The BIOSCALL macro is the interface to the @BIOS subroutine.
+; It takes operands describing the register values to be passed
+; to the Bios, and returns registers A and HL as updated by
+; the Bios.  The ?regb and ?regd operands may be omitted.
+
+bioscall macro	?nbr,?regb,?regd
+	@opca	?nbr,<function number>,false
+ if not nul ?regb
+	@opwr	?regb,B,argument,true
+ endif
+ if not nul ?regd
+	@opwr	?regd,D,argument,true
+ endif
+	extrn	@BIOS
+	call	@BIOS
+	@bakem	<D,B>
+	endm
+gument,true
+ endif
+ if not nul ?regd
+	@opwr	?regd,D,argument,true
+ endif
+	extrn	@BIOS
+	call	@BI;===============================================================
+;
+;		FCR macro library
+;
+; Defines the contents of a File Control Record.  The FCR is a
+; structure that defines a file to all the file operations.  The
+; FCR is addressed by DE when calling a file function, and by IX
+; within the file operation code.
+;
+; FCR fieldnames are defined in terms of their offsets from IX.
+; Bits are defined in terms of their bit numbers for use in BITX
+; and similar instructions.  To develop an and-mask or byte
+; value from a bit number, use "1 shl bitname".
+;
+; History
+; add NoPosn flag 8/4/84
+; initial code 30 March 84
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;===============================================================
+FcrFcb		equ	00h	; the CP/M FCB is first
+  FcrDrive	equ	00h	; drive code
+  FcrName	equ	01h	; filename, 8 bytes
+  FcrType	equ	09h	; filetype, 3 bytes
+  FcrExtent	equ	0Ch	; extent number in filespec
+  FcrS1 	equ	0Dh	; Bdos: bytes in last record
+  FcrS2 	equ	0Eh	; Bdos: extent number overflow
+  FcrCount	equ	0Fh	; Bdos: count of records
+  FcrDatamap	equ	10h	; Bdos: map of allocated data
+  FcrCurrec	equ	20h	; current record in extent
+  FcrRRA	equ	21h	; relative record address
+; (end of FCB) The flags are set at file-open time
+FcrFlags	equ	24h	; flag byte:
+  FcrNotEof	equ	Bit7	;  1=input ok / not eof yet
+  FcrOutput	equ	Bit6	;  1=output ok
+  FcrLastCR	equ	Bit5	;  1=LF trap for text input
+  FcrDisk	equ	Bit4	;  1=is disk / not device
+; these bits apply only to disk files
+  FcrBaktype	equ	Bit3	;  1=workfile, rename at close
+  FcrDirty	equ	Bit2	;  1=buffer needs writing
+  FcrNoPosn	equ	Bit1	;  1=FCB file position wrong
+; these bits apply only to device files
+  FcrCon	equ	Bit2
+  FcrLst	equ	Bit1
+  FcrAux	equ	Bit0
+; Error codes are stored here prior to an abort
+FcrRetcode	equ	25h
+; These words are used for buffer management
+FcrBufsize	equ	26h	; size of buffer (word)
+FcrBufadr	equ	28h	; address of buffer (word)
+FcrBufptr	equ	2Ah	; offset of next byte (word)
+FcrBufeod	equ	2Ch	; length of valid data
+FcrReclen	equ	2Eh	; direct files - record length
+; For a device file, bytes 30-31 hold Bdos service numbers
+; and bytes 32-3F are reserved
+FcrBdosIn	equ	30h	; Bdos number for byte in
+FcrBdosOut	equ	31h	; Bdos number for byte out
+; For a disk file: byte 30 stores the byte used to fill the
+; last 128-byte record of the file,
+FcrFillByte	equ	30h
+; bytes 31-33 hold the desired type of an output file built
+; as "name.$$$"
+FcrOtype	equ	31h
+; bytes 34-3B hold the file password and byte 3C is used for
+; the password mode when a file is made.  Bytes 3D-3F reserved.
+FcrPassword	equ	34h
+FcrPMmake	equ	3Ch
+;
+FcrLength	equ	40h	; 64 bytes total
+de when a file is made.  Bytes 3D-3F reserved.
+FcrPassword	

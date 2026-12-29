@@ -1,0 +1,109 @@
+               Application Note 6
+
+
+PRODUCT:  DJ/DMA Floppy Controller
+
+DATE:     May 12, 1983
+
+SUBJECT:  Soft Sectored 5" Formats
+
+
+
+Thå  firmwarå  codå changeó whicè allo÷ thå DJ/DMÁ tï  reaä  sofô 
+sectoò formaô 5¢ floppù diskó havå beeî released®   Therå arå twï 
+ne÷ partó whicè allo÷ thå DJ/DMÁ tï accomplisè this®   Thå DJ/DMÁ 
+firmwarå  EPROÍ ¨ 2732Á aô locatioî 16A© haó beeî changeä anä  ió 
+replaceä  witè aî EPROÍ markeä "DJ/DMÁ 2.0"®   Thå  disë  patterî 
+matchinç  proí (7621-µ aô locatioî 3D© haó alsï beeî upgradeä  tï 
+recognizå thå variouó sofô sectoò patternó anä ió replaceä witè á 
+parô markeä "DJDMÁ 3Ä 2.0".
+
+Theså twï partó arå backwardó compatiblå witè alì Morro÷ softwarå 
+regardinç  8¢  anä Nortè Staò formats®   Therå ió howeveò  á  ne÷ 
+releaså  oæ  thå CBIOÓ whicè allowó foò readinç anä writinç  sofô 
+sectoò  5¢  Micrï  Decisioî diskettes®   Thå releaså ió  E.´  anä 
+supercedeó thå olä E.3± releases.
+
+Tï  upgradå youò boarä simplù removå thå IC'ó aô locatioî 16Á anä 
+3Ä  (seå  figurå  1© anä replacå theí witè thå  ne÷  partó  beinç 
+carefuì  tï  observå correcô orientatioî oæ piî ± oî thå IÃ  (seå 
+figurå 2)®   Alsï bå careful¬  wheî insertinç thå devices¬ noô tï 
+benä undeò anù oæ thå IÃ pins.
+
+Besideó thå sofô sectoò format¬ thå EPROÍ alsï fixeó á probleí iî 
+thå SECTOÒ WRITÅ anä TRACË WRITÅ routineó allowinç thå DJ/DMÁ  tï 
+worë  witè  á wideò varietù oæ floppù  drives®   Therå  arå  somå 
+floppù driveó (e.g®  Seimens© which¬ wheî swappinç froí heaä ° tï 
+heaä  ±  durinç á writå operation¬  inducå á delay®   Thió  delaù 
+assureó thaô thå tunneì eraså haó beeî completeä beforå thå headó 
+caî bå swappeä aî insureó á good¬ cleaî write®  
+
+Thå  DJ/DMÁ  firmwarå waó originallù writteî foò  operatioî  witè 
+"straddlå  erase¢  driveó (e.g®  Tandon¬  Shugart© whicè  dï  noô 
+imposå  thió  restriction®   Iî ordeò tï bå compatiblå  witè  thå 
+tunneì  eraså driveó thå DJ/DMÁ firmwarå haó beeî changeä  (NOTEº 
+alì firmwarå prioò tï Rev® 1.9² assumeó thå uså oæ straddlå eraså 
+drives®   Rev®  1.9² waó thå firsô revisioî whicè alloweä thå uså 
+oæ tunneì eraså drives®  
+
+Alsï  notå  thaô thå FORMATDJ.COÍ prograí haó beeî changeä tï  bå 
+useä witè thå tunneì eraså drives®   Thå ne÷ (E.4© releaså oæ thå 
+CBIOÓ includeó thió versioî oæ FORMATDJ.COÍ oî thå diskette.
+
+
+
+Š
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                          - FIGURE 1 -
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                          - FIGURE 2 -Š

@@ -1,0 +1,211 @@
+
+                         O B S O L E T E !!
+
+
+
+
+
+                               PRELIMINARY
+
+
+                       IAPX86 SLAVE HARDWARE SPECS
+
+
+
+
+
+
+1.   MEMORY ORGANIZATION
+
+     A®  Thå  boarä  wilì havå 256Ë oæ DRAÍ  usinç  standarä  64Ë 
+         parts®   Thió  RAÍ  wilì  bå expandablå  viá  á  5°  piî 
+         connectoò   tï  512Ë  oæ  DRAÍ  foò  largå  applicationó 
+         programs®   Thå  expansioî boarä wilì havå  bufferó  foò 
+         address¬  CAÓ  anä  RAÓ onboarä aô á poinô closå tï  thå 
+         connector®   Thió wilì eliminatå thå neeä foò bufferó oî 
+         thå slavå board.
+
+     B.  Thå  boarä wilì havå uğ tï á megabytå oæ DRAÍ usinç 256Ë 
+         partó  wheî theù becomå available®   Thå boarä  wilì  bå 
+         designeä tï handlå botè typeó oæ RAÍ buô wilì neeä tï bå 
+         jumpereä foò thå 256Ë parts®  Iî thió caså therå wilì bå 
+         nï neeä foò aî expansioî board.
+
+     C.  Thå  boarä wilì occupù á 64Ë windo÷ iî thå S-10° addresó 
+         spacå  anä wilì havå switcheó onboarä tï  determinå  thå 
+         buó addresseó tï whicè iô wilì respond®   Thå 64Ë windo÷ 
+         meanó  thå  boarä  wilì  havå ´  windowó  (iî  thå  256Ë 
+         version© anä ¸ windowó (iî thå 512Ë version)®   
+
+         Aî S-10° I/Ï porô ió requireä tï selecô whicè oæ thå 64Ë 
+         segmentó  wilì  appeaò iî thå S-10° buó  addresó  space®  
+         Thå maximuí configuratioî woulä havå ± Mbyteó oæ RAÍ anä 
+         woulä  neeä ´ bitó oæ aî S-10° I/Ï porô tï select®   (Iô 
+         haó  beeî  broughô uğ thaô thå boarä shoulä bå  ablå  tï 
+         havå  alì  thå memorù appeaò oî thå buó  undeò  softwarå 
+         controì  buô  á  probleí witè  interferencå  froí  otheò 
+         slaveó  iî thå addresó spacå mighô  prohibiô  this®   Wå 
+         need to investigate this option further.)
+
+
+     D.  Thå  boarä wilì contaiî á speciaì RAÍ whicè wilì bå useä 
+         tï keeğ tracë oæ whicè segmentó havå beeî accesseä foò á 
+         writå operatioî (dirtù bit)®   Thió RAÍ wilì likelù bå á 
+         4Ë  Ø  ±  devicå  (witè  appropriatå  speeä  foò  á  18¶ 
+         processor© whoså addresó lineó arå connecteä tï thå  RAÍ 
+         columî   addresó  lines®    Thå  RAÍ  wilì  neeä  tï  bå 
+         initializeä  tï  á  knowî statå beforå  thå  18¶  beginó 
+         execcution. 
+
+Š     E.  Thå  boarä wilì havå onboarä refresè (noô usinç thå  18¶ 
+         DMÁ channeló foò securitù reasons© anä wilì bå duaì porô 
+         RAM®   Thå RAÍ wilì bå accessablå froí thå S-10° buó anä 
+         thå 18¶ processor®   Thå 18¶ processoò wilì havå  accesó 
+         tï  thå memorù unlesó iô haó beeî helä RESEÔ oò haó beeî 
+         issueä anä NMI®   Iô theî relinquisheó controì tï thå S-
+         10° buó althougè thå refresè logiã musô stilì  arbitratå 
+         with the bus.
+
+     F.  Thå  boarä  wilì  contaiî á sockeô foò á  273²  oò  276´ 
+         EPROM®   Thió  memorù  wilì  bå  useä  foò  diagnostics¬ 
+         initializatioî anä controì oæ thå 18¶ processoò oî poweò 
+         up®   Iî addition¬  thió EPROÍ wilì bå swappeä intï  thå 
+         18¶  addresó  spacå oî aî NMÉ (morå oî thió iî  thå  NMÉ 
+         section).
+
+          
+     G.  Besideó thå floatinç EPROM¬  thå boarä wilì havå á smalì 
+         reserveä RAÍ areá foò savinç thå useró registeró oî  thå 
+         receipt of an NMI or prior to a system call.
+
+
+2.   IAPX186 I/O ORGANIZATION
+
+     A.  Thå  boarä wilì havå á 2651/266± typå UARÔ (2¸ piî pack© 
+         foò seriaì communication®   Thió wilì residå iî thå  18¶ 
+         I/Ï  spacå  buô wilì noô bå accessablå bù thå S-10°  buó 
+         directly.  It will occupy 4 ports in the I/O space.
+
+         Thå  USARÔ  wilì requirå á sourcå oæ  5.06¸  Mhú  clock®  
+         Interfacå  tï thå USARÔ wilì bå froí á 2¶ piî headeò  oî 
+         thå boarä witè pinoutó similaò tï thå MULÔ I/O®  Besideó 
+         theså signaló howaever¬ thå followinç shoulä comå ouô oæ 
+         the header:
+                         XMIT CLOCK
+                         RCV  CLOCK
+                         TTL  XMIT DATA
+                         TTL  RCV  DATA
+                         +12 VOLTS
+                         -12 VOLTS
+
+         Thió wilì allo÷ thå boarä tï functioî iî syncronouó modå 
+         and with RS-422/432 type drivers/receivers.           
+
+
+      B. Thå  IAPX18¶ chiğ waó lotó oæ onboarä I/Ï deviceó  whicè 
+         wilì  noô  bå  immediatelù  useä  foò  systeí  integritù 
+         reasons®   Theså  deviceó  wilì bå exploreä foò wayó  oæ 
+         utilizatioî howeveò theù musô bå someho÷ restricteä froí 
+         users and applications if they are used.
+
+
+.paŠ3.  S-100 BUS I/O SPACE
+
+     A.  Thå  boarä wilì requirå ¸ biô I/Ï portó oî thå S-10° buó 
+         foò  controì anä statuó purposes®   Theså portó wilì  bå 
+         addressablå tï fiô iî thå 25¶ Bytå I/Ï addresó spacå.
+
+         1© CONTROÌ   -  Theså portó wilì controì:
+                           a) whicè 64Ë banë is on the bus
+                           b) IAPX RESET line
+                           c) IAPX NMI line
+                           d) dirty bit and save RAM access
+                           e) interrupt enable flip flop
+                           f) RUN/WAIT flip flop
+                           g) I/O enable bit (??)
+
+         2) STATUS    -   These ports will report:
+                           a) Vectored Interrupt requested
+                           b) IAPX halted
+                           c) slave type
+                           d) memory size
+                           e) bank selected
+                                        
+
+
+4.  INTERRUPT STRUCTURE
+
+     A. Thå  boarä  wilì  bå capablå oæ generatinç aî  S-10°  buó 
+         Vectoreä Interrupô foò systeí calló etc®   Thå actuaì VÉ 
+         line will be jumper selectable.
+
+     B.  Thå  onboarä  USARÔ wilì bå capablå  oæ  generatinç  anä 
+         IAX186 interrupt.  This interrupt will be maskable.
+
+     C.  Thå NMÉ linå oæ thå IAPØ ió connecteä tï á biô oî onå oæ 
+         the S-100 contol I/O ports.
+
+
+
+
+5.  ANNATOMY OF A SYSTEM CALL OR SWAP
+
+     A.  Onå  oæ thå uniquå functionó oæ thió boarä ió itó abilitù 
+         tï  ruî ofæ thå shelæ softwarå witè thå abilitù tï  swağ 
+         ouô  thå tasë iî process®   Thå mechanisí bù whicè  thió 
+         happenó  ió  thå samå mechanisí bù  whicè  systeí  calló 
+         happen.  The following occurs during a system call:
+
+         1©  Thå  currentlù executinç procesó writeó  tï  á  porô 
+             which generates an IAPX186 NMI to occur.
+
+         2©  Thå  NMÉ forceó  onboarä EPROÍ anä shado÷ raí tï  bå 
+             swappeä   intï  thå  18¶  space®    Thå  18¶  beginó 
+             executinç  instructionó froí thå EPROÍ forcinç iô tï 
+             storå itó registeró iî thå shado÷ RAM.
+Š         3©  Thå EPROÍ  containó codå aô thå enä oæ itó  registeò 
+             savå  routinå tï seô thå RUN/WAIÔ  fliğ  flop®   Thå 
+             outpuô  oæ  thió fliğ floğ wilì drivå thå  S-10°  VÉ 
+             linå  anä thå 18¶ WAIÔ line®   Thå 18¶ wilì  no÷  bå 
+             stalled and notify the S-100 bus of the state.
+
+         4©  Thå  codå runninç iî thå Supervisoò pickó uğ thå 18¶ 
+             registeró  anä  determinå thå systeí calì  typå  anä 
+             wilì theî servicå thå request.
+
+         5©  Thå  Supervisoò  wilì  theî modifù  thå  appropriatå 
+             registeró foò thaô calì iî thå 18¶ registeò savå RAÍ 
+             sï thå slavå wilì bå ablå tï continuå exectution.
+
+         6©  Thå Supervisoò wilì theî seô thå 18¶ RUN/WAIÔ biô tï 
+             RUN®  Thå 18¶ wilì resumå executioî ouô oæ thå EPROÍ 
+             wherå  iô  wilì picë uğ itó  registers®   Processinç 
+             wilì continuå untiì thå nexô systeí call.
+
+
+      B.  PROCESS SWAPPING
+
+         Procesó  swappinç  ió  identicaì  tï  thå  systeí   calì 
+         scenariï  excepô  thå  Supervisoò stopó thå 18¶  viá  aî 
+         externaì NMÉ (issueä froí aî S-10° controì port)®   Thió 
+         forceó  thå samå eventó tï happeî aó abovå witè  regardó 
+         tï  registeò saving®   Thå differencå herå ió  thaô  thå 
+         Supervisoò wilì examinå thå "dirtù bit¢ RAÍ tï seå whicè 
+         segments will need to be swapped to the hard disk.
+
+         Thå  Supervisoò wilì initiatå thå swağ tï harä disë  anä 
+         wilì begiî tï swağ iî thå nexô task®  Afteò thió tasë ió 
+         swappeä  in¬    thå  Supervisoò  wilì  restorå  thå  ne÷ 
+         registeró  (iæ  any© anä seô thå RUN/WAIÔ fliğ  floğ  tï 
+         RUN.
+
+         Thå  18¶  wilì  no÷  begiî tï  executå  froí  thå  EPROÍ 
+         swappinç  iî  thå  ne÷ seô  oæ  registeò  values®   Upoî 
+         completion¬  thå 18¶ wilì ruî untiì thå nexô systeí calì 
+         or swap request.  
+
+
+bjg
+6/18/83
+
+

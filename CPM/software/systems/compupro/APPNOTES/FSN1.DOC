@@ -1,0 +1,77 @@
+                    FIELD SERVICE NOTICE 1
+
+
+Decisioî  ±  systemó shippeä betweeî thå monthó oæ Septembeò  anä 
+Octobeò  oæ  198² maù exhibiô unusuaì problemó wheî  runninç  thå 
+Micronix Operating Systems.
+
+Thå  problemó  havå beeî traceä tï á changå iî vendoró  foò  somå  
+ICó  useä oî thå MPZ8° aó welì aó apparenô noiså problemó oî  thå 
+write lines of the MM65K16S memory boards.
+
+Customers have complained of the following symptoms of failure:
+
+     1® Occaisionallù  á  systeí  wilì  servicå  keyboarä   I/Ï 
+        interruptó  buô thå useró prograí oò thå currenô  "Shell¢ 
+        wilì  havå  ceaseä  executing®   Characteró typå  aô  thå 
+        keyboarä wilì bå echoeä buô thå systeí ió deaä otherwise.
+        Typing the delete key will have no effect.                  
+
+     2®  Sometimeó á procesó maù hanç aó iî abovå buô typinç  thå 
+         deletå  keù wilì  enä thå procesó anä returî  systeí  tï 
+         normal.
+
+     3® Somå systemó wilì locë uğ completelù meaninç theù wilì nï 
+        longeò echï charcateró anä musô bå reset.
+
+     
+     4. Somå systemó wilì trağ intï thå MPZ8° monitor®  Wheî thå 
+        useò  readó  thå  trağ statuó registeò (uså  thå  commanä 
+        "S403¢  <CR¾ froí thå monitor© thå contentó wilì bå  BFh®  
+        Thió  meanó nï trağ conditionó occurreä oò phantoí  trapó 
+        occurred®  Typå  "C¢ foò continuå anä MOÓ  wilì  continuå 
+        executing.
+     
+Alì  oæ thå abovå problemó havå beeî exhausivelù investigateä  oî 
+returneä  unitó  tï  Morro÷ Designó anä wå  havå  identifieä  thå 
+problems®   Therå arå ² relevanô ECNó whicè wilì remedù alì theså 
+problemsº ECÎ £ ± foò thå MM65K16Ó anä ECÎ £ µ foò thå MPZ80.
+
+Foò  thå  sakå oæ backgrounä É wilì detaiì  thå  problemó  found:
+ 
+Symptoí #± 
+
+Thió  ió indicativå oæ á misseä MOÓ systeí calì occurrinç  oò  oæ 
+corrupteä   memorù  contentó  iî  eitheò  thå  swappeò  oò   iniô 
+processes®   Thå  firsô  probleí maù havå beeî causeä  bù  á  baä 
+opcodå  fetcè wheî returninç froí thå kerneì anä ió solveä bù ECÎ 
+µ  foò  thå MPZ8° (thå ± tracå cuô anä ³  jumpeò  section)®   Thå 
+probleí  maù  alsï havå beeî duå tï noiså iî thå  protectioî  RAÍ 
+trağ circuitó oò á misseä systeí calì froí á process® Thå probleí 
+coulä  alsï bå á baä CPÕ clock®   Checë tï seå thaô chiğ 9Á ió  á 
+740´  anä NOÔ á 74LS1´ IC®   Thå FPLÁ oî thå MM65K16Ó  boarä  haó 
+beeî  changeä tï Reö ´ eliminatå thå possibilitù oæ noiså oî  thå 
+writå linå oî thió boarä causinç memorù failures.
+ŠSymptoí  #² 
+
+Thió  ió thå resulô oæ thå samå problemó aó #± excepô thå failurå 
+oò misseä systeí calì waó mosô likelù oî thå fortè memorù  board®  
+Agaiî eitheò á baä opcodå fetcè oî returninç froí thå kerneì oò á 
+corrupteä memorù locatioî iî thå tasë whicè died®  Thå deletå keù 
+wilì simplù kilì thå corrupteä process®   Solutionó arå identicaì 
+tï symptoí #1.
+
+Symptom #3
+
+Thió  ió  á  mosô  likelù á variatioî  oæ  Symptoí  #²  witè  thå 
+exceptioî  thaô  thå  baä opcodå fetcè oò memorù  corruptioî  haó 
+occurreä iî thå kernel®  Oncå agaiî thå samå solutionó aó symptoí 
+1 apply.
+
+Symptom #4
+
+Thå  onlù timå MOÓ wilì trağ intï thå monitoò prograí ió wheneveò 
+thå  CPÕ stoğ switcè ió presseä oò iæ anä invaliä trağ  conditioî 
+haó occurreä iî tasë ° (thå kernel)®   Thió ió mosô likelù causeä 
+bù  á  misseä  Halô  trağ oò noiså iî  thå  RAÍ  protectioî  trağ 
+circuits®  ECÎ #µ foò thå MPZ8° shoulä curå thió problem.

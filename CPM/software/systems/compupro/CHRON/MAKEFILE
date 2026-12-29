@@ -1,0 +1,7 @@
+
+
+cron:	cron.o ; cc -o cron cron.o -lS
+
+cron.o:	cron.c ; clean cron.c ;	cc -c cron.c
+
+

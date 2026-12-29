@@ -1,0 +1,973 @@
+...1
+DISKETTE FORMATS
+
+
+Thå DJ/DMÁ anä thå versioî oæ CP/Í (oò Micronix© supplieä witè iô 
+caî  reaä  anä writå á varietù oæ formats®   Thió sectioî oæ  thå 
+Useò Guidå goeó intï considerablå detaiì abouô whaô thoså formató 
+are¬  anä alsï goeó oî tï definå theí explicitly®   Foò thoså  oæ 
+yoõ  whï arå onlù interesteä iî answers¬  thå followinç ió á lisô 
+oæ diskettå formató thaô thå DJ/DMÁ comeó readù equippeä tï  reaä 
+and write:
+
+
+                          SOFT SECTORED
+
+.ojoff
+     Typå            Densitù      Trackó   Sectoró  Bytes/Sector
+
+5 1/4" MicroDecision double        40         5       1024 *
+8" IBM 3740          single        77        26        128
+8" IBM Series 34     double        77        26        256
+8" non-IBM (512)     double        77        15        512
+8" non-IBM (1024)    double        77         8       1024
+
+
+                          HARD SECTORED
+
+5 1/4" NorthStar     single        35        10        256
+  "        "         double        35        10        512
+.ojon
+
+* CP/M 2.2 revision E.4 and Micronix 
+
+
+Thå  DJ/DMÁ caî distinguisè betweeî theså formats®   Alì yoõ havå 
+tï dï ió inserô thå diskette¬  closå thå dooò anä issuå á commanä 
+tï youò operatinç systeí (sucè aó "DIR")®   Thå DJ/DMÁ determineó 
+whicè  oæ theså formató iô ió lookinç at¬  anä wilì transfeò  thå 
+requesteä sectoró tï thå operatinç system.
+
+Yoõ caî reaä anä writå double-sideä disketteó iæ yoõ havå double-
+sideä driveó (anä diskettes)®   Single-sideä driveó havå onlù onå 
+read/writå  head¬  sï theù can'ô handlå twï sideó oæ á  diskette®  
+Thå  DJ/DMÁ ió capablå oæ distinguishinç singlå froí doublå sideä 
+8¢ disketteó becauså theù arå physicallù different®   Thå  DJ/DMÁ 
+caî  alsï  recognizå double-sideä Micrï  Decisioî  disketteó  anä 
+NorthStaò  disketteó bù lookinç aô á bytå iî thå firsô sectoò  oæ 
+thå diskette.
+
+Yoõ  caî onlù obtaiî usefuì informatioî froí disketteó thaô  youò 
+operatinç systeí (oò software© caî understand®   Foò example¬ thå 
+DJ/DMÁ caî extracô datá froí á TRÓ 8° Modeì IÉ diskettå buô can'ô 
+displaù á directorù oò accesó anù oæ thå fileó oî it®  Thå physi
+caì  formaô isn'ô á problem¬  buô thå organizatioî oæ datá oî thå 
+diskettå is®   Iæ yoõ arå usinç CP/Í yoõ caî reaä anä writå  CP/Í 
+diskettes®   Iæ  yoõ  arå  usinç Microniø yoõ caî reaä  oò  writå 
+Micronix¬  CP/Í (witè thå "far¢ program© anä PC-DOÓ (witè  "dar"© 
+diskettes.Š
+Whaô  abouô otheò µ 1/4¢ formats¿   Therå arå manù otheò  formató 
+thaô thå DJ/DMÁ coulä possiblù reaä oò write®   Mosô µ 1/4¢ soft-
+sectoreä formats¬  (IBÍ PC¬  Xerox¬  KayPro¬  Osborne¬  tï namå á 
+few)¬ uså á modifieä forí oæ IBÍ Systeí 3´ format®  Thå DJ/DMÁ ió 
+unablå tï reaä oò writå theså formató withouô helğ froí addition
+aì  softwarå  becauså theså formató havå á varietù oæ numberó  oæ 
+sectoró peò track¬  sectoò sizes¬  sectoò numberinç etc®  Somå oæ 
+theså formató arå describeä iî thå sectioî oî formatting®   Iô ió 
+feasiblå  tï writå á prograí thaô coulä handlå alì theså  formató 
+witè thå DJ/DMA¬ buô iô hasn'ô beeî donå yet.
+
+Thå resô oæ thió sectioî ió organizeä aó follows®  Thå firsô parô 
+describeó thå physicaì organizatioî oæ diskettes®  Next¬ thå for
+mató thaô caî bå writteî arå defineä iî termó oæ thå actuaì byteó 
+writteî  iî  eacè  track®   Exampleó arå giveî  foò  51/4¢  harä 
+sectored¬  8¢  singlå densitù anä 8¢ doublå density®   Then¬  thå 
+logicaì organizatioî oæ disketteó ió brieflù describeä bù compar
+inç á CP/Í diskettå tï á Microniø diskette®   Finally¬  thå  lasô 
+sectioî explainó fdj¬ thå DJ/DMÁ formattinç program®  
+
+.cp5
+
+...2
+DISKETTES:  THE MEDIA IS THE MESSAGE
+
+Disketteó oæ botè sizeó consisô oæ  á blacë plastiã envelopå witè 
+á  circulaò  piecå  oæ  recordinç materiaì oî  thå  inside®   Thå 
+recordinç  materiaì  ió visiblå iî thå centeò  holå oæ thå  disk
+ette¬  anä througè aî oblonç sloô betweeî thå centeò anä onå edgå 
+oæ  thå diskette®    Floppù diskó arå reaä  anä  writteî  througè 
+thió oblonç slot®  
+
+Althougè  we'rå  surå you'vå hearä theså warningó  before¬  we'lì 
+repeaô  theí  here®   Bå  carefuì  neveò tï toucè  thå  recordinç 
+materiaì  revealeä thougè  thå  oblonç slot®    Thå oiì naturallù  
+occurinç   oî  youò fingertipó  wilì  ruiî  thå  magnetiã   mate
+rial®    Thå  recordinç materiaì caî alsï bå damageä  byº   beinç 
+scratched¬  heated¬  foldeä oò  gettinç  wet®    Floppù diskó arå 
+cheağ  anä  convenient¬  buô somewhaô fragile¬ sï bå carefuì wheî 
+yoõ handlå them.
+...k Floppy disks, handling
+...k Diskette, handling
+
+.cp5
+
+...3
+Differences between 5 1/4" and 8"
+
+No÷  foò  thå  differencå  betweeî 51/´  anä  ¸  incè diskettes®  
+We'lì talë abouô 51/´ incè disketteó first®   Thå majoò  differ
+encå ió theiò sizeº   µ anä 1/´ incè disketteó arå µ anä 1/´ incè 
+square®   Thå  otheò  importanô  differencå ió  somethinç  calleä 
+"write-protect"®   Wheî á diskettå ió write-protected¬  iô maù bå 
+read¬   buô noô writteî on®  Write-protectioî ió á physicaì mech
+anisí  thaô cannoô bå overriddeî bù thå DJ/DMÁ sï iô  provideó  á 
+gooä waù oæ protectinç valuablå datá oî disketteó froí accidentaì 
+erasure®   Cassettå  tapeó  iî  stereï  systemó  havå  á  similaò 
+protectioî scheme.
+
+.cp10Š...k Write-protect, 5 1/4" floppy
+Thå  write-protecô notcè oî á µ anä 1/´ incè diskettå ió  oî  thå  
+lefô  hanä edgå wheî youò arå holdinç thå  diskettå  properlù (bù 
+itó  label)®    Wheî thió notcè ió covered¬   thå disë ió  write-
+protected®   Lefô  uncovered¬  thå diskettå caî bå writteî oî  oò 
+erased®  
+
+
+
+
+
+
+
+
+
+
+notch---                      notch---
+covered                       open
+
+
+
+       A WRITE-PROTECTED 5 1/4"            AN UNPROTECTED 5 1/4"
+            DISKETTE                             DISKETTE
+
+
+Eighô   incè   floppù  diskó havå thå write-protecô notcè  iî   á 
+differenô  position®   Thå write-protecô notcè ió oî thå edgå  oæ 
+thå  diskettå nearesô thå oblonç opening®   And¬  tï confuså  thå 
+issue¬  8¢  disketteó uså thå oppositå schemå froí µ anä 1/´ incè 
+diskettesº   wheî thå notcè ió open¬ thå disë ió writå protected» 
+wheî thå notcè ió covered¬ iô ió writå enabled®  Makå surå you'vå 
+goô thaô straight¬ oò forgeô iô iæ yoõ don'ô uså 8¢ diskettes.
+
+...k write-protect, 8" floppies
+
+
+     notch open                    notch covered
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+A WRITE-PROTECTED 8"              AN UNPROTECTED 8"
+   SINGLE-SIDED                     DOUBLE-SIDED
+      DISKETTE                         DISKETTE
+Š
+...3
+Single and Double-sided Diskettes
+
+Therå  ió nï differencå  iî appearancå betweeî singlå anä  doublå 
+sideä µ  1/4¢ floppù diskettes®    However¬  thå µ 1/4¢ disketteó 
+thaô   arå labeleä  anä solä aó doublå sideä havå passeä  á  tesô 
+foò  double-sidedness»  thå  disketteó  labeleä  aó  single-sideä 
+FAILEÄ  thió  test®  
+...k single-sided
+...k double-sided
+
+Therå   ió   á  physicaì differencå betweeî singlå   anä   doublå 
+sideä 8¢ diskettes®   Iæ yoõ looë aô thå drawingó oæ 8¢ disketteó 
+oî  thå  previouó  page¬  yoõ wilì noticå  thaô  onå  ió  labeleä 
+"SINGLE-SIDED"¬  anä  thå otheò ió labeleä  "DOUBLE-SIDED"®   Thå 
+differencå  betweeî  thå twï ió thå locatioî oæ thå  indeø  hole®  
+Thå  indeø  hole  foò  single-sideä 8¢ disketteó ió  locateä   aô  
+abouô  6:30¬   á   littlå   ofæ tï thå  lefô  belo÷  thå   centeò  
+hole®    Iî  double-sideä  8¢ diskettes¬   thió holå  ió  locateä 
+furtheò tï  thå left¬   arounä  · o'clock®    Thió  physicaì dif
+ferencå allowó  thå hardwarå  anä softwarå tï distinguisè betweeî 
+singlå  anä  doublå sideä 8¢ diskettes®  Iæ  yoõ  wanô   tï   uså  
+double-sideä  8¢ diskettes¬ yoõ musô buù theí thió way.
+...ë Double-sided
+...k Single-sided
+
+.cp5
+
+...3
+Hard and Soft Sectored
+
+Whilå we'rå lookinç aô indeø holes¬ É neeä tï talë abouô harä anä 
+sofô sectored diskettes®   Iæ yoõ rotatå á diskettå bù pokinç twï 
+fingeró  througè  thå holå iî thå middlå anä turninç thå  plastiã 
+inside¬  yoõ  caî  seå thå plastiã movinç bù througè  thå  littlå 
+windo÷  oæ thå indeø hole®   Iæ yoõ seå severaì holeó puncheä  iî 
+thå plastic¬ yoõ arå playinç witè á harä sectoreä diskette®  Sofô 
+sectoreä diskettes¬  botè 51/4¢ anä 8"¬  havå onlù onå holå thaô 
+caî appeaò througè thå windo÷ oæ thå indeø hole®   Thå importancå 
+oæ thió littlå holå ió explaineä next.
+
+.cp25Š...2
+PHYSICAL ORGANIZATION:  BULLSEYE AND A PIE
+
+
+Thå  recordinç  media insidå thå diskettå envelopå lookó  likå  á 
+disë witè á biç holå iî thå middle®  Besideó thió biç hole¬ therå 
+ió  eitheò ± oò 1± smalleò holeó distributeä arounä thå  edgå  oæ 
+thå biç hole®  Thå remaindeò oæ thå disë ió unmarked.
+
+
+                      DISK MEDIA REVEALED!!
+
+
+
+      2  circles, with 1/5 diameter hole in the middle
+
+     this one has one small        this one has 11 holes,
+     hole just outside the         10 equally distributed
+     large central hole.           holes, and the 11th is
+                                   between two of the other
+                                         holes
+
+     51/4" soft-sectored              51/4" hard-sectored
+
+
+Thå surfacå oæ thå disë media ió divideä twï ways®   Thå firsô ió 
+á serieó oæ concentriã circles¬  onå foò eacè track¬ likå circleó 
+arounä á bullseye®   Thå seconä waù ió bù sectoró whicè arå lineó 
+thaô radiatå froí thå centeò oæ thå disë tï thå edge¬ likå sliceó 
+iî á pie.
+
+
+
+
+
+
+
+media with many      +     media sliced in   =    combination
+   circles                 10 equal pieces       of two circles
+
+
+
+
+
+Concentric TRACKS             SECTORS           Bullseye + A Pie!
+
+Thå  concentriã  trackó  arå therå becauså  thå  mediá  moveó  iî 
+circleó underneatè thå heads®   Thå headó arå positioneä oveò thå 
+trackó  bù  thå drive¬  whicè caî accuratelù positioî  thå  headó 
+exactlù oveò anù onå oæ thå evenlù spaceä tracks®   51/4¢ driveó 
+havå 4° trackó anä 8¢ driveó havå 7· tracks®   Iæ thå headó can'ô 
+bå positioneä oveò thå tracks¬ thå drivå ió brokeî oò misaligned.
+
+Sectoò  lineó  arå drawî bù twï differenô  means®   Hard-sectoreä 
+mediá arå divideä intï teî sliceó bù thå 1° evenlù placeä  sectoò 
+holes®  Thå eleventè holå ió useä tï marë thå firsô sector¬ whicè Šbeginó witè thå nexô indeø hole®   So¬  yoõ caî numbeò thå sliceó 
+bù  countinç theí froí thå firsô sector®   Thió ió ho÷ thå DJ/DMÁ 
+numberó thå sectoró oæ hard-sectoreä diskettes.
+
+Soft-sectoreä  disketteó arå sliceä uğ differently®   Afteò  all¬ 
+there'ó onlù onå hole®  Thå singlå indeø holå markó thå beginninç 
+oæ  aî entirå track®   Thå formattinç prograí sliceó uğ thå tracë 
+bù  writinç sectoò identificatioî anä emptù datá fieldó foò  eacè 
+sector®   Thå  waù  thaô á tracë maù bå divideä uğ ió  noô  fixeä 
+(hard© buô maù bå different®   Iî otheò words¬ á tracë coulä havå 
+á  singlå  sectoò  spanninç thå entirå track¬  oò anù  numbeò  oæ 
+smalleò sectors®   Thå onlù limitationó arå thaô thå firsô sectoò 
+beginó  afteò thå indeø holå anä thå lasô sectoò endó beforå  thå 
+indeø holå comeó rounä again®   Thió ió whù manù diskettå formató 
+arå incompatibleº  differenô wayó oæ slicinç uğ thå samå track.
+
+.cp5
+...2
+PHYSICAL FORMATS:  SIGNIFICANT PATTERNS
+
+Oncå yoõ understanä thaô disketteó arå divideä uğ intï trackó anä 
+thå trackó arå divideä uğ intï sectors¬ yoõ kno÷ mosô oæ whaô yoõ 
+neeä tï kno÷ abouô diskettå formats®   Alì that'ó missinç arå thå 
+details¬  like¬ ho÷ manù sectoró caî fiô oî á track¬ ho÷ they arå 
+labeleä  oò  whaô filló thå emptù  spacå  between“  sectors®   Thå 
+answers to these and other questions follow.
+
+.cp5
+...3
+Sector Identification:  ID Field
+
+Thå sectoò IÄ fielä ió á gooä placå tï begin®   Á fielä ió á parô 
+oæ  á sectoò witè á particulaò use®   Thå IÄ field¬  foò example¬ 
+identifieó thå sector®   Wheî á soft-sectoreä diskettå ió divideä 
+up¬  thå  beginninç oæ eacè sectoò ió labeleä witè thå IÄ  field®  
+Sï  yoõ caî thinë oæ thå IÄ fielä aó á sigî aô thå  beginninç  oæ 
+thå  sectoò witè thå completå addresó oæ thå sectoò oî  it®   Thå 
+completå addresó consistó of
+
+     track number
+     side
+     sector number
+     size code
+
+Trackó arå numbereä startinç witè ° aô thå outermosô  track¬  anä 
+ruî tï 3¹ foò 51/4¢ anä 7¶ foò 8¢ drives®  Therå are¬ oæ course¬ 
+onlù twï sides®   Thå firsô sidå ió sidå 0¬  anä thå fliğ sidå ió 
+sidå  1®   Sectoò  numberó  starô  aô eitheò ° oò  ±  (±  ió  IBÍ 
+standard).  There are four size codes:
+
+      Size Code      Bytes/Sectors      Sectors/track (8" drives)
+
+          0              128                 26
+          1              256                 26
+          2              512                 15
+          3             1024                  8
+
+Witè thió information¬  yoõ caî easilù calculatå what'ó iî thå IÄ 
+fielä oæ anù sectoò oî á disk®   Foò example¬ thå IÄ fielä oæ thå Šfourtè  sector¬  firsô  side¬  thirteentè tracë oæ aî IBÍ  singlå 
+density diskette should contain the bytes
+
+          track     side      sector    code
+           12        0          4        0
+
+iî thaô order®   Thå firsô sectoò oî thå lasô tracë oæ thå seconä 
+sidå  oæ aî 8¢ diskettå formatteä witè 51² bytå sectoró woulä  bå 
+identified with
+
+          track     side      sector    code
+           76        1          1        2
+
+Thå ordeò oæ theså fouò byteó iî thå IÄ fielä wilì alwayó  remaiî 
+thå  same®   Thå DJ/DMÁ useó thió informatioî tï checë thå  tracë 
+numbeò anä side¬ finä thå correcô sectoò anä calculatå thå numbeò 
+oæ  byteó tï reaä oò write®   Thå samå fouò byteó alsï appeaò  iî 
+otheò   diskettå  formató  (Osborne¬   Hewleô   Packard¬   Xerox¬ 
+Televideo¬  KayPro¬  IBÍ  PC¬  etc.©  markinç  thå  beginninç  oæ 
+sectors.
+
+.cp5
+...3
+Other Special Bytes:  Mark, Sync, and Fill 
+
+Beforå wå exhibiô thå nakeä bytå patternó thaô makå uğ trackó anä 
+sectors¬  therå arå á fe÷ morå byteó tï talë about®  Sincå alì oæ 
+theså speciaì byteó involvå clocë bits¬  we'ä betteò mentioî theí 
+first®  Thå informatioî iî thió sectioî ió somewhaô technicaì anä 
+noô  absolutelù necessarù foò understandinç disë formats¬  sï yoõ 
+caî skiğ aheaä iæ yoõ like.
+
+Disë controlleró uså clocë bitó tï helğ iî correctlù readinç datá 
+bitó froí á diskette®   Iî singlå density formató (FM)¬  á  clocë 
+biô ió writteî beforå everù datá bit®   Iî double-density¬ (MFM)¬ 
+clocë bitó arå writteî beforå everù datá biô thaô wilì bå á zero®  
+So¬ iî double-density¬ therå ió either“ á clocë biô markinç á ° or“ 
+á  datá  biô  markinç á ± foò eacè biô oæ data¬  anä  iî  single-
+density¬  therå  ió botè á clocë anä á datá biô writteî foò  eacè 
+datá bit®   Tï trù tï makå á difficulô topiã clearer¬  here'ó  aî 
+examplå  oæ  thå  bytå A1È (1010000± iî binary© writteî  iî  botè 
+singlå densitù anä doublå densitù formats:
+
+              Single Density              Double Density
+
+Data  bits   1 0 1 0 0 0 0 1              1 0 1 0 0 0 0 1
+Clock bits  1 1 1 1 1 1 1 1              0 1 0 1 1 1 1 0 
+Disk image  |||_|||_|_|_|_|_             _||__||_|_|_|__|   
+
+Thå  baró (|© represenô thå littlå electricaì pulseó thaô  creatå 
+thå  magnetiã patternó oî á track¬  anä thå spaceó iî betweeî arå 
+markeä bù _®   Noticå thaô therå arå feweò baró iî doublå densitù 
+thaî  singlå  desity®   Thió  ió thå "trick¢  thaô  makeó  doublå 
+densitù possibleº   feweò baró (pulses© tï reaä oò writå foò  thå 
+same data.
+
+No÷  foò  thå speciaì bytes®   Marë byteó havå threå  clocë  bitó Šmissinç  froí them®   Thió isn'ô detectablå tï unequippeä humans¬ 
+buô  tï  disë controlleró thió ió botè significanô  anä  easù  tï 
+distinguish®   Foò  thió  reasoî marë byteó werå choseî tï  begiî 
+(by marking) botè IÄ fieldó anä datá fields.
+
+...k sync bytes
+...k fill bytes
+Synã  byteó arå nothinç otheò thaî 0's®   Zeroeó looë likå  clocë 
+bitó  withouô datá (tï disë controllers© anä arå useä tï seô  thå 
+disë controller'ó clocë foò datá separation®   Filì byteó filì uğ 
+thå  emptù  spaceó betweeî sectors¬  IÄ fieldó anä  datá  fields®  
+Filì  byteó  helğ  keeğ  thå disë  controller'ó  clocë  staù  seô 
+(synchronized© correctly when it's not reading or writing data.
+
+.cp5
+...3
+CRC:  Cyclical Redundency Checksum
+
+Thå  CRÃ  ió á onå oò twï bytå numbeò thaô ió useä tï  checë  thå 
+accuracù oæ informatioî reaä froí á diskette®   Thå waù CRÃ workó 
+ió this®  Eacè bytå writteî tï á (IÄ oò data© fielä oî á diskettå 
+ió  combineä  accordinç  tï  á speciaì  formulá  tï  producå  thå 
+checksum®   Thå  checksuí ió writteî aó thå lasô onå oò twï byteó 
+oæ  thå field®   Wheî thå fielä ió reaä later¬  thå  checksuí  ió 
+calculateä agaiî froí thå byteó beinç read¬ anä compareä witè thå 
+checksuí  writteî aô thå enä oæ thå field®   Iæ thå twï checksumó 
+agree¬ everythinç ió considereä okay®  Iæ thå checksuí calculateä 
+doesn'ô agreå witè thå checksuí previouslù written¬  á CRÃ  erroò 
+haó occurred® Thió indicateó thaô thå byteó reaä arå noô thå samå 
+aó  thå  byteó  writteî earlier®   Iæ yoõ arå interesteä  iî  thå 
+formulaó  useä foò calculatinç checksums¬  yoõ caî diç  intï  thå 
+formaô prograí exampleó giveî iî thå Appendix.
+
+.cp5
+...3
+IBM 3740 Format: The Only Standard
+
+Thå   IBÍ  374°  formaô  ió  thå  closesô  thinç  thaô   computeò 
+manufactureró  havå  beeî  ablå  tï agreå oî aó  á  standarä  foò 
+diskettå  formats®   Thió ió tï saù thaô thå DJ/DMÁ caî  probablù 
+reaä  anù  diskettå writteî iî IBÍ 374° formaô bù  anù  branä  oæ 
+computer¬  anä otheò computeró caî reaä disketteó writteî iî thió 
+formaô bù thå DJ/DMA.
+
+Thingó  geô  á littlå technicaì herå becauså iô  makeó  senså  tï 
+describå  thå byteó useä iî thió formaô iî hexadecimal®   Iæ thió 
+botheró you¬  pleaså hidå youò eyeó anä skiğ aheaä severaì  pageó 
+tï  thå sectioî oî usinç fdj¬  thå formattinç program®   Foò  thå 
+rest of us, here is  track 0, side 0, from an IBM 3740 diskette:
+
+     Description       Bytes   Byte Written
+     Index hole begins   40        FF
+     Sync bytes           6        00
+     Index Mark           1        FC
+     Gap 1               26        FF
+     Sync bytes           6        00 <-+
+     ID mark              1        FE   |
+     Track number         1        00   |
+     Side number          1        00   |
+     Sector number        1        ss   |
+     Size code            1        00   |Š     CRC bytes            2        xx   | - repeat 26 times
+     Gap 2               11        FF   |
+     Sync bytes           6        00   |
+     Address Mark         1        FB   |
+     Data fill bytes    128        E5   |
+     CRC bytes            2        xx   |
+     Gap 3               27        FF->-+              
+
+     Gap 4              247        FF (or until index hole detected)
+
+Thus¬  wheî  thå indeø holå ió detected¬  4° byteó oæ FÆ heø  arå 
+written¬  theî ¶ byteó oæ 0° heø foò clocë synchronization¬  theî 
+thå indeø marë byte¬ 2¶ morå byteó oæ FÆ hex¬ etc®  
+
+Thå patterî foò eacè sectoò ió repeateä 2¶ times¬  oncå foò everù 
+sector®   Wheî  thå nexô tracë oò sidå ió written¬  thå tracë  oò 
+sidå  bytå iî thå IÄ fieldó ió changeä tï corresponä tï thå  sidå 
+or  tracë  numbeò beinç written®   Thå sectoò numberó iî  thå  IÄ 
+fielä (ss© ruî froí ± tï 26.
+
+Yoõ  maù  havå noticeä thaô therå arå fouò gaps¬  anä  thaô  gapó 
+alwayó precedå synã bytes®   Thå gapó arå filleä witè  FF's¬  anä 
+servå thå controlleò bù addinç á breathinç spacå betweeî sectors®  
+Thå  Index¬  IÄ  anä Datá markó alì havå clocë bitó missinç  froí 
+appropriatå places.
+
+.cp5
+...3
+IBM System 34 Format
+
+Thió  formaô  ió  somewhaô  lesó dependablå  aó  á  standard¬  aó 
+variationó seeí tï exisô froí manufactureò tï manufacturer®  Whaô 
+ió presenteä herå ió Morrow'ó versioî oæ thió format®   Yoõ  wilì 
+notice¬  please¬  thaô  therå arå greaô similaritieó betweeî  thå 
+singå  densitù  formaô (IBÍ 3740© anä thå doublå  densitù  formaô 
+(thió  one)®   Therå arå thå samå numbeò oæ sectoró (buô twicå aó 
+manù byteó peò sector)¬  thå samå numbeò oæ gapó (buô morå  byteó 
+iî  eacè  gap)¬  anä thå samå marë bytes®   Herå  arå  thå  byteó 
+written in track 1, side 0, of a System 34 diskette.
+
+.cp23Š     Description        Bytes  Bytes Written
+     Index hole begins   80        4E   
+     Sync bytes          12        00
+     *                    3        C2
+     Index mark           1        FC
+     Gap 1               50        4E
+     Sync Bytes          12        00<--+
+     *                    3        A1   |
+     ID address mark      1        FE   |
+     Track number         1        01   |
+     Side                 1        00   |
+     Sector number        1        ss   |
+     Size code            1        01   | 
+     CRC bytes            2        xx   | - repeat 26 times
+     Gap 2               22        4E   |
+     Sync bytes          12        00   |
+     **                   3        A1   |
+     Data address mark    1        FB   |
+     Data fill bytes    256        E5   |
+     CRC bytes            2        xx   |
+     Gap 3               54        4E->-+
+
+     Gap 4              598        4E (or until next index begins)
+*  Clock bits missing between bits 4 and 5
+** Clock bits missing between bits 3 and 4
+
+8¢  disketteó  formateä witè 51² anä 102´ bytå sectoró looë  verù 
+mucè likå this®   Thå differenceó areº   thå numbeò oæ byteó  per 
+sector¬  sectoò sizå code¬  sectoró peò track¬ anä byteó peò eacè 
+gap®   Thå numbeò oæ synã bytes¬  thå markó anä thå IÄ fieldó alì 
+staù thå same.
+
+.cp5
+...3
+MicroDecision Format
+
+MicroDecisioî formaô ió baseä oî thå IBÍ Systeí 3´  format®   Thå 
+differencå  being¬  oæ course¬  thaô thå diskettå useä ió  51/4¢ 
+insteaä  oæ 8"®   Practicallù speaking¬  thió meanó thaô therå ió 
+rooí  foò feweò byteó peò track®   Therå arå µ 102´ bytå  sectoró 
+peò track¬  (sï thå sizå codå ió 3)¬  anä feweò filì byteó iî thå 
+gaps®   Otherwise¬ MicroDecisioî formaô lookó very likå Systeí 3´ 
+format®   Here's track 0, side 0 of a MicroDecision diskette:
+
+     Description        Bytes  Bytes Written
+     Index hole begins   80        4E   
+     Sync bytes          12        00
+     *                    3        C2
+     Index mark           1        FC
+     Gap 1               50        4E
+     Sync Bytes          12        00<--+
+     **                   3        A1   |
+     ID address mark      1        FE   |
+     Track number         1        01   |
+     Side                 1        00   |
+     Sector number        1        ss   |
+     Size code            1        03   | Š     CRC bytes            2        xx   | - repeat 5 times
+     Gap 2               22        4E   |
+     Sync bytes          12        00   |
+     **                   3        A1   |
+     Data address mark    1        FB   |
+     Data fill bytes   1024        E5   |
+     CRC bytes            2        xx   |
+     Gap 3               85        4E->-+
+
+     Gap 4              250        4E (or until next index begins)
+*  Clock bits missing between bits 4 and 5
+** Clock bits missing between bits 3 and 4
+
+Yoõ   mighô  havå  noticeä  thaô  thå  onlù  differenceó  betweeî 
+MicroDecisioî formaô anä thå Systeí 3´ formaô examplå  areº   thå 
+sizå codå ió 3¬  therå arå 5 102´ bytes sectors¬  morå (85© Gağ ³ 
+byteó anä feweò (250© Gağ ´ byteó iî MicroDecisioî format.
+
+.cp5
+...3
+Hard Sectored 5 1/4" Format
+
+Thå   harä  sectoreä  formaô  presenteä  herå  waó  developeä  bù 
+NorthStaò Computers®  Yoõ remembeò thaô thå sectoò holeó slicå uğ 
+thå  trackó  intï  sectors¬  anä aî indeø holå  markó  thå  firsô 
+sector®   So¬  tï  locatå á particulaò sector¬  á disë controlleò 
+waitó  foò  thå indeø holå anä startó countinç sectoró  wheî  thå 
+nexô sectoò holå comeó around®  Thió doeó awaù witè thå necessitù 
+foò  sectoò  IÄ fields¬  althougè iô ió alsï somewhaô  sloweò  tï 
+accesó  thaî  soft-sectoreä formató becauså yoõ havå tï waiô  foò 
+thå index hole to come around.
+
+Therå  arå twï hard-sectoreä formats¬  singlå anä doublå density®  
+Thå byteó writteî arå thå samå foò both¬  buô thå numbeò oæ byteó 
+is approximately twice as many:
+
+.cp8
+     Description     Bytes      Bytes Written
+                 Single  Double
+     Index hole    
+     Sync bytes    17      32       00 
+     Mark byte      1       2       FB
+     Data fill    256     512       20
+     CRC            1       1       xx
+     Fill byte     17      32       20 (or until next index hole)
+
+Thió  patterî  ió repeateä withouô changeó foò everù  sectoò  anä 
+everù  track®   Thå  wordó  Singlå anä  Double¬  undeò  thå  worä 
+Bytes¬  refeò tï singlå anä doublå density®   Yoõ mighô alsï notå 
+thaô onlù onå CRÃ bytå ió used¬  sincå NorthStaò useó á differanô 
+equatioî foò calculatinç checksums.
+
+.cp5
+...2
+LOGICAL ORGANIZATION:  MAPS
+
+We'vå  alreadù  mentioneä ho÷ diskettå formató diffeò  iî  sectoò 
+sizes¬  sectoró  peò  tracë anä startinç  sectoò  number®   Theså 
+differenceó  arå  parô  oæ  thå physicaì formaô  writteî  oî  thå 
+diskette®  Therå ió anotheò categorù oæ differanceó thaô involveó Šwherå informatioî ió storeä oî á diskette®   Essentially¬ yoõ caî 
+havå  twï identicallù formatteä disketteó thaô arå  organizeä  iî 
+twï  non-compatiblå  fashions®    Thió  logicaì  organizatioî  ió 
+imposeä  bù  thå  operatinç  systeí useä tï reaä  anä  writå  thå 
+diskette®    We'lì  brieflù  discusó  threå  aspectó  oæ  logicaì 
+organizatioî  iî thió sectionº   systeí tracks¬  directorieó  anä 
+skew.
+
+...3
+System Tracks
+
+IBÍ  diskettå formató providå á fixeä locatioî foò storagå oæ  aî 
+operatinç  systeí (oò loadinç program© oî thå firsô twï trackó oæ 
+thå  firsô sidå oæ diskettes®   Theså twï trackó arå  calleä  thå 
+systeí tracks®  Bù convention¬ thå firsô tracë oæ 8¢ disketteó ió 
+writteî  iî singlå density¬  IBÍ 374° format®   Thå seconä  tracë 
+will be in the same format as the remainder of the diskette.  
+
+Thå  firsô sectoò oæ thå firsô tracë oæ mosô disketteó ió  calleä 
+thå  booô block®   Thió sectoò usuallù containó informatioî abouô 
+thå diskette'ó formaô anä á shorô prograí tï loaä thå resô oæ thå 
+systeí  tracks®   Iô ió noô essentiaì thaô anythinç bå writteî oî 
+thå  resô oæ thå systeí trackó (througè thå SYSGEÎ  program¬  foò 
+example)¬  buô theså trackó arå stilì reserveä anä cannoô bå useä 
+foò datá storage®   Botè Microniø anä CP/Í follo÷ thió conventioî 
+foò  floppù diskettesº   booô blocë iî sectoò 1¬  firsô tracë  iî 
+singlå  densitù  anä firsô anä seconä trackó  reserved®   TRÓ  8° 
+Modeì  II's¬  foò  contrast¬  dï noô reservå trackó ° anä  ±  foò 
+system use.
+
+.cp5
+...3
+Directories
+
+Thå leveì oæ diskettå organizatioî thaô ió mosô visiblå tï people 
+ió thå directory®   Disë directorieó contaiî á lisô oæ thå  fileó 
+writteî  oî  thå  diskettå  which  caî  bå  displayeä  thougè  aî 
+operatinç  systeí  commanä sucè aó DIR®   Buô beyonä thå lisô  oæ 
+filenames¬ directorieó alsï contaiî informatioî abouô thå logicaì 
+locatioî oæ thå fileó oî thå diskette®   Thå logicaì locatioî  oæ 
+fileó ió translateä bù thå operatinç systeí intï physicaì sectoró 
+oî  á diskette®   Botè thå physicaì locatioî oæ thå directorù anä 
+thå waù logicaì locationó arå mappeä tï physicaì sectoró  differó 
+from operating system to operating system.
+
+Thå CP/Í standarä foò directorieó ió thaô thå directorù beginó iî 
+thå firsô sectoò oæ thå thirä track¬  thå firsô non-systeí track®  
+Thió  fixeä locatioî ió requireä becauså thå directorù ió thå mağ 
+foò thå resô oæ thå diskette®  Withouô thå map¬  thå datá oî  thå 
+diskettå ió unusable®   Thå TRÓ 8° Modeì IÉ useó á verù differenô 
+locatioî  foò directories®   Á tracë (oò two© ió choseî neaò  thå 
+middlå  oæ  thå  diskettå  foò thå directorù anä  markeä  witè  á 
+speciaì bytå (á deleteä datá mark)®   Thus¬  TRSDOÓ haó á waù  oæ 
+findinç á Modeì IÉ directory¬  buô otheò operatinç systems¬  CP/Í 
+foò  example¬  kno÷  nothinç  abouô  thå  locatioî  oæ  Modeì  IÉ 
+directories.
+
+Thå  waù thaô directorieó describå fileó alsï  differs®   Á  CP/Í Šdirectorù entrù caî contaiî 1¶ blocë addresses¬  witè eacè  blocë 
+addresó identifyinç á seô numbeò oæ sectors®   Ouò otheò example¬ 
+TRÓ 8° Modeì II¬  alsï haó 1¶ addresseó iî á directorù entry¬ buô 
+theså addresseó definå "granules¢ oæ fivå sectoró each®  Modeì IÉ 
+anä  MS-DOÓ directorieó keeğ tracë oæ allocateä groupó oæ sectoró 
+witè á speciaì tablå thaô ió parô oæ thå directory®  CP/M¬ oî thå 
+other hand, creates this table in memory when needed.
+
+...3
+Skewing 
+
+Iæ  yoõ arå beginninç tï grasğ somå oæ thå difficultieó  involveä 
+iî  readinç  logically-differenô  formats¬   you'lì  hatå   skew®  
+Skewinç ió á waù oæ logicallù renumberinç thå sectoró oî á track®  
+Thå  reasoninç behinä thió ió that thå operatinç systeí won'ô  bå 
+readù  foò thå nexô sectoò immediatelù afteò readinç thå  currenô 
+sector®   So¬  thå  operatinç systeí buildó iî á delaù bù callinç 
+somå otheò sectoò furtheò arounä thå tracë thå nexô sector®   Thå 
+numbeò addeä bù thå operatinç systeí tï spacå ouô thå sectoró  ió 
+called the skew.
+
+Somå versionó oæ operatinç systemó don'ô uså skewing¬ sï physicaì 
+sectoró anä logicaì sectoò numberó arå identical®  Otheò versionó 
+oæ thå samå operatinç systeí dï uså skewing®  Foò example¬ aî IBÍ 
+PÃ  CP/Í  diskettå  useó  nï skewinç  anä  á  MicroDecesioî  CP/Í 
+diskette uses a skewing of 3:
+
+                MicroDecision           IBM PC
+
+Logical Sector  1  2  3  4  5     1  2  3  4  5  6  7  
+Physical Sector 1  4  2  5  3     1  2  3  4  5  6  7
+
+Thus¬   wheî  CP/Í  askó  foò  thå  thirä  logicaì  sectoò  oæ  á 
+MicroDecesioî diskette¬  iô getó thå seconä physicaì sector®  Thå 
+thirä  logicaì sectoò anä thå thirä physicaì sectoò arå identicaì 
+on the IBM PC diskette.
+
+.cp5
+...2
+FORMATTING PROGRAMS
+
+Therå arå twï formattinç programó availablå foò thå DJ/DMA®   Thå 
+neweò  anä  morå  powerfuì oæ thå twï ió  calleä  fdj®   Thå  fdê 
+prograí  caî  formaô botè harä anä sofô  sectoreä  disketteó  anä 
+comeó  witè  Microniø  anä CP/Í  2.2¬  revisioî  E4®   Thå  oldeò 
+program¬  formatdj¬  comeó witè CP/Í 2.2¬  revisioî E3¬ anä can'ô 
+formaô sofô sectoreä 51/4¢ diskettes®   Thå fdê prograí ió  alsï 
+much easier to use.
+
+.cp5
+...3
+FDJ
+
+Thå fdê prograí offeró twï modeó oæ operation¬  botè menõ driven®  
+Thå  firsô modå offeró yoõ á lisô oæ thå eighô differenô  formató 
+mosô commonlù useä oî Morro÷ systems®  Thå seconä modå ió entereä 
+througè  thå nintè menõ selection¬  Other®   Iæ yoõ selecô Other¬ 
+yoõ  arå  requireä tï specifù alì oæ  thå  formattinç  parameteró 
+yourself®   Thió allowó yoõ tï producå á varietù oæ soft-sectoreä 
+formats®  Š
+Wå  havå reproduceä belwï thå menõ provideä bù fdj¬  anä  writteî 
+alongsidå oæ eacè selectioî exactlù whaô formaô ió produced.
+
+          DJDMA Formatter
+
+     5 inch soft sectored formats          
+          A) Morrow single sided             MicroDecision
+	  B) Morrow double sided             formats.
+
+     5 inch hard sectored formats
+          C) Single sided                    NorthStar CP/M
+	  D) Double sided                    formats, 35 tracks.
+	  E) Morrow Micronix                 NorthStar, 40 tracks.
+
+     8 inch formats
+          F) CP/M standard single density    IBM 3740 standard.
+	  G) Morrow CP/M double density      System 34, 1024 sectors.
+          H© Morro÷ Microniø                 Systeí 34¬ 51² sectors.
+
+     Do it yourself
+          I) Other
+
+
+Firsô  we'lì  sho÷ yoõ yoõ ho÷ tï uså fdj'ó menõ foò µ 1/´ anä  ¸ 
+incè formats¬  theî we'lì explaiî fdj'ó commanä linå options¬ foò 
+non-interactivå use.
+
+
+.cp5
+...3
+FDJ's Menu Selections:  5 1/4" Drives
+
+Iæ yoõ are using á µ 1/´ incè drive¬ yoõ wilì bå selectinç onå oæ 
+thå firsô fivå formats®  Theså fivå formató arå divideä intï sofô 
+anä  harä sectoreä types®   Harä sectoreä meanó thaô therå  ió  á 
+holå  puncheä  iî thå diskettå materiaì markinç thå beginninç  oæ 
+eacè  sector®   Therå ió alsï aî extrá holå thaô markó thå  firsô 
+sector®   Micrï  Decisioî  disketteó  arå  sofô  sectored®   Sofô 
+sectoreä disketteó havå onlù thå singlå holå thaô markó thå firsô 
+sector® 
+
+Yoõ  caî  checë tï seå iæ á diskettå ió harä sectoreä oò  noô  bù 
+lookinç  througè thå smalì holå iî thå diskettå envelopå  (calleä 
+thå indeø hole© anä rotatinç thå disë materiaì througè thå  largå 
+holå  iî thå middlå anä countinç thå holes®   Aó sooî aó yoõ havå 
+seeî severaì holes¬ yoõ kno÷ you'vå goô á harä sectoreä diskette®  
+Soft-sectoreä disketteó havå á singlå indeø holå iî them®  Pleaså 
+bå  awarå  thaô therå arå alsï  16-sectoreä  disketteó  availablå 
+whicè wilì noô worë witè youò systeí (yoõ uså 10)¬  buô theså arå 
+rare.
+...k hard-sectored
+...k soft-sectored
+...k index hole
+
+Iæ  yoõ  arå  planninç  tï uså botè sideó oæ  thå  disketteó  foò 
+maximuí capacity¬ buù disketteó certifieä aó double-sided.
+
+Thå  firsô  twï  formaô selectionó  arå  foò  creatinç  disketteó 
+compatiblå  witè  thå Morro÷  MicroDecision®   Thå  MicroDecisioî Šformaô  createó  102´  bytå sectoró oî sofô  sectoreä  diskettes®  
+Obviously¬  yoõ  wilì  wanô tï selecô A‚  foò  compatibilitù  witè 
+singlå sideä Micrï Decisions¬ anä B‚ foò doublå sided.
+
+...k double-sided, 5 1/4"
+
+Thå nexô threå formaô selectionó arå foò harä sectoreä diskettes®  
+Selectionó  C‚  anä  D‚ creatå formató compatiblå witè  Nortè  Staò 
+Computeró  harä sectoreä formats®   Thå Nortè Staò formaô  ió  3µ 
+trackó oæ 51² bytå sectors®   Yoõ must¬  oæ course¬ selecô eitheò 
+singlå  oò doublå sideä dependinç oî thå capabilitù oæ thå  otheò 
+systems drives.
+...k drives, double sided
+
+Thå  E‚  selectioî ió thå onå foò uså witè  Microniø  systems®   E‚ 
+selectó double-sided¬  51² byteó sectoró anä 4° trackó peò  side®  
+Thió  giveó yoõ thå maximuí storagå capacitù possiblå foò µ  1/4¢ 
+diskettes.
+
+Afteò  selectinç á formaô foò µ 1/´ incè diskettes¬  yoõ wilì  bå 
+askeä  tï  chooså á drivå number®   Aó faò aó thå fdê prograí  ió 
+concerned¬ youò driveó arå numbereä froí ° tï 3®  Iî singlå drivå 
+systems¬  thå  drivå  numbeò wilì  alwayó  bå  zero®   (Confusioî 
+factorº somå programó numbeò driveó 0-3¬ whilå otheró uså letteró 
+a-d®   Therå ió á direcô correlatioî betweeî thå two®   Thå thinç 
+thaô determineó thå drivå numbeò ió á jumpeò oò switcè insidå thå 
+disë drive.)
+...k drive 0
+
+     Selection: 
+       	     A) drive 0
+             B) drive 1
+	     C) drive 2
+	     D) drive 3
+
+     Selection:  Drive 0.
+
+     Insert a write enabled diskette in 5 1/4 inch drive 0
+     Press <RETURN> to format, anything else to quit 
+     
+Earlieò  iî  thió Chapter¬  wå discusseä write-protectioî iî  thå 
+Floppù Diskettå section®   Iî brief¬  thå  writå enableä diskettå 
+thaô  yoõ wilì bå insertinç wilì havå thå notcè uncovereä  foò  µ 
+1/´ incè diskettes®   Anù ne÷ diskettå thaô yoõ buù wilì havå thå 
+notcè uncovered®   Wheî yoõ havå inserteä thå diskette¬ presó thå 
+RETURN„  keù tï starô formatting®   Afteò formattinç ió  finished¬ 
+yoõ  wilì askeä (again© tï inserô á diskettå anä presó returî  tï 
+format®   Pressinç anù otheò keù wilì returî yoõ tï thå operatinç 
+system.
+
+Iæ thå diskettå yoõ arå formattinç haó anù baä sectors¬ wå adviså 
+yoõ tï thro÷ iô awaù (oò returî iô tï thå vendor)®  Baä disketteó 
+arå  noô wortè thå risë oæ losinç valuablå data®   Iæ yoõ wanô tï 
+makå  thå  newlù formatteä disketteó capablå oæ bootinç  CP/Í  oò 
+loadinç  Micronix¬  you will need to use the SYSGEN program.
+
+.cp5Š...3
+FDJ's Menu Selections:  8" Drives
+
+IBÍ 374° formaô ió thå accepteä standarä foò 8¢ diskettes®  Therå 
+arå  alsï  manù  variationó oæ Systeí 3´  formató  iî  use®   Thå 
+variationó  involvå differenceó iî thå sectoò  size¬  anä  minutå 
+differenceó  iî  thå  patternó thaô  separatå  sectors®   IBÍ  8¢ 
+formató  arå  sofô  sectored¬  meaninç  thaô  thå  softwarå  musô 
+determinå wherå thå sectoò boundarieó arå anä thå identitù oæ thå 
+sectors®   Thió  ió  wherå therå arå differenceó iî somå  oæ  thå 
+"standard¢  formats®   Iæ  yoõ  arå  tryinç tï  makå  á  diskettå 
+readablå oî otheò "standard¢ 8¢ disë systems¬ chooså F‚ foò singlå 
+densitù CP/Í formaô witè 12¸ bytå sectors.
+
+Iæ  yoõ arå formattinç disketteó foò uså witè Microniø  oò  CP/M¬ 
+yoõ wilì bå selectinç G‚ oò H®   Microniø useó á blocë sizå oæ 51² 
+byteó  anä thió ió thå sectoò sizå yoõ chooså bù selectinç H‚  foò 
+disketteó  useä oî Micronix®   Iæ yoõ arå creatinç disketteó thaô 
+wilì  bå  shareä  witè  á Morro÷  8¢  CP/Í  system¬  ratheò  thaî 
+exclusivelù  witè  Micronix¬  uså thå G‚ selectioî foò  102´  bytå 
+sectoró instead®   Usinç 1ë sectoró wilì worë witè Micronix¬  buô 
+wilì resulô iî somewhaô sloweò writing¬  slightlù fasteò  readinç 
+anä  abouô  á  7¥  increaså iî storagå  capacitù  oveò  51²  bytå 
+sectors.
+...k format¬ 8"
+...k sector size, 1K
+...k block, size
+
+Therå ió á physicaì differencå betweeî singlå anä doublå sideä 8¢ 
+diskettes®   Oî singlå sideä diskettes¬  thå indeø hole¬  á smalì 
+holå  useä iî determininç thå beginninç oæ thå firsô  sector¬  ió 
+almosô  directlù  oppositå thå oblonç sloô useä foò  readinç  anä 
+writing®   Oî  doublå  sideä diskettes¬  thå indeø holå haó  beeî 
+puncheä morå tï thå sidå (abouô onå o'clock¬ lookeä aô labeì sidå 
+up)®   Thå  disë drivå wilì determinå whicè typå oæ diskettå  yoõ 
+havå inserted¬ anä fdê wilì behavå accordingly.
+
+Selecô  onå oæ thå 8¢ menõ selectionó anä inserô á  write-enableä 
+diskette®   Writå enableä 8¢ disketteó havå thå notcè oî thå edgå 
+oppositå  thå labeì covered®   Presó thå RETURN„ keù wheî yoõ  arå 
+readù tï begiî formatting®  
+
+Afteò  formattinç ió completeä thå prograí startó over®   Iæ  yoõ 
+wanô tï formaô morå diskettes¬  inserô anotheò diskettå anä presó 
+return®  Otherwise¬ typå anythinç elså tï returî tï thå operatinç 
+system®   Iæ yoõ wisè tï makå á diskettå capablå oæ bootinç  CP/Í 
+oòloadinç Micronix¬  use the SYSGEN program under CP/M.
+
+...3
+FDJ's Other Selection
+
+Thå  lasô  oæ fdj'ó formaô selectionó ió calleä  "Other"¬  thå  I‚ 
+selection®  Otheò actuallù includeó alì oæ thå formató previouslù 
+mentioned®   Wheî yoõ selecô I¬ yoõ wilì bå ablå tï chooså alì oæ 
+thå  parameteró  useä  bù  thå  formattinç  program¬  insteaä  oæ 
+selectinç á particulaò subseô oæ them¬  foò example¬ doublå sideä 
+MicrïDecision.
+
+Thå Otheò selectioî ió foò thoså whï know“ whicè formaô parameteró 
+theù wisè tï select®   Yoõ neeä tï know¬  foò instance¬  noô onlù Šthå  sectoò  sizå yoõ want¬  buô alsï thå numbeò oæ  sectoró  peò 
+track®   And¬  iæ yoõ chooså aî impossiblå combinatioî oæ  sectoò 
+sizå anä sectoró peò track¬  youò formattinç wilì fail®   Iæ nonå 
+oæ  thå  firsô  eighô selectionó wilì worë  foò  youò  particulaò 
+application¬  yoõ maù bå ablå tï uså thå Otheò selection®   Otheò 
+ió  intendeä tï givå yoõ thå maximuí controì oveò formattinç  foò 
+unusuaì  circumstances®   Foò  normaì formatting¬  dï yourselæ  á 
+favoò anä sticë tï thå firsô eighô selections.
+...k formats, other
+
+Iæ yoõ dï chooså Other¬ (I)¬ herå ió á lisô oæ parameteró yoõ maù 
+chooså from:
+
+     5 1/4" or 8" diskettes
+     35, 40, 77 or 80 tracks
+     single or double sided
+     128, 256, 512 or 1024 byte sectors
+     single or double density
+     soft or hard sectored
+     0 or 1 origin sectors
+     5, 8, 9, 10, 15, 18 or 26 sectors per track
+
+Iæ  yoõ  attempô tï uså impossiblå combinations¬  foò examplå  2¶ 
+102´  bytå  sectors¬   thå  fdê  prograí  wilì  simplù  noô  worë 
+correctly®   Á  lisô oæ correcô combinationó ió presenteä iî  thå 
+next section.
+
+...3
+Format Specifications
+
+Thå   followinç  tablå  presentó  á  lisô  oæ   diskettå   formaô 
+specifications®   Therå  ió nï guaranteå thaô disketteó thaô  yoõ 
+formaô  usinç fdj'ó generaì purposå Otheò selectioî wilì worë  iî 
+someonå  else'ó  computer»  we'vå haven'ô trieä  theí  ourselves®  
+Thió  informatioî ió provideä aó á guidå tï yoõ iî caså yoõ  wanô 
+tï  trù them®   Generallù speaking¬  iô ió besô tï starô  witè  á 
+diskettå  formatteä  bù someonå else'ó computer¬  anä  worë  froí 
+there.
+
+Descriptioî       Sizå  Densitù  Sectoò Sizå  Sectors/Trk  First
+
+IBM 3740            8      S       128            26        1
+IBM System 34       8      D       256            26        1
+Micronix            8      D       512            15        1
+Morrow CP/M         8      D      1024             8        1
+NorthStar           5      S       256            10        0
+                    5      D       512            10        0
+MicroDecision       5      D      1024             5        1
+IBM PC (1.0)        5      D       512             8        1
+Osborne             5      S       256            10        1
+                    5      D      1024             5        1
+Xerox               5      S       128            18        1
+                    5      D       256            17        1
+KayPro              5      D       512            10        0
+Hewlett-Packard     5      D       256            16        0
+Televideo           5      D       256            10        1
+ŠThå headinç "First¢ iî ouò tablå standó foò firsô sectoò  number®  
+Pleaså  recalì  thaô soft-sectoreä disketteó includå  thå  sectoò 
+numbeò iî thå sectoò ID®   Thå KayPrï anä Hewlett-Packarä formató 
+specify that the first sector is numbered 0.
+
+Thå onlù hard-sectoreä formaô showî ió thå Nortè Star®   Althougè 
+it'ó firsô sectoò ió nameä 0¬  thió informatioî ió noô useä whilå 
+formatting®   IBÍ 374° anä Systeí 3´ uså á ske÷ oæ 6®   Also¬ thå 
+MicroDecisioî CP/Í useó á ske÷ oæ 3¬ Osbournå singlå densitù useó 
+á ske÷ oæ 2¬  anä Xeroø singlå densitù useó á ske÷ oæ 5® Thå resô 
+oæ  theså systemó dï noô uså skewinç tï ouò  knowledge®  Remembeò 
+thaô  skewinç  ió  á logicaì mappinç noô useä  whilå  formatting®  
+Ske÷ valueó arå provideä herå foò youò informatioî only.
+
+.cp5
+...3
+FORMATDJ
+
+Thå formatdê prograí waó thå predecessoò tï fdj®   Sincå formatdê 
+ió  actuallù  aî ancestoò tï fdj¬  yoõ wilì noticå  á  similaritù 
+betweeî  fdj'ó  Otheò menõ anä thå waù iî whicè  formatdê  works®  
+Essentially¬ formatdê provideó yoõ witè á lisô oæ choiceó similaò 
+tï  thå choiceó iî thå Otheò menu¬  witè thå exceptioî oæ  51/4¢ 
+sofô sectoreä formats®   Tï uså formatdj¬  pleaså makå youò  menõ 
+selectionó  baseä oî thå informatioî provideä iî thå tablå above®  
+Thank you.
+
+

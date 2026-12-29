@@ -1,0 +1,1 @@
+FLASHPRINT with Flashkey is a Wordstar 2.2, 3.0 or 3.3 addon to allow printing of graphics/pictures from the WS document

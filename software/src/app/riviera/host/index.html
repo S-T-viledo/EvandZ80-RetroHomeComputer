@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双人疾驰 · Riviera GP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:linear-gradient(#3997e3,#bdeaff 40%,#fff 56%,#579275);font:700 15px "Segoe UI","Microsoft YaHei",sans-serif;color:white;user-select:none}
+canvas,.view,#bar,#logo,#launch,#map,#message{position:absolute}
+canvas{inset:0}
+.view{inset:0 50% 0 0;--color:#ff393e;pointer-events:none;background:linear-gradient(#00285333,transparent 24%,transparent 72%,#071324c4)}
+#p2{inset:0 0 0 50%;--color:#168aff}
+#bar{top:0;bottom:0;left:calc(50% - 2px);background:#07152b;width:4px}
+.id,.stats,.dash,.guide,.finished{position:absolute}
+.id,.stats,#logo,#launch,.guide,#message,.finished,.dash{filter:drop-shadow(0 2px 5px #04172b55)}
+.id,.stats{top:4%;background:#0a192fe8;height:44px;padding:0 17px;display:flex;gap:12px;align-items:center;transform:skew(-9deg)}
+.id{left:5%;border-left:6px solid var(--color)}
+.stats{right:5%;font:italic 900 20px Arial}
+#p1 .stats{right:16%}#p2 .id{left:16%}
+b{font:italic 1000 24px Arial}
+small{font-size:12px;letter-spacing:1px;color:#cbd9ed}
+.dash{bottom:5%;left:6%;width:min(180px,30vw)}
+#p2 .dash{left:auto;right:6%;text-align:right}
+.speed{font:italic 900 clamp(35px,5vw,80px)/1 Arial;letter-spacing:-3px}
+.gauge{margin:8px 0;height:6px;background:#ffffff42;transform:skew(-18deg)}
+.gauge div{height:100%;background:var(--color)}
+.timer{letter-spacing:2px;font:700 15px monospace}
+.guide{bottom:7%;right:20%;font-size:14px;white-space:nowrap}
+#p2 .guide{left:20%;right:auto}
+kbd{display:inline-block;text-align:center;min-width:29px;line-height:29px;margin:2px 1px;background:#0a192fbd;font:bold 16px/29px Arial;border:1px solid #ffffff99;border-bottom:3px solid #a6b2c1;border-radius:5px}
+#logo,#launch,#map,#message{left:50%;transform:translateX(-50%);text-align:center}
+#logo{top:3.4%;font:italic 1000 19px Arial;background:#091930;padding:7px 15px;letter-spacing:-.7px;border-bottom:3px solid #ffcc32}
+#logo span{color:#ffcf32}
+#logo small{display:block;font:700 11px "Microsoft YaHei";letter-spacing:3px;margin-top:2px}
+#launch{bottom:5%;border:none;background:#ffcf32;color:#0d182c;font:900 16px "Microsoft YaHei";padding:13px 23px;cursor:pointer;border-radius:6px;box-shadow:0 4px #c98d14;white-space:nowrap}
+#launch:hover{background:#ffe68d}
+#map{inset:auto auto 3% 50%;width:155px;height:138px;pointer-events:none}
+#message{top:32%;font:italic 1000 clamp(32px,5vw,82px) Arial,"Microsoft YaHei";text-shadow:0 5px #0b182e;white-space:nowrap}
+.finished{top:35%;left:50%;transform:translateX(-50%);background:#0b1931ed;padding:19px 32px;border-top:4px solid var(--color);text-align:center;white-space:nowrap;font-size:20px}
+[hidden]{display:none!important}
+@media(max-width:1070px){.guide{bottom:21%;right:5%}#p2 .guide{left:5%}.stats,.id{padding:0 8px;font-size:14px;gap:5px}#logo{font-size:15px;padding:6px}#p1 .stats{right:21%}#p2 .id{left:21%}}
+</style>
+<div id="p1" class="view"></div><div id="p2" class="view"></div>
+<div id="bar"></div><div id="logo">RIVIERA <span>GP</span><small>海湾双人赛</small></div>
+<canvas id="map" width="310" height="276" hidden></canvas>
+<div id="message"></div><button id="launch">空格键　开始比赛</button>
+<script src="three.min.js"></script><script src="race.js"></script><script src="world.js"></script><script src="cars.js"></script><script src="game.js"></script></html>

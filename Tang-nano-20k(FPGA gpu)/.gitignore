@@ -1,0 +1,8 @@
+/impl/
+*.fs
+*.bin
+*.binx
+*.log
+*.vcd
+/z80_gpu.gprj.user
+/MEDIA/

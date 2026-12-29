@@ -1,0 +1,460 @@
+             Decision 1  Alteration Guide
+          
+                     for Oasis
+
+
+
+
+
+
+
+
+The following are the changes to run OASIS on the MPZ80 CPU board:
+
+
+Thå  Oasió operatinç systeí requireó thaô thå firsô 1¶ Ë oæ  useò 
+memorù  bå  global...thaô ió shareä bù alì thå  users®  Foò  thió 
+reason¬  á non-extendeä addresó boarä (e.g® Morro÷ Superaí 16© ió 
+ió adresseä aô XX0000è - XX3FFFh¬ wherå thå operatinç systeí wilì 
+reside®   Thió  memorù wilì bå commoî tï alì taskó  running®   Iî 
+additioî tï thió memory¬ eacè useò wilì havå 48Ë oæ memorù aô hió 
+disposal®   Iî ordeò tï minimizå thå changeó tï OASIS¬  thå MPZ8° 
+wilì controì thå uppeò ´ addresó lineó (A20 - A23© tï simulatå  á 
+banë  selecô  typå oæ systeí witè thå extendeä addressing®   Thió 
+requireó thaô thå useò memorù bå extendeä addresó memorù (e.g®  á 
+Morro÷ MM65KS1¶ statiã memorù depopulateä tï 48Ë oò witè twï 1¶ Ë 
+bankó overlappinç eacè other)®   Thå operatinç systeí allowó onlù 
+1¶  useró  anä thå memorù musô bå addresseä tï takå intï  accounô 
+thå switchinç oæ thå uppeò ´ addresó lineó wheî useró swağ iî anä 
+out®  Thió woulä meaî thå users§ memorù mapó woulä bå aó follows:
+
+
+User           Extended Memory Address
+
+ 0             004000 - 00FFFFH
+
+ 1             104000 - 10FFFFH
+     
+ 2             204000 - 20FFFFH
+
+ 3             304000 - 30FFFFH
+
+ 4             404000 - 40FFFFH
+
+ 5             504000 - 50FFFFH
+
+ 6             604000 - 60FFFFH
+
+ 7             704000 - 70FFFFH
+
+ 8             804000 - 80FFFFH
+
+ 9             904000 - 90FFFFH
+
+10             A04000 - A0FFFFH
+             Š11             B04000 - B0FFFFH
+
+12             C04000 - C0FFFFH
+
+13             D04000 - D0FFFFH
+
+14             E04000 - E0FFFFH
+
+15             F04000 - F0FFFFH
+
+
+
+
+                  Global Memory
+
+
+Thå globaì memorù parô oæ thå systeí maù bå composeä oæ anù boarä 
+whicè doeó noô responä tï extendeä address®   Thió caî bå anù  oæ 
+the following Morrow Design products:
+
+          16Ë Superam
+          16Ë Memorù Master
+          24Ë Memorù Master
+          32Ë Superaí  
+          MM65KS1¶  memorù  (seô uğ foò banë selecô)
+
+
+
+
+Switch settings for 16K Superam:
+
+            Leftmost Switch
+
+          Paddle         State
+
+            1             on
+            2             on
+            3             on
+            4             on
+            5             on
+            6             on
+            7             on
+            8             off
+
+
+.paŠ             Middle Switch
+
+          Paddle         State
+
+            1             on
+            2             on
+            3             off
+            4             on
+            5             on
+            6             on
+            7             off
+            8             off
+
+
+
+               Right Switch
+
+          Paddle         State    
+
+            1             on
+            2             on
+            3             on
+            4             on
+            5             on
+            6             on
+            7             on
+            8             on
+           
+
+
+
+Switch settings for 16K Memory Master:
+
+
+               Switch  6A
+
+          Paddle         State    
+
+            1             on
+            2             on
+            3             on
+            4             on
+            5             on
+            6             on
+            7             on
+            8             on
+           
+.paŠ               Switch  7A
+
+          Paddle         State    
+
+            1             off
+            2             off
+            3             off
+            4             off
+            5             off
+            6             off
+            7             off
+            8             on
+           
+
+               Switch  8A
+
+          Paddle         State    
+
+            1             off
+            2             off
+            3             on
+            4             off
+            5             off
+            6             off
+            7             on
+            8             on
+           
+
+               Switch  8D
+
+          Paddle         State    
+
+            1             on
+            2             on
+            3             on
+            4             on
+            5             on
+            6             on
+            7             on
+            8             off
+           
+
+               Switch  7E
+
+          Paddle         State    
+
+            1             on
+            2             on
+            3             on
+            4             on
+            5             on
+            6             on
+            7             on
+            8             on
+           Š
+               Switch  7F
+
+          Paddle         State    
+
+            1             on
+            2             on
+            3             on
+            4             on
+            5             on
+            6             on
+            7             on
+            8             on
+           
+
+
+.pa            Š              Extended Address Memory
+
+           (MM65KS16 Addressing / Jumpering)
+
+
+
+Tï  seô  uğ thå MM65KS1¶ memorù boardó foò OASIS¬  thå  followinç 
+procedures should be followed:
+
+
+I. De-populate board to 48K
+
+   Remove RAM chips at board locations:
+
+
+          1A, 2A, 3A, 4A, 1B, 2B, 1C, 2C
+ 
+   The board now has only 48K of RAM.
+
+
+II. Addressing the  board
+
+    Thå  followinç  arå thå switcè settingó foò  MM65KS1¶  foò  á 
+    multi-user OASIS system:
+
+
+                    USER 0
+
+            Paddle       S1             S2                  
+
+               1         on             on                   
+               2         on             off            
+               3         on             on
+               4         on             off
+               5         on             off
+               6         on             on
+               7         on             off
+               8         on             off
+          
+
+
+
+                    USER 1
+
+            Paddle       S1             S2                  
+
+               1         on             on                   
+               2         on             off            
+               3         on             on
+               4         on             off
+               5         off            off
+               6         on             on
+               7         on             off
+               8         on             off
+          Š
+.pa                    Š                    USER 2
+
+            Paddle       S1             S2                  
+
+               1         on             on                   
+               2         on             off            
+               3         on             on
+               4         on             off
+               5         on             off
+               6         off            on
+               7         on             off
+               8         on             off
+          
+
+                    
+                    USER 3
+
+            Paddle       S1             S2                  
+
+               1         on             on                   
+               2         on             off            
+               3         on             on
+               4         on             off
+               5         off            off
+               6         off            on
+               7         on             off
+               8         on             off
+          
+
+                    
+                    USER 4
+
+            Paddle       S1             S2                  
+
+               1         on             on                   
+               2         on             off            
+               3         on             on
+               4         on             off
+               5         on             off
+               6         on             on
+               7         off            off
+               8         on             off
+          
+
+.pa                    Š                    USER 5
+
+            Paddle       S1             S2                  
+
+               1         on             on                   
+               2         on             off            
+               3         on             on
+               4         on             off
+               5         off            off
+               6         on             on
+               7         off            off
+               8         on             off
+          
+
+                    USER 6
+
+            Paddle       S1             S2                  
+
+               1         on             on                   
+               2         on             off            
+               3         on             on
+               4         on             off
+               5         on             off
+               ¶         ofæ            on
+               7         off            off
+               8         on             off
+          
+
+                    USER 7
+
+            Paddle       S1             S2                  
+
+               1         on             on                   
+               2         on             off            
+               3         on             on
+               4         on             off
+               5         off            off
+               ¶         ofæ            on
+               7         off            off
+               8         on             off
+          
+
+Notå thå progressioî oæ thå extendeä addresó switch, S± paddleó µ 
+througè ¸, form á binarù progression®  Bù incrementinç theså fouò 
+bits¬ yoõ wilì incremenô thå uppeò ´ bitó oæ thå extendeä addresó 
+to which the memory will respond and thus increment users.  
+
+Thå  memorù  boarä shoulä bå seô aó extendeä  addresó  (noô  Banë 
+select© meaninç á 25LS252± shoulä bå installeä iî locatioî 1Ä anä 
+no chip in location 2D.
+
+.paŠJumpers:
+
+          J1   -    In
+          J2   -    In
+          J3   -    Out
+          J4   -    Out
+          J5   -    In
+          J6   -    Out
+          J7   -    In
+
+No jumpers in area 17D (bank select jumpers).
+.paŠ 
+
+
+              MPZ80 Hardware Modifications
+
+
+
+Normallù  thå  Decisioî  ±  ió  designeä  tï  trağ  oî  á  'Halt§ 
+instructioî  (systeí  calló froí UNIX© buô  thå  Oasió  operatinç 
+systeí  wilì trağ oî á 'RSÔ 6§ instructioî instead®   Aô  presenô 
+thió  requireó á hardwarå modificatioî tï thå MPZ8°  board®   Thå 
+modificatioî requireó ´ jumperó anä ió performeä aó follows:
+
+
+     1. Lift pins 9 and 10 of IC 8D.
+
+     2. Connect pin 9 of chip 8D to pin 1 of chip 6D.
+
+     3. Connect pin 10 of chip 8D to pin 13 of chip 6D.
+
+     4. Connect pin 9 on the socket of 8D to pins 2 and 3 of chip 6D.
+
+     5® Connecô  piî 1° oî thå sockeô oæ 8Ä tï pinó 1± anä 1² oæ chiğ 
+        6D.
+
+
+.paŠ
+               MPZ80 Firmware Modifications
+
+
+Thå  firmwarå  oî  thå MPZ8° CPÕ boarä haó alsï  beån changeä  tï 
+accomodatå  thió  hardwarå  changå  anä  thå  operatinç   system®  
+Wheneveò  á  'RSÔ 6§ instructioî ió executeä iî thå firsô  4Ë  oæ 
+memorù  oæ  anù task¬  iô ió assumeä tï bå aî OASIÓ systeí  call®  
+Thå  EPROÍ codå oî thå MPZ8° wilì theî latch thå contentó oæ  thå 
+uppeò ´ bitó oæ thå 'A§ registeò ontï thå S-10° addresó linå  A1¹ 
+- A23®   Thå  loweò  ´ bitó oæ thå 'A§ registeò arå  maskeä  off®  
+Operatioî  theî resumeó aô thå instructioî immediatelù  followinç 
+the 'RST 6' instruction with all registers preserved.
+
+Iæ  á 'RSÔ 6§ ió executeä abovå thå firsô 4Ë bù anù user¬  iô  ió 
+assumeä  tï bå á useò wishinç tï uså á 'RST6§ instructioî anä thå 
+prograí wilì continå exectioî aô locatioî 3° iî thå globaì memorù 
+aó thougè iô werå actuallù executinç thå 'RSÔ 6'®   Iô ió iî facô 
+interpretinç  thió instructioî foò thå user®   Useró  arå  warneä 
+thaô  thå memorù locatioî oæ alì thå Restarô vectoró ió commoî tï 
+all users and should use care when using these areas.
+
+
+
+The switches on the MPZ80 are the same as for the standard EPROM:
+
+Switcheó ± - µ controì thå poweò oî jumğ address®  Normallù theså 
+switcheó  arå  alì ofæ tï booô uğ á DJ2d/Â aô  F800h®   Iæ  theså 
+switcheó  arå  alì  on¬  thå Morro÷  Designó  BOOTHÄ  prograí  ió 
+executeä  tï  booô  uğ á HDÃ harä sectoreä  harä  disk®   Iæ  alì 
+switcheó  arå  oî  excepô  foò 5¬  thå HÄ  DMÁ  booô  routinå  ió 
+executed.
+
+Switcè  ¶  wheî oî causeó thå monitoò tï bå invoked¬  ofæ  allowó 
+poweò  oî jumğ tï thå addresó determineä bù S± - S5®   Seå  MPZ8° 
+manual for details on the monitor commands.
+
+Switch 7 is unused.
+
+Switcè  ¸  musô  alwayó bå oî iî systemó requirinç  MWRITÅ  (witè 
+DJ2d/B for instance).
+
+
+
+
+
+                    Mult I/O  Jumpers
+
+
+                  (yet to be determined)
+
+
+
+
+Š                    WB I/O  Jumpers
+
+                  (yet to be determined)

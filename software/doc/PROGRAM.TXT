@@ -1,0 +1,108 @@
+PROGRAMMING WITH LIB80 AND C80
+==============================
+
+C80 dialect rules that matter when writing programs
+---------------------------------------------------
+1. No string literals. Build text arrays with numeric ASCII and a trailing 0.
+2. No void return type. Declare every function as int and return 0.
+3. No bare call statements. Assign every call result:  status = puts(msg);
+4. No ++/--, +=/ -=, ?:, comma expressions, or do/while.
+5. int and pointers are 16-bit; char is unsigned 8-bit.
+6. A translation unit has a 32-entry function table. Include only the lib80
+   headers a file actually uses; do not include everything for a large app.
+7. Use numeric ASCII in character work (72 == 'H'). Comments and C syntax are
+   otherwise normal.
+
+lib80 headers (include with absolute path)
+------------------------------------------
+  /LIB80/INCLUDE/Z8.H       syscall numbers and int l80_syscall(s,a,b,c)
+  /LIB80/INCLUDE/STRING.H   memcpy memmove memset strlen strcpy strncpy
+                            strcat strcmp memcmp
+  /LIB80/INCLUDE/MEMORY.H   malloc free l80_heap_base l80_heap_used
+                            l80_heap_reset (1024-byte bump arena)
+  /LIB80/INCLUDE/STDIO.H    putchar puts getchar print_int print_uint
+  /LIB80/INCLUDE/FS.H       fs_open_read fs_create_write fs_read fs_write
+                            fs_close_read fs_close_write fs_abort_write
+                            fs_delete fs_getcwd fs_args
+  /LIB80/INCLUDE/STDLIB.H   exit abs
+  /LIB80/INCLUDE/GPU.H      Tang Nano GPU2 2D API (640x480 RGB332)
+  /LIB80/INCLUDE/FLOAT.H    fabs fsqrt print_float (binary32 helpers)
+
+GPU2 API (include GPU.H only when drawing)
+------------------------------------------
+Initialise once, draw to the hidden page, present, then shut down:
+  gpu_init, gpu_shutdown, gpu_present
+  gpu_clear(color)
+  gpu_fill_rect(x,y,w,h,color)      hardware FILL
+  gpu_rect(x,y,w,h,color)           hardware 1px RECT
+  gpu_line(x0,y0,x1,y1,color)
+  gpu_pixel / gpu_hline / gpu_vline
+  gpu_char(x,y,ch,color) / gpu_text(x,y,text,color)
+  gpu_outline_rect / gpu_diamond / gpu_triangle
+  gpu_blit(x,y,w,h,src_low,src_high) and gpu_blit_keyed(...,key)
+Colours are RGB332: GPU_BLACK, GPU_WHITE, GPU_RED, GPU_GREEN, GPU_BLUE,
+GPU_CYAN, GPU_YELLOW, GPU_MAGENTA, GPU_ORANGE, GPU_GRAY. 0 means success;
+81 timeout, 83 GPU fault, 84 alignment/protocol, 112 bad argument.
+The GPU driver owns the FPGA FIFO handshake and retries ERR_GPU_ROOM; one
+program should own the GPU (no interrupt/re-entrant use).
+
+Floating point (include FLOAT.H only when used)
+-----------------------------------------------
+C80 performs float arithmetic natively. lib80 adds:
+  double fabs(double)
+  double fsqrt(double)        Newton iteration, 12 steps
+  int print_float(double value, int decimals)   decimal printing (0..6)
+Because C80 injects the FLOAT runtime into EVERY translation unit that uses
+floats, include the implementation in the same file:
+  #include "/LIB80/INCLUDE/FLOAT.H"
+  #include "/LIB80/SRC/FLOAT.C"
+and do NOT link a separate FLOAT object (that would duplicate the runtime).
+The image provides the runtime at /SRC/C80/LIB/FLOAT.ASM as C80 expects.
+
+On-demand include matters
+-------------------------
+C80 allows at most 32 functions per translation unit. Include just GPU.H, or
+just FLOAT.H, or just STDIO.H, per file; do not include every lib80 header in a
+large program.
+
+The single assembly bridge
+--------------------------
+  int l80_syscall(int service, int a, int b, int c)
+maps a->HL, b->DE, c->BC, service->A and executes RST 08h. It returns the
+service result in HL, or 0xFFFF when the service sets carry (error).
+All high-level lib80 functions are thin C wrappers over this bridge, so the
+library stays small and easy to audit against the kernel ABI.
+
+C80 symbol mangling
+-------------------
+C80 encodes an external C name as the assembler symbol "C" plus the hex of
+each character (l80_syscall -> C6C38305F73797363616C6C). An assembly object
+that C code calls must export exactly that name. lib80 keeps every asm source
+readable; the mangled names appear only in a clearly marked "C80 ABI export
+table" at the end of each asm file, where each entry is a 3-byte JP trampoline
+commented with its C name. Do not scatter mangled labels through the code.
+
+Minimal program
+---------------
+  #include "/LIB80/INCLUDE/STDIO.H"
+  char msg[3];
+  int main(void)
+  {
+      int status;
+      msg[0] = 79; msg[1] = 75; msg[2] = 0;   /* "OK" */
+      status = puts(msg);
+      status = putchar(10);
+      return 0;
+  }
+
+Build and run it
+----------------
+  BUILD-HELLO.SH shows the full pipeline:
+    C80X  HELLO.C   -> HELLO.TOK
+    C80   HELLO.TOK -> HELLO.ASM
+    ASM   HELLO.ASM -> HELLO.OBJ  (-o relocatable)
+    LINK  LINK.LST  -> HELLO.ZE
+  LINK.LST lists HELLO.OBJ plus the lib80 objects
+  (/LIB80/OBJ/START.OBJ, SYSCALL.OBJ, STRING.OBJ, MEMORY.OBJ, STDIO.OBJ,
+   FS.OBJ, STDLIB.OBJ).
+  The ENTRY is START, which calls _C_MAIN and returns main's int status.

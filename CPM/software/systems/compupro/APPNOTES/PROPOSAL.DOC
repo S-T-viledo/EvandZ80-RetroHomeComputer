@@ -1,0 +1,78 @@
+                              MEMO
+
+
+
+
+TO:       Jim Orris
+          John Usher
+
+FROM:     Bob Groppo
+
+
+RE:       Airforce Contract Proposal
+
+
+DATE:     April 19, 1983
+
+
+
+
+
+The following is my asessment of the Air Force Proposal:
+
+Wå shoulä uså thå currenô hardwarå configuratioî foò thå Decisioî 
+± witè á 1° Mbytå harä disk®  Thió wilì minimizå thå developemenô 
+of the 8 bit software part of the proposal.
+
+Desigî  á  8018¶ baseä CPÕ slavå foò thå S-10° buó tï ruî thå  1¶ 
+biô programó theù need®   Thió slavå woulä havå rooí foò 256Ë  oæ 
+RAÍ whicè wilì siô iî thå extendeä addresó memorù space®  Foò thå 
+versioî  theù  wanô initially¬  onlù 64Ë oæ thå  memorù  wilì  bå 
+stuffed®   Alì driveró foò thå I/Ï anä disë driveó wilì bå ¸  biô 
+and run on the MPZ80 hence no software developement in this area.
+
+Thió  meanó onlù halæ thå softwarå wilì neeä tï bå developeä froí 
+scratch..® thå 80186 portion (likely to be CPM86).  
+
+Wå  dï noô currentlù havå á 1¶ biô slavå iî developemenô buô thió 
+projecô  coulä begiî immediatelù (possiblù farmeä ouô tï  Virtuaì 
+Microsystemó iî Berkeley© anä woulä probablù takå ³ - ¶ monthó oæ 
+developmenô  timå  outsidå Morrow®  (Insidå Morrow¬  thió  pojecô 
+woulä takå mucè longeò unlesó wå caî finä á cracë designeò whï wå 
+caî hirå tï takå oî thå project.© É don'ô aó yeô havå á quotå  oî 
+pricå  froí Virtuaì Microsystems®   Theù havå donå similaò boardó 
+foò thå VAØ anä Multibuó computeò environmentó anä havå expresseä 
+interesô  iî developinç botè aî S-10° Z8° anä 8018¶  slavå  boarä 
+witè   us®    Marketinç   anä   saleó  arå   noô   theiò   stronç 
+points...design is.
+
+Gary¬  Leî anä É havå giveî considerablå thoughô tï thå  hardwarå 
+anä  softwarå featureó foò thå slavå boardó anä havå fairlù  welì 
+naileä  dowî itó desigî spec®   Currentlù therå arå nï  companieó 
+sellinç  thió  producô althougè COMPUPRÏ ió developinç  somethinç 
+similaò (anä rumoò haó it¬  farminç thå softwarå developemenô ouô 
+tï G&Ç Engineering).
+ŠTandeí tï thió developemenô musô bå developenô oæ thå softwarå tï 
+ruî thå 1¶ biô slavå undeò CPM8° oò vicå versa®  Thió wilì likelù 
+meaî thå hirinç oæ anotheò softwarå persoî anä purchasinç aî 808¶ 
+developemenô systeí ($10Ë - $20K)®   Thió cosô coulä bå amortizeä 
+over the future projects involving *86 projects.
+
+Thió  producô woulä alsï answeò ouò immediatå 1¶ biô problemó  bù 
+being used in our current hardware configurations including MOS.
+Therå  ió aî addeä bonuó iî speeä herå aó well®   Unlikå á singlå 
+boarä  duaì  processor¬  thå  systeí wilì bå ablå  tï  havå  botè 
+processoró  activå  ratheò  thaî  onå  alwayó  oî   HOLD®    Botè 
+processoró  (oò morå iæ needed!© caî ruî aô thå samå timå anä  aô 
+top speed without regard to the others.
+
+Iô  wilì alsï bå necessarù tï hirå aî engineeò tï dï thå  supporô 
+anä finaì engineerinç oî thå Graphicó portioî oæ thå contracô  iæ 
+wå  arå  goinç tï supporô thió aó welì aó somå onå tï handlå  thå 
+tecnical co-ordination of the contract.
+
+Ouò  currenô dutieó iî Engineerinç prohibiô uó froí devotinç  thå 
+timå necessarù tï facillitatå thió co-ordinatioî activitù withouô 
+additional help!
+
+

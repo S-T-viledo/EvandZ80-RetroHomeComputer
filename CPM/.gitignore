@@ -1,0 +1,12 @@
+# Third-party source clones -- re-clonable via `build.ps1 -Setup`.
+# See PORTING-ANALYSIS.md for provenance and licenses.
+cpm22-asm/
+cpm-archive/
+
+# SamaruX (Unix-like shell for CP/M, GPL-2.0) -- fetched by Run-Samarux.cmd
+# or `git clone https://github.com/MiguelVis/samarux CPM/samarux`.
+samarux/
+
+# Build artifacts, the downloaded Macro Assembler AS toolchain, and the
+# reference disk images unpacked from cpm-archive. All reproducible.
+build/

@@ -1,0 +1,91 @@
+
+
+Why a bus oriented computer?
+
+Everyonå oæ uó haó somå timå purchaseä á calculatoò oò watcè onlù 
+tï  finä  withiî  á  couplå oæ monthó thå deviså  haó  beeî  madå 
+obseletå bù thå advanceó oæ technology®   Buó orienteä  computeró 
+protecô againsô thió bù allowinç thå useò tï replacå thå obseletå 
+componenô  witè  á  neweò  one®   Thió caî  bå  compareä  tï  thå 
+componenô  stereï industrù whicè haó bù anä largå obliviateä  thå 
+largå stereï console®  Iî addition¬ buó oriernteä computeró allo÷ 
+the user to add components as needed.
+
+
+Why the S-100 bus?
+
+Thå  S-10° buó waó createä tï supporô thå microprocessoò chiğ anä 
+haó  emergeä  aó  thå  buó witè  thå  morå  microprocessoò  chipó 
+impelmenteä  thaî anù otheò bus®   Microprocessoró availablå  foò 
+thå S-10° buó includeº 8080¬ 8085¬ 8086¬ 8088¬ 6800¬ 6809¬ 68000¬ 
+Z80¬  Z8000¬ NSC800¬ NSC1601¶ anä 9900®  Virtuallù everù ¸ anä 1¶ 
+biô  generaì  purposå processoò haó beeî implementeä oî thió  buó 
+givinç thå useò á widå selectioî tï meeô hió needs®   Iî additioî 
+tï this¬  thå S-10° buó haó á ricè assortmenô oæ peripheraló froí 
+whicè  tï  chooså availablå froí oveò 5°  vendors®  Thió  assureó 
+competitioî  iî pricå anä performancå whicè caî onlù benefiô  thå 
+consumer®   Besideó  Intel'ó Multibus¬  thå S-10° buó ió thå onlù 
+microprocessoò  buó tï havå beeî fullù defineä anä documenteä  bù 
+thå  IEEE®   Amonç thå advanceä featureó oæ thå buó arå DMÁ  witè 
+buó contentioî anä arbitration¬  ¸ leveló oæ interrupts¬ multiplå 
+CPUó sharinç thå samå memorù anä peripherals®   Thió  felxibilitù 
+allowó peoplå tï starô witè á smalì systeí anä expanä aó thå neeä 
+arrises®   Thå  S-10°  buó  ió trulù thå buó witè á  futurå  witè 
+operatinç systemó sucè aó CP/M¬ MP/M¬ UCSÄ Ğ System¬ Forth¬ UNIX¬ 
+Micronix¬  MPM-86¬  MS-DOÓ  anä  CP/M-8¶  alonç  wiè  á  hosô  oæ 
+applicatioî programó anä languages.
+
+
+
+Why Morrow Designs?
+
+Morro÷  Designó haó beeniî busineó sincå thå verù originó oæ  thå 
+S-10°   buó  anä  microcomputing®    Georgå  Morro÷  alonç   witè 
+Engineerinç Director¬ Howarä Fullmeò havå pioneereä thå standardó 
+witè  thå  IEEÅ S-10° buó committee®   Theså pioneeró assurå  ouò 
+customeró  oæ higè performancå statå oæ thå arô componentó  whicè 
+conforí tï everù letteò oæ thå buó standards®   Nï shorô cuts¬ nï 
+compromiså  buô sound¬  conservativå desigî  principles®   Morro÷ 
+Designó Disë anä I/Ï controlleró allo÷ thå useò tï upgradå tï  1¶ 
+biô  wheî  thå  softwarå becomeó  available®   Iî  thå  meantime¬  
+Morrow'ó  Decisioî  ± offeró faò anä awaù morå  perofromancå  foò 
+less money on a bus with a future.
+
+
+.paŠWhy the Decision 1:
+
+Thå  Decisioî  ±  waó designeä froí thå grounä uğ  tï  ruî  multé 
+users®   Unlikå  mosô S-10° computeró whicè arå primarilù  singlå 
+user¬  thå  Decisioî ± comeó standarä witè alì thå Disë anä  I//Ï 
+hardwarå  tï ruî multi-user®   Jusô adä memorù anä  thå  Microniø 
+Operatinç  Systeí  anä  enteò thå reaì worlä oæ   multé  tasking¬ 
+multé useò computers®  Thå Decisioî ± floppù controlleò readó anä 
+writeó BOTÈ 5.2µ anä ¸ incè disë driveó allowinç thå useò  accesó 
+tï  á worlä oæ existinç softwarå iî variouó  formats®   Thå  Harä 
+Disë controlleò allowó useró higè capacity¬ reliablå disë storagå 
+iî á reasonablå packagå size®   Thå I/Ï controlleò provideó threå 
+seriaì ports¬  interrupô controller¬ real-timå clocë anä paralleì 
+printeò  port®  Couplå  theså witè thå industrù  standarä  Morro÷ 
+Memorù boards and the system is complete.
+
+
+Why multi-user:
+
+Manù  peoplå bù computeró foò theiò smalì businesó needó witè thå 
+intenô  oæ onlù onå persoî usinç thå  computer®   Withiî  months¬ 
+thió  businesó  persoî  realizeó  thaô  witè  á  couplå  oæ  morå 
+terminaló thå wholå businesó caî bå streamlined®   Thå Decisioî ± 
+offers this advantage standard.
+
+
+
+Why multi tasking:
+
+Althougè  manù peoplå arå contenô witè singlå useò systems¬   thå 
+Decisioî  ±  offeró multé tasking®   Thió allowó á  useò  tï  ruî 
+severaì   taskó  concurrentlù  oò  iî  thå   background®    Starô 
+compilationó  anä  printoutó  anä gï oî tï  thå  nexô  tasks¬  nï 
+waitinç arounä oò forceä coffeå breaks.
+
+ 
+

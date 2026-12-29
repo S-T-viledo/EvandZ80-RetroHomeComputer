@@ -1,0 +1,108 @@
+
+*******************************************************************************
+                                    GAL_MEM
+*******************************************************************************
+
+CUPL(WM)        5.0a Serial# MW-10400000
+Device          g22v10  Library DLIB-h-40-1
+Created         Sun Jul 19 10:45:50 2026
+Name            GAL_MEM
+Partno          ATF22V10C-U18
+Revision        02
+Date            2026-07-19
+Designer        Evander
+Company         Personal
+Assembly        Z80 mainboard
+Location        U18
+
+===============================================================================
+                            Expanded Product Terms
+===============================================================================
+
+BOOT_WRITE =>
+    A6 & A7 & D0 & !IORQ_N & M1_N & !WR_N
+
+DATA_OE_N =>
+    M1_N & RD_N & WR_N
+  # IORQ_N & RD_N & WR_N
+
+NOT_WR =>
+    !WR_N
+
+RAM_CE_N =>
+    MREQ_N
+  # !A14 & !A15 & !ROM_DISABLED
+
+ROM_CE_N =>
+    MREQ_N
+  # A15
+  # A14
+  # ROM_DISABLED
+
+ROM_DISABLED.d  =>
+    ROM_DISABLED
+  # A6 & A7 & D0 & !IORQ_N & M1_N & !WR_N
+
+ROM_DISABLED.ar  =>
+    !RESET_N
+
+ROM_DISABLED.sp  =>
+    0 
+
+DATA_OE_N.oe  =>
+    1 
+
+NOT_WR.oe  =>
+    1 
+
+RAM_CE_N.oe  =>
+    1 
+
+ROM_CE_N.oe  =>
+    1 
+
+ROM_DISABLED.oe  =>
+    1 
+
+
+===============================================================================
+                                 Symbol Table
+===============================================================================
+
+Pin Variable                                    Pterms   Max     Min    
+Pol   Name              Ext     Pin     Type     Used   Pterms  Level   
+--- --------            ---     ---     ----    ------  ------  -----   
+
+    A6                          3        V        -       -       -     
+    A7                          2        V        -       -       -     
+    A14                         4        V        -       -       -     
+    A15                         5        V        -       -       -     
+    BOOT_WRITE                  0        I        1       -       -     
+    CLK                         1        V        -       -       -     
+    D0                          13       V        -       -       -     
+    DATA_OE_N                   17       V        2       14      1     
+    IORQ_N                      9        V        -       -       -     
+    M1_N                        6        V        -       -       -     
+    MREQ_N                      8        V        -       -       -     
+    NOT_WR                      16       V        1       12      1     
+    RAM_CE_N                    15       V        2       10      1     
+    RD_N                        11       V        -       -       -     
+    RESET_N                     7        V        -       -       -     
+    ROM_CE_N                    14       V        4       8       1     
+    ROM_DISABLED                23       N        -       -       -     
+    ROM_DISABLED        d       23       M        2       8       1     
+    ROM_DISABLED        ar      23       M        1       1       1     
+    ROM_DISABLED        sp      23       M        1       1       1     
+    WR_N                        10       V        -       -       -     
+    DATA_OE_N           oe      17       D        1       1       0     
+    NOT_WR              oe      16       D        1       1       0     
+    RAM_CE_N            oe      15       D        1       1       0     
+    ROM_CE_N            oe      14       D        1       1       0     
+    ROM_DISABLED        oe      23       D        1       1       0     
+
+
+LEGEND    D : default variable         F : field      G : group
+          I : intermediate variable    N : node       M : extended node
+          U : undefined                V : variable   X : extended variable
+          T : function
+

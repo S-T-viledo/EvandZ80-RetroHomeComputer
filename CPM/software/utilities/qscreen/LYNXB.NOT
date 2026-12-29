@@ -1,0 +1,60 @@
+===========================================================
+LYNXB VERSION 2.62 DISTRIBUTION DISK - MICROSOFT BASIC ONLY
+===========================================================
+
+SPECIAL VERSION INFORMATION
+=======================================================================
+LYNXB is a special version of Redding Group's full overlay linker LYNX.
+LYNXB is designed for use with version 5.3 of MicroSoft BASIC and does
+not provide any overlay capability.
+
+LYNXB differs from LYNX in several important respects:
+   1) LYNXB does not have an overlay capability,
+   2) LYNXB creates programs with COMMON first,
+      DATA second and CODE last.
+   3) LYNXB searches BASCOM automatically.
+The  commands  supported by LYNXB  (use the HELP; command for a list of
+available commands)  operate in the  same way as do the  LYNX commands.
+
+The manual provided with this special version is the manual for the full
+linker LYNX.  Sections II and III-C apply only to LYNX and not to LYNXB.
+The remainder of the manual with the exception of several explicit ref-
+erences to overlays applies to LYNXB.
+
+
+FILES ON DISTRIBUTION DISK
+=======================================================================
+
+Linker and Utility
+------------------
+LYNXB.COM - linker for MicroSoft BASIC
+BDOS.COM  - utility for determining base of operating system
+
+Other files
+-----------
+READ.ME - this file
+========================================================================
+
+
+VERSION 2.62 - ADDITIONS TO MANUAL
+--------------------------------------
+
+1. Supports 8 character names.
+
+2. Multple  definition of externals is
+   ignored, first is used.
+
+3: The	SIDSYM	command has been added:
+
+	SIDSYM(FILENAME);
+
+   Generates a	SID-debugger-compatible
+   external symbol file.
+
+
+	SIDSYM	command has been added:
+
+	SIDSYM(FILENAME);
+
+   Generates a	SID-debugger-compatible
+   external symbol 

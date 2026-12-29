@@ -1,0 +1,318 @@
+**********************************************************************
+*		                                                     *
+*		FLASHPRINT!! TABLE FOR GEMINI-10X	             *           
+*               FLASHPRINT!! IS COPYRIGHT 1984 JAMES TUCKER          *
+*               TABLE SUPPLIED BY G.W.FORD JANUARY 1985              *
+*							             *
+**********************************************************************
+
+* SIMPLE COMMAND ENTRIES FOLLOW
+
+* @!  RESETS ALL PRINTER MODES AND INSERTS ONE CR
+
+C '!	27,'@,13,18,20,\
+	27,'$,0,27,'-,0,27,'2,27,'5,27,'7,1,\
+	27,'B,1,27,'C,0,11,27,'F,27,'H,27,'T,27,'U,0,27,'W,0
+
+* @A  AND @a GIVE MINIMAL RESET -- ESCAPE+@
+
+C 'A	27,'@			; standard initialization
+C 'a	27,'@			; same
+
+C 'B	8			; backspace
+C 'b	8			;     "
+
+* PRINT PITCH:
+
+C 'C	15,27,0,27,'U,1		; condensed pitch  (17 CPI, 1/8in)
+C 'c	18,27,2,27,'U,0		; cancel condensed (10 CPI, 1/6in)
+C 'E	27,'B,2			; elite pitch (12 CPI)
+C 'e	18			; 10 CPI
+C 'P	27,'B,1			; Pica (10 CPI) pitch
+C 'p	18			; 10 CPI
+C 'L	15,27,'W,1,27,'U,1	; 8.5 CPI
+C 'l	18,27,'W,0,27,'U,0	; 10 CPI
+C 'Q	18,27,'W,1		; 5 CPI
+C 'q	18,27,'W,0		; 10 CPI
+
+* PRINTER CHARACTER SET:
+
+C 'F	27,'7,4			; French character set
+C 'f	27,'7,0			; default    "      "  (USA)
+C 'G	27,'7,2			; German     "      "
+C 'g	27,'7,0			; default    "      "  (USA)
+
+* PRINTER FONTS:
+
+C 'I	27,'4			; Italic font
+C 'i	27,'5			; cancel italic (= Roman font)
+
+
+* PRINTER MODE:
+
+C 'D	27,'G,27,'U,1		; double strike
+C 'd	27,'H,27,'U,0		; cancel double strike
+C 'R	14			; double-wide, SINGLE LINE ONLY !!
+C 'r	20			; NB. Either <CR> or '@r' cancels '@R'
+C 'W	27,'W,1			; double-wide print pitch
+C 'w	27,'W,0			; cancel wide mode 
+
+* SPECIAL PRINTING EFFECTS:
+
+C 'J	18,27,'U,1,27,'E	; emphasized 10 CPI
+C 'j	27,'U,0,27,'F,18	; cancel emph-10 CPI (= 10 CPI)
+C 'K	18,27,'U,1,27,'E,\
+	27,'W,1			; emphasized 5 CPI
+C 'k	27,'U,0,27,'F,\
+	27,'W,0,18		; cancel emph-5 CPI (= 10 CPI)
+
+* SUPER/SUBSCRIPTS:
+
+C 'S	27,'F,27,'W,0,20,\
+	27,'S,0			; superscript mode (unidirectional, d/strike)
+C 's	27,'T,27,'H		; not superscript, not double strike
+C 'T	27,'F,27,'W,0,20,\
+	27,'S,1			; subscript mode (unidirectional, d/strike)
+C 't	27,'T,27,'H		; not subscript, not double strike
+
+* CONTINOUS UNDERLINE:
+
+C 'U	27,'-,1			; continuous underline (inc. spaces).
+C 'u	27,'-,0			; cancel underline
+
+* UNIDIRECTIONAL PRINTING (FOR MAXIMUM PRINT CLARITY):
+
+C 'Z	27,'U,1			; unidirectional printing on
+C 'z	27,'U,0			;   "      "        "     off
+
+* PRINTER MARGINS:
+
+C 'M	27,'M,10,27,'Q,75	; for use with  10 CPI  (=  65 chars/line)
+C 'm	27,'M,5,27,'Q,80	;               	(=  75   "  /  " ) 
+C 'N	27,'M,12,27,'Q,90	;	"	12 CPI  (=  78 chars/line)
+C 'n	27,'M,5,27,'Q,97	;			(=  92   "  /  " )
+C 'O	27,'M,17,27,'Q,127	;	"	17 CPI  (= 110 chars/line)
+C 'o	27,'M,5,27,'Q,139	;			(= 134   "  /  " ) 
+
+* LINE FEED VALUES:
+
+C 'X	27,'0			; 1/8in line feeds
+C 'x	27,'2			; 1/6in LF (default)
+C 'Y	27,'1			; 7/72in line feeds
+C 'y	27,'2			; 1/6in LF
+
+* TAB LOCATIONS:
+
+C 'H	9			; advance head to next horiz. tab (10, 20,..?)
+C 'V	11			; advance paper to next vert tab (6, 12,.. 60)
+
+* OTHER ASCII CHARACTERS -- NB. NOT ( ) [ ] 
+
+C '@	'@			; print an @ (command char)
+C '"	'"			; print quote char
+C '#	'#			; print an # (command char)
+C '$	'$			; print an $
+
+* LINE SPACING -- USAGE @n WHERE n LINES PER INCH:
+* Code = 27,'A,x  where x = n/72 inches/line feed
+
+C '0	27,'A,6			; zero spacing for 6-bit graphics
+C '9	27,'A,8			;  "      "     "  8-bit     "
+C '8	27,'A,9			; 1/8in; OK with condensed pitch
+C '7	27,'A,10
+C '6	27,'A,12		; x1.0 spacing (= 1/6in)
+C '5	27,'A,14
+C '4	27,'A,18		; x1.5 spacingŠC '3	27,'A,24		; x2.0    "
+C '2	27,'A,36		; x3.0    "
+C '1	27,'A,72		; x4.0    "
+
+C 'X	27,'0			; 1/8in line feeds
+C 'x	27,'2			; 1/6in LF (default)
+C 'Y	27,'1			; 7/72in LF
+C 'y	27,'2			; 1/6in LF
+
+**********************************************************************
+
+* TRANSLATION TABLE CHARACTERS : @[ ]
+* For (6-bit) print chars from special character set
+
+T 'A	224			; space (blank)
+T 'B	168			; open circle
+T 'C	169			; UP open triangle
+T 'D	170			; DOWN  "    "
+T 'E	171			; R     "    "
+T 'F	172			; L     "    "
+T 'G	173			; open diamond
+T 'H	174			; solid  "
+T 'I	175			; open square block
+T 'J	239			; solid  "     "
+
+T 'K	198			; open part-block (cf. 225)
+T 'L	225			; 225 - 238 = solid part-blocks
+T 'M	226
+T 'N	227
+T 'O	228
+T 'P	229
+T 'Q	230
+T 'R	231
+T 'S	232
+T 'T	233
+T 'U	234
+T 'V	235
+T 'W	236
+T 'X	237
+T 'Y	238
+
+T 'a	240			; 240 - 250 = line symbols
+T 'b	241
+T 'c	242
+T 'd	243
+T 'e	244
+T 'f	245
+T 'g	246ŠT 'h	247
+T 'i	248
+T 'j	249
+T 'k	250			; 251 - 254 = solid triangles
+T 'l	251
+T 'm	252
+T 'n	253
+T 'o	254
+T 'p	180			; deg C
+T 'q	187			; pi
+T 'r	184			; UC sigma (= sum)
+T 's	185			; lc sigma ( = Standard deviation)
+T 't	205			; bar X (= mean)
+T 'u	179			; theta
+T 'v 	188			; +- (= change sign symbol)
+T 'w	190			; multiply
+T 'x	191			; divide
+T 'y	207			; || (= parallel, modulus)
+T 'z	197			; mu
+T '"	182			; omega (ohms)
+
+T '%	164			; UP arrow
+T '^	165			; DOWN arrow
+T '&	166			; L arrow
+T '*	167			; R arrow
+T '+	195			; pound
+T '-	212			; cents
+T '=	208			; yen
+
+T '<	200			; cross text marker
+T '>	201			; paragraph symbol
+T '/	209			; A umlaut
+T '\	210			; O   "
+T '$	211			; U   "
+T '}	214			; a   "   ( = "^>" )
+T '`	215			; o   "   ( = "^+" )
+T '_	216			; u   "
+T '{	217			; beta  ( = "^<" )
+T '|	193			; a grave
+T '?	194			; c cedilla
+T '~	219			; e acute ( = "^?" )
+T ':	221			; e grave
+
+**********************************************************************
+
+* BIT IMAGE TABLE : @( )
+* NOTE: YOU MAY COPY THIS BIT IMAGE CHARACTER SET TO YOUR TABLE
+*       FOR MOST PRINTERS WHICH USE ESC+K SEQUENCE FOR BIT IMAGE.
+
+B '!	27,'K	8 0 000 000 000 000 000 000 000 000	; space
+B ' 	27,'K	8 0 000 000 000 000 000 000 000 000	; also space
+
+*	Solid Horizontal Blocks
+
+B 'a	27,'K	8 0 128 128 128 128 128 128 128 128	; top only
+B 'b	27,'K	8 0 192 192 192 192 192 192 192 192
+B 'c	27,'K	8 0 224 224 224 224 224 224 224 224
+B 'd	27,'K	8 0 240 240 240 240 240 240 240 240
+B 'e	27,'K	8 0 248 248 248 248 248 248 248 248
+B 'f	27,'K	8 0 252 252 252 252 252 252 252 252
+B 'g	27,'K	8 0 254 254 254 254 254 254 254 254
+B 'h	27,'K	8 0 255 255 255 255 255 255 255 255	; solid square
+B 'i	27,'K	8 0 127 127 127 127 127 127 127 127
+B 'j	27,'K	8 0 063 063 063 063 063 063 063 063
+B 'k	27,'K	8 0 031 031 031 031 031 031 031 031
+B 'l	27,'K	8 0 015 015 015 015 015 015 015 015
+B 'm	27,'K	8 0 007 007 007 007 007 007 007 007
+B 'n	27,'K	8 0 003 003 003 003 003 003 003 003
+B 'o	27,'K	8 0 001 001 001 001 001 001 001 001	; base only
+
+;	Solid Vertical Blocks
+
+B 'p	27,'K	8 0 255 000 000 000 000 000 000 000	; L side only
+B 'q	27,'K	8 0 255 255 000 000 000 000 000 000
+B 'r	27,'K	8 0 255 255 255 000 000 000 000 000
+B 's	27,'K	8 0 255 255 255 255 000 000 000 000
+B 't	27,'K	8 0 255 255 255 255 255 000 000 000
+B 'u	27,'K	8 0 255 255 255 255 255 255 000 000
+B 'v	27,'K	8 0 255 255 255 255 255 255 255 000
+B 'w	27,'K	8 0 255 255 255 255 255 255 255 255	; solid square
+B 'x	27,'K	8 0 000 255 255 255 255 255 255 255
+B 'y	27,'K	8 0 000 000 255 255 255 255 255 255
+B 'z	27,'K	8 0 000 000 000 255 255 255 255 255
+B 'A	27,'K	8 0 000 000 000 000 255 255 255 255
+B 'B	27,'K	8 0 000 000 000 000 000 255 255 255
+B 'C	27,'K	8 0 000 000 000 000 000 000 255 255
+B 'D	27,'K	8 0 000 000 000 000 000 000 000 255	; R side only
+
+;	Cross
+
+B 'E	27,'K	8 0 129 066 036 024 024 036 066 129	; solid centre
+B 'F	27,'K	8 0 129 066 036 000 000 036 066 129	; open centre
+
+;	Borders - Adjacent Sides of Square (1 row each)
+
+B 'G	27,'K	8 0 255 128 128 128 128 128 128 128	; L, top
+B 'H	27,'K	8 0 128 128 128 128 128 128 128 255	; top, R
+B 'I	27,'K	8 0 255 001 001 001 001 001 001 001	; L, base
+B 'J	27,'K	8 0 001 001 001 001 001 001 001 255	; base, R
+
+;	Bordered Squares
+
+B 'K	27,'K	8 0 255 129 129 129 129 129 129 255	; 6x6 open centre
+B 'L	27,'K	8 0 255 255 195 195 195 195 255 255	; 4x4   "    "
+B 'M	27,'K	8 0 255 255 255 231 231 255 255 255	; 2x2   "    "
+B 'N	27,'K	8 0 255 129 129 153 153 129 129 255	; 2x2 solid  "
+B 'O	27,'K	8 0 255 129 189 189 189 189 129 255	; 4x4   "    "
+B 'P	27,'K	8 0 255 129 153 189 189 153 129 255	; cross in   "
+
+;	Diamonds
+
+B 'Q	27,'K	8 0 024 060 126 255 255 126 060 024	; solid
+B 'R	27,'K	8 0 024 036 066 129 129 066 036 024	; open
+
+;	Triangles
+
+B 'S	27,'K	8 0 255 254 252 248 240 224 192 128	; top L, solid
+B 'T	27,'K	8 0 255 130 132 136 144 160 192 128	;  "  L, open
+B 'U	27,'K	8 0 128 192 224 240 248 252 254 255	; top R, solid
+B 'V	27,'K	8 0 128 192 160 144 136 132 130 255	;  "  R, open
+B 'W	27,'K	8 0 255 127 063 031 015 007 003 001	; L base, solid
+B 'X	27,'K	8 0 255 065 033 017 009 005 003 001	; L   " , open
+B 'Y	27,'K	8 0 001 003 007 015 031 063 127 255	; R base, solid
+B 'Z	27,'K	8 0 001 003 005 009 017 033 065 255	; R   " , open
+
+;	Diagonals
+
+B '/	27,'K	8 0 001 002 004 008 016 032 064 128	; /
+B '\	27,'K	8 0 128 064 032 016 008 004 002 001	; \
+
+;	Arrows
+
+B '>	27,'K	8 0 127 127 062 062 028 028 008 008	; solid >
+B '%	27,'K	8 0 127 065 034 034 020 020 008 008	; open >
+B '<	27,'K	8 0 008 008 028 028 062 062 127 127	; solid <
+B '&	27,'K	8 0 008 008 020 020 034 034 065 127	; open <
+
+;	Ship 'specials'
+
+B '"	27,'K	8 0 000 000 000 255 255 000 000 000	; mast
+B '*	27,'K	8 0 129 129 129 255 255 000 000 000	; flag/mast
+B '^	27,'K	8 0 008 024 036 036 066 066 129 129	; flag
+B '+	27,'K	8 0 024 024 024 255 255 000 000 000	; boom/mast
+B '-	27,'K	8 0 024 024 024 024 024 024 024 024	; boom
+
+* END OF G10X.TBL
+

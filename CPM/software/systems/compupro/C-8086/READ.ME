@@ -1,0 +1,152 @@
+                                        Computer Innovations, Inc
+                                        75 Pine Street,
+                                        Lincroft, NJ 07738
+                                        10/30/82
+
+RELEASE NOTES V1.31
+
+This version fixes minor problems in CC1, LIBR, and the library
+routines strncpy and realloc.  We have also added a trig library.
+We suggest that you check all trig functions before use.  Our tests
+were not as complete as we would like.  If you do test a trig function,
+would you please let us know if it produces correct results.  We assume
+that we will be notified of any errors.
+
+To write the trig library we used the book "Software Manual for the
+Elementary Functions" by Cody and Waite.  It is an excellent book,
+providing flowcharts, constants, and test programs for the functions.
+We do not remember enough Math to do it justice.  Publisted by
+Prentice-Hall.
+
+We will provide documentation with the next major update.
+
+RELEASE NOTES V1.30
+
+This  version  comes  with new  documentation,  and  other  minor 
+improvements.   The remainder of these notes are for users who do 
+not have the current documentation.
+
+We have added some functions to the Library.
+
+     'basicget'  will read and separate out the fields of a  line 
+     written by a basic program.   Some changes may be needed  to 
+     make it conform to a specific BASIC.
+
+     'overlay'  will  read  in  an overlay and  return  the  load 
+     address of code and data.  You will probably want to improve 
+     this function.
+
+We  often include things in the Library,  without  providing  any 
+documentation.  (At least in the beginning).  We suggest that you 
+examine the Library for things that are interesting.
+
+RELEASE NOTES V1.29B
+
+1.    Version  V1.20  documentation  does not have the  notes  on 
+overlays, which are reproduced below.
+
+2.    We  had  a  number of bugs  in  the  DOCUMENTATION.   These 
+included:-
+
+     The overlay notes had bugs.  See version below.
+
+     The last 'libr' option is '-u', not '-x'.
+
+     The  functions 'index' and 'rindex' return a pointer to  the 
+     character if the character is found.
+
+3.   We  split  the source Library to make it easier  for  people 
+     with 160Kb disks.   'cliba' has all the assembly  code;  and 
+     'clibc' has all the C source. 
+
+
+4.   NOTES ON OVERLAYS
+
+This version of the linker provides basic overlay support.  It is 
+intended to allow a single level of overlays, but really allows a 
+tree structured overlay system.   We provide the basic tools, you 
+have to provide the remainder.
+
+MAIN PROGRAM.
+
+Compile the main program as normal.  It should include a function 
+to load the overlays a way to locate the function entry points in 
+the overlay.  See the function 'overlay' in clibc
+
+OVERLAYS
+
+Each overlay may be separately compiled.  Overlays should not:-
+
+          Have a "main" segment.
+          Define any global data known by the main program.
+
+Overlays  may refer to global data and functions defined  in  the 
+main program.
+
+To LINK THE MAIN PROGRAM
+
+Use a link statement of the form:-
+
+     cl mainprog clib -smainmap -rxxxx,yyyy
+
+Where the -s causes the map from the link to be written to  disk.  
+This is needed to link the overlays.
+
+The  -r option reserves xxxx hex bytes for overlay code and  yyyy 
+hex  bytes for overlay global data.   These values may be  larger 
+than  needed.   You  can get the mimimum size by looking  at  the 
+beginning of each overlay file.
+
+TO LINK AN OVERLAY
+
+Use a link statement of the form:-
+
+     CL overlay clib -ymainmap
+
+THe  -y option causes the map from the main module to be read  in 
+to  determine global addresses needed by the overlay.   The  clib 
+may  be needed if additional library functions are needed by this 
+module.   You  may have to include library functions in the  main 
+module  by  dummy  references,  especially for  things  like  i/o 
+functions.
+
+OVERLAY MODULE FORMAT
+
+THe  content  of  the  overlay module is  as  follows  (psuedo  C 
+structure definition).
+
+     unsigned  code_address;
+     unsigned  code_length_in_bytes;
+     unsigned  data_address;
+     unsigned  data_length_in_bytes;
+     char dummy_filler[8];
+     char code_stuff[length_in_bytes];
+     char dummy_filler_to_mod_16[???];
+     char data_stuff[length_in_bytes];
+     char dummy_filler_to_mod_16[???];
+
+LOADING AN OVERLAY
+
+You  can  load an overlay using the file reading and  block  move 
+routines.   But it would be faster to use your O/S primitives  to 
+read in the overlay.  We assume that you will want to combine all 
+overlays into a single overlay file.
+
+We will try to improve our support in this area in the future.
+
+LOCATING OVERLAY ENTRY POINTS.
+
+We suggest that you build a table of pointers to functions as the 
+first  entry in the global data section of each  overlay.   Since 
+this  will always load at the same address,  you can indirect via 
+the table to the function you want.   With a single overlay,  the 
+following addresses are known:-
+
+
+     Address                       CPM       DOS
+
+     First function address        0x0       0x100
+     First global data address     0x100     0x2
+
+END OF OVERLAY NOTES.
+

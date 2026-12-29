@@ -1,0 +1,70 @@
+%SIGNAL
+PIN   3 =  A6 
+PIN   2 =  A7 
+PIN   4 =  A14 
+PIN   5 =  A15 
+PIN   1 =  CLK 
+PIN  13 =  D0 
+PIN  17 =  DATA_OE_N 
+PIN   9 =  IORQ_N 
+PIN   6 =  M1_N 
+PIN   8 =  MREQ_N 
+PIN  16 =  NOT_WR 
+PIN  15 =  RAM_CE_N 
+PIN  11 =  RD_N 
+PIN   7 =  RESET_N 
+PIN  14 =  ROM_CE_N 
+PIN  23 =  ROM_DISABLED 
+PIN  10 =  WR_N 
+%END
+
+%FIELD
+%END
+
+%EQUATION
+BOOT_WRITE =>
+    A6 & A7 & D0 & !IORQ_N & M1_N & !WR_N
+
+DATA_OE_N =>
+    0 
+
+NOT_WR =>
+    IORQ_N & RD_N
+  # M1_N & RD_N
+
+RAM_CE_N =>
+    MREQ_N
+  # !A14 & !A15 & ROM_DISABLED
+
+ROM_CE_N =>
+    MREQ_N
+  # A15
+  # A14
+  # !ROM_DISABLED
+
+ROM_DISABLED.d  =>
+    !ROM_DISABLED
+  # A6 & A7 & D0 & !IORQ_N & M1_N & !WR_N
+
+ROM_DISABLED.ar  =>
+    !RESET_N
+
+ROM_DISABLED.sp  =>
+    0 
+
+DATA_OE_N.oe  =>
+    1 
+
+NOT_WR.oe  =>
+    1 
+
+RAM_CE_N.oe  =>
+    1 
+
+ROM_CE_N.oe  =>
+    1 
+
+ROM_DISABLED.oe  =>
+    1 
+
+%END

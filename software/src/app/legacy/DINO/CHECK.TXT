@@ -1,0 +1,13 @@
+DINO / C80 / FPGA GPU2
+
+Run prebuilt game:
+  RUN /APP/DINO.ZE
+
+Build on Z80 with C80X/C80 and second-generation ASM/LINK:
+  RUN /SRC/C80/DINO/BUILD.SH
+  RUN /SRC/C80/DINO/DINO.ZE
+
+Keys: Space/Up/Enter = start/jump/restart, P = pause, Q/Esc = quit.
+Requires the graphics FPGA firmware with CLEAR/FILL/CHAR and OS GPU2 42-46.
+HI is retained across restarts during this app session.
+ASM2.ZE/LINK2.ZE are produced by the existing ASMCHK.SH/LNKCHK.SH builds.

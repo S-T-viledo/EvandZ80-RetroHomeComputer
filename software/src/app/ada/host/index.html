@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合成 GPT-6.3 Astra</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:32px;background:radial-gradient(#f6deb0 1px,transparent 1.5px) 0 0/18px 18px,#fff4d9;color:#603815;font:14px "Microsoft YaHei",sans-serif}
+canvas{width:min(96vw,58dvh);aspect-ratio:3/5;touch-action:none;cursor:crosshair;background:#ffe7a3;border:4px solid #85451e;border-radius:24px;box-shadow:0 7px #cb843d,0 16px 30px #89431824}
+aside{width:245px}h1{font-size:26px;letter-spacing:-1px;margin:8px 0}
+b{color:#bc531c}
+#list{background:#fffaf0;border:2px solid #efcf8b;padding:9px 14px;border-radius:18px;margin:16px 0}
+.row{display:flex;align-items:center;gap:12px;font-weight:bold;padding:3px}
+i{display:grid;place-items:center;width:clamp(22px,4vh,34px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 -3px #0002}
+img{width:68%;filter:brightness(0) invert(1)}
+button{cursor:pointer;border:2px solid #814119;background:#ffc344;color:#65320d;border-radius:30px;padding:9px 18px;font-weight:bold;box-shadow:0 3px #894118}
+button:active{transform:translateY(2px)}
+dialog{border:3px solid #85451e;background:#fff4d9;border-radius:22px;text-align:center;color:#603815}
+dialog::backdrop{background:#381b0c66}
+@media(max-width:760px){body{flex-direction:column;gap:12px}aside{width:94vw;text-align:center}#list,h1,b{display:none}canvas{width:min(96vw,50dvh)}p{margin:4px}}
+</style>
+<canvas width="864" height="1440" aria-label="合成 GPT-6.3 Astra"></canvas>
+<aside><b>模型合成路线</b><h1>合成 GPT-6.3 Astra</h1>
+<div id="list"></div><p>左右瞄准，点击或松手投放<br>同款碰撞升级，堆过红线结束</p>
+<button id="reset">重新开始</button> <button id="pause">暂停</button></aside>
+<dialog><h2></h2><button id="resume">继续</button> <button id="again">重新开始</button></dialog>
+<script src="game.js"></script></html>

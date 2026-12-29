@@ -1,0 +1,97 @@
+
+
+
+
+
+
+
+
+APPLICATION NOTE:    2
+
+
+SUBJECTº             DJ/DMÁ  operatioî  witè Nortè Staò 32Ë  anä 
+                     HRAM dynamic memory boards. 
+
+
+PRODUCT:             DJ/DMA Controller
+
+
+DATE:                May 12, 1982
+
+
+
+
+BACKGROUND:
+
+Thå DJ/DMÁ controlleò generateó memorù reaä cycleó iî accordancå 
+witè  thå IEEÅ 69¶ standardó foò thå S-10° bus®   Theså standardó 
+statå  thaô thå statuó lineó (SWÏ ª anä SMEMÒ iî particular©  arå 
+foò decodinç oæ statuó anä arå noô tï bå useä aó strobeó tï begiî 
+memorù  cycles®  Sincå  thå   DJ/DMÁ ió eitheò  readinç  froí  oò 
+writinç  tï thå buó (buô noô both© durinç datá transfers¬  iô  ió 
+noô necessarù foò iô tï changå thå statuó lineó betweeî eacè  buó 
+cycle. 
+
+Memorù  boardó  whicè  complù witè thå IEEÅ 69¶  takå  thió  intï 
+accounô  anä  thereforå uså onlù thå strobeó (pDBIÎ oò  /pWR©  tï 
+initiatå á memorù cycle®  Somå oldeò desigî dynamiã memorù boardó 
+(iî  facô  á gooä deaì oæ them© uså thå risinç edgå oæ  sMEMÒ  tï 
+begiî  á  memorù  cycle®   Thió wilì causå á  probleí  sincå  thå 
+DJ/DMÁ maintainó á leveì oî thió line®   Fortunatelù therå ió  á 
+relativelù simplå solutioî tï thió problem.
+
+
+.paŠMODIFICATIONS:
+
+Bù  addinç  á  waiô  statå  oî  alì  DMÁ  readó  bù  thå   DJ/DMÁ 
+controller¬ thå signaì pDBIÎ wilì bå lengtheneä tï allo÷ á longeò 
+accesó  timå  foò dynamiã memorù boards®  Thió waiô statå caî  bå 
+addeä bù modifyinç thå DJ/DMA: 
+
+
+DJ/DMA MODIFICATION PROCEDURE:     
+
+     1®   Jumpeò  piî 1³ oæ IÃ aô locatioî 9Ã (74LS02© tï piî ¹ oæ 
+          IC at location 12A.
+
+     2®   Connecô thå cathodå enä oæ á 1N27° (oò anù smalì signaì 
+          germanium diode) to pin 8 of IC at location 12A.
+
+     3®   Connecô  thå  anodå  enä oæ diodå tï piî ±  oæ  IÃ  aô 
+          location 8C (74LS38).
+
+
+
+
+Iô  ió also necessarù tï jumpeò thå dynamiã memorù boarä  tï  uså 
+thå  strobå  pDBIÎ ratheò thaî sMEMÒ foò initiatinç  memorù  reaä 
+cycles® Agaiî thió ió á relativelù simplå mod®  
+
+Foò NORTÈ STAÒ 32Ë memorù boards:
+
+     
+     1®   Removå chiğ locateä aô 4Ã oî thå NORTÈ STAÒ 3² Ë memorù 
+          board (74LS02).
+
+     2®   Usinç á shorô piecå oæ 3° g® jumpeò wire¬ connecô piî ¶ 
+          of 4C to pin 8 of 4C.
+
+     3®   Benä  oò cuô  piî ¶ oæ 4Ã sï iô doeó noô  makå  contacô 
+          witè  thå  sockeô  anä  re-inserô chiğ  bacë  intï  itó 
+          socket.
+
+Thå  memorù  boarä wilì no÷ functioî witè NORTÈ STAÒ productó  aó 
+well as DMÁ boardó conforminç tï thå IEEE 696 standard® 
+
+
+
+
+For NORTH STAR HRAM memory boards:
+
+Therå ió nï hardwarå modificatioî requireä oî HRAÍ boardó aó theù 
+uså thå pDBIÎ signal®  The modification is to the DJ/DMA only.
+
+
+
+
+

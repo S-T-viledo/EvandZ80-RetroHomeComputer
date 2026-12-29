@@ -1,0 +1,948 @@
+	name	'RANDOM'
+	title	'RANDOM -- random-integer generator'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; This is a pseudo-random integer generator, based on a feedback
+; shift-register of 32 bits with a characteristic polynomial of
+; 48000000H -- see P.J. Ferrell, "Random Number Generation" in
+; NUMBERS IN THEORY AND PRACTICE, B. W. Liffick, ed., Byte Books
+; 1979, though this particular polynomial is from Don Lancaster
+; in "Ask The Guru," Computer Shopper April 85.  The initial or
+; default seed, and the seed set in place of a zero seed or when
+; the generator goes zero, is a prime, 10**9-63 (3b 9a c9 c1).
+;
+; Two seed functions are provided.  @PRSDW loads the generator
+; from an unsigned word while @PRSDL loads it with a full 32-bit
+; word from DEHL (probably a value returned by @PRILW earlier).
+; Saving the value with @PRILW and reloading with @PRSDL is the
+; method for saving and resuming a particular random sequence.
+; Either seed operation sets the generator to return exactly the
+; seeded bits on the next load call(s).
+;
+; The three load functions are: @PRIBW (PseudoRandom Integer,
+; Binary Word) returns a 16-bit number in HL.  @PRIMD returns
+; in HL a number modulo the unsigned word in DE.  @PRILW returns
+; the full generator value in DEHL.
+;
+; The generator is operated by (1) extracting the number desired
+; and then (2) performing a bit-level feedback cycle as many
+; times as required to refill the generator.
+;
+; interface: macros RANDSDBW, RANDSDLW, RANDBW, RANDMOD, RANDLW
+;
+; History
+; fix PRIMD to use rand*n/max not rand mod n 8 April 85
+; revise extensively for 32-bit generator 4 April 85
+; initial code 16 May 84 (24-bit generator)
+;===============================================================
+	maclib	smallz80
+	public @PRIBW,@PRILW,@PRIMD,@PRSDW,@PRSDL
+	extrn	@MPYBW
+
+	dseg
+; 32-bit random seed in four byte-registers 0..3.  For shifting,
+; the lowest byte is the most significant, but when returning
+; the generator as a 16- or 32-bit number, it is treated as a
+; (long) word in storage, from low to high byte.
+
+rseed:	db	03bh,09ah,0c9h,0c1h
+	cseg
+
+
+; Seed the generator with the longword in DEHL.
+@PRSDL:
+	push	psw
+	push	h
+	shld	rseed
+	sded	rseed+2
+	lxi	h,rseed
+	call	CycleZero ; correct a zero seed if set
+	pop	h
+	pop	psw
+	ret
+
+; Seed the generator with the word in HL.  There's a problem in
+; using a 16-bit value to prime a 32-bit register: if we don't
+; fill all 32 bits with data derived from this word, the result
+; of such seeding won't be the same every time.  But if we just
+; plop the word into both halves, we'll effectively reduce the
+; generator's length by half, at least for many, many cycles
+; before the words "spread out."  Also we want to do this so
+; that the sequence PRSDW, PRIBW will leave HL unchanged, just
+; as the sequence PRSDL, PRILW leaves DEHL unchanged.
+;
+; So tentatively, put the word reversed in the first half and
+; straight-up in the 2nd half, then cycle 16 times to bring the
+; word to the front while filling the back with bits that are
+; repeatably derived from it but not the same as the bits that
+; will be derived from it on the next load.
+
+@PRSDW:
+	push	psw
+	push	b
+	mov	a,h
+	sta	rseed
+	mov	a,l
+	sta	rseed+1
+	shld	rseed+2
+	mvi	b,16
+	jr	Ncycle
+
+; Generate a 32-bit random integer in DEHL: take the present
+; value of the generator, then make 32 new bits for the next
+; entry.  That way, the generator can be reset to its present
+; value by calling @PRILW and later @PRSDL.
+@PRILW:
+	lhld	rseed
+	lded	rseed+2
+	push	psw
+	push	b
+	mvi	b,32
+	jr	Ncycle
+
+; Generate a 16-bit random integer in HL: take the present
+; low word of the generator, then make 16 new bits to replace
+; the used ones.
+@PRIBW:
+	lhld	rseed
+	push	psw
+	push	b
+	mvi	b,16
+	jr	Ncycle
+
+; Generate a random integer modulo the unsigned word in DE.
+; What we aim to do here is to take a 16-bit number, one that's
+; distributed between 0 and 2**16, and scale it back so that
+; it's distributed between 0 and N.  We do that by multiplying
+; it by N/2**16th.  We do that by multiplying the number by N
+; and taking the high 16 bits of the 32-bit result.
+; In doing this, we will actually "consume" only ceil(log2 N)
+; bits from the generator.  Shifting new bits into the generator
+; is slow and also wastes bits from its cycle, so we will only
+; cycle as many bits as we really need.
+@PRIMD:
+	push	psw
+	push	b
+	mov  h,d ! mov l,e
+	mvi	b,16	; max bits to use
+cntbits:
+	dad	h	; shift N left into carry
+	jrc	gotbits ; stop, B = count of bits to use
+	djnz	cntbits
+; input N is zero, return only reasonable result of zero.
+	pop	b
+	pop	psw
+	ret
+
+; B = number of generated bits to be used in making this number
+gotbits:
+	push	d	; save caller's DE
+	lhld	rseed	; HL = 16-bit random int
+	call	@MPYBW	; DEHL = N mul RAND
+	xchg		; HL = N mul RAND div 2**16th
+	pop	d
+; *** FALL INTO *** Ncycle
+
+;===============================================================
+; cycle the generator [B] times, then restore BC, AF, and exit.
+; This is common exit code for most routines.
+Ncycle:
+	push	h	; free HL for generator to use
+NCloop: 		; produce [B] new bits
+	call	Cycle
+	djnz	NCloop
+	pop	h	; restore exit HL,
+	pop	b	; BC,
+	pop	psw	; AF
+	ret		; exit
+
+; cycle the generator by one bit: exclusive-or the bits 01001000
+; in the first byte, shift the resulting bit into the opposite
+; (most significant, numerically) end of the register.
+; Test the result for zero and recover if so (this is also used
+; as a subroutine from PRSDL).
+
+Cycle:
+	lxi	h,rseed
+	mvi	a,0100$1000b
+	ana	m	; select feedback bits
+	jrz	Cycle2	; Cy = 0 is correct for both bits zero
+	cpi	0100$1000b ; set Cy if bits not equal
+Cycle2:
+	lxi	h,rseed+3
+	ralr	m	; new bit into byte 4
+	dcx	h
+	ralr	m	; up to byte 3
+	dcx	h
+	ralr	m	; to byte 2
+	dcx	h
+	ralr	m	; into byte 1
+
+; use the following code, HL->rseed, as a subroutine to check
+; the validity of seeded values.
+CycleZero:
+	xra	a	; clear A
+	ora	m	; test a byte
+	rnz		; exit if generator is ok
+	inx	h
+	ora	m	; keep looking,
+	rnz		; exit if any nonzero found
+	inx	h
+	ora	m	; how bout byte 3?
+	rnz
+	inx	h	; byte 4?
+	ora	m
+	rnz
+	lxi	h,03b9ah; oops, it's gone to zero
+	shld	rseed	; reset to default seed (not the
+	lxi	h,0c9c1h; best move as it skips some part
+	shld	rseed+2 ; of the random sequence)
+	ret
+
+	end
+	name	'LWLDST'
+	title	'LWLDST -- load and store longwords'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Contains subroutines to load and store longwords to and from
+; registers DEHL, using an address in registers BC.
+;
+; interface: LOADLW and STORELW macros
+;
+; History
+; initial code 17 May 84
+;===============================================================
+
+; load longword from *BC -- just pick up the bytes one at a time
+; from least-significant to most.
+	public	@LODLW
+@LODLW:
+	push	psw
+	push	b
+	ldax b ! inx b
+	mov	l,a
+	ldax b ! inx b
+	mov	h,a
+	ldax b ! inx b
+	mov	e,a
+	ldax b
+	mov	d,a
+	pop	b
+	pop	psw
+	ret
+
+; store longword to *BC -- just put em down in low-to-high order
+	public	@STOLW
+@STOLW:
+	push	psw
+	push	b
+	mov	a,l
+	stax b ! inx b
+	mov	a,h
+	stax b ! inx b
+	mov	a,e
+	stax b ! inx b
+	mov	a,d
+	stax b
+	pop	b
+	pop	psw
+	ret
+	end
+v	a,l
+	stax b ! inx b
+	mov	a,h
+	stax b ! inx b
+	name	'LWARTH'
+	title	'LWARTH -- longword arithmetic'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Contains subroutines to add, subtract, and compare the
+; longword in DEHL versus the longword in storage at BC.
+;
+; interface: ADDLW, SUBLW and CMPLW macros
+;
+; History
+; initial code 17 May 84
+;===============================================================
+
+; Add to DEHL the four bytes at BC.  The addition is byte-by-
+; byte, propogating a carry upward.
+	public	@ADDLW
+@ADDLW:
+	push	b	; returns BC unchanged as usual
+	push	psw	; save A only
+
+	ldax b	! inx b
+	add l	! mov l,a
+	ldax b	! inx b
+	adc h	! mov h,a
+	ldax b	! inx b
+	adc e	! mov e,a
+	ldax b
+	adc d	! mov d,a
+
+	pop	b	; B=accum, C=old flags
+	mov	a,b	; restore A, return add-flags
+	pop	b	; restore BC
+	ret
+
+; Subtract from DEHL, the longword in storage at BC.  We are
+; treating DEHL as the "accumulator" for longwords, comparable
+; to the way A acts in byte arithmetic.  However, it is not
+; convenient to have the address in BC just now because we
+; want to do "sub m."  So we put the low-order 16 bits into
+; BC and the storage address in HL temporarily.
+	public	@SUBLW
+@SUBLW:
+	push	b	; BC returns unchanged
+	push	psw	; save only accumulator
+
+	push	h
+	mov h,b ! mov l,c ; HL->storage longword
+	pop	b	; and operand 1 is DEBC
+
+	mov	a,c
+	sub m ! inx h
+	mov	c,a
+	mov	a,b
+	sbb m ! inx h
+	mov	b,a
+	mov	a,e
+	sbb m ! inx h
+	mov	e,a
+	mov	a,d
+	sbb m
+	mov	d,a
+
+	mov h,b ! mov l,c	; result back to DEHL
+	pop	b
+	mov	a,b	; restore A, return flags
+	pop	b
+	ret
+
+; Compare DEHL versus the longword at BC.  This is an unsigned
+; compare -- we compare bytes from high-order back to low-order
+; and stop with the first inequal byte.  Again the result is
+; as for DEHL minus storage, so we need the storage address in
+; HL and the first operand in DEBC.
+	public	@CMPLW
+@CMPLW:
+	push	b	; save BC for exit
+	push	psw	; ..and save A
+
+	inx	b
+	inx	b
+	inx	b	; move along to most-sig. byte
+
+	push	b
+	mov b,h ! mov c,l ; longword is DEBC
+	pop	h	; HL->top byte of storage operand
+
+	mov	a,c
+	cmp	m
+	jnz	done
+	dcx	h
+
+	mov	a,b
+	cmp	m
+	jnz	done
+	dcx	h
+
+	mov	a,e
+	cmp	m
+	jnz	done
+	dcx	h
+
+	mov	a,d
+	cmp	m
+done:
+	mov h,b ! mov l,c	;recover DEHL longword
+	pop	b
+	mov	a,b		; ..and A, returning flags
+	pop	b		; ..and BC
+	ret
+
+	end
+e:
+	mov h,b ! mov l,c	;recover DEHL longword
+	pop	b
+	mov	a,b		; ..and A, returning flags
+	pop	b		; ..and BC	name	'CPLLW'
+	title	'CPLLW -- complement a 32-bit value'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Defines a subroutine to complement a longword -- a 32-bit
+; integer in registers DEHL.
+;
+; interface: CPLLW macro
+;
+; History
+; initial code 15 March 84
+;===============================================================
+
+	public	@CPLLW
+@CPLLW:
+	push	psw			; it's the old rule,
+	mov a,d ! cma ! mov d,a 	; you invert all
+	mov a,e ! cma ! mov e,a 	; the bits, then
+	mov a,l ! cma ! mov l,a 	; add 1.
+	mov a,h ! cma ! mov h,a
+	push	b			; however, adding 1
+	lxi	b,1			; to a 32-bit word
+	dad	b			; is complicated.
+	jnc	Exit			; (no carry from HL)
+	inx	d			; propogate carry to DE
+Exit:	pop	b
+	pop	psw
+	ret
+
+	end
+			; is complicated.
+	jnc	Exit			; (no carry from HL)
+	inx	d			; prop	name	'DIV816'
+	title	'DIV816 -- divide unsigned word by byte'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Divides the byte in A into the unsigned word in HL, returning
+; the quotient in HL and the remainder in A.  This is a quicker
+; divide than DIVBW, useful for taking HL modulo a small number
+; or for dividing an offset by the length of small record.
+;
+; The code is based on "Dr. Dobb's Clinic", Dr. Dobb's Journal
+; #60, October 1981.
+;
+; interface: DIV816 macro
+;
+; History
+; initial code 16 March 84
+;===============================================================
+	maclib	smallz80
+
+	public	@DIVBB
+@DIVBB:
+	push	b
+	mvi	b,16	; set loop count in B
+	mov	c,a	; hold divisor in C
+	xra	a	; start partial remainder at zero
+
+Loop:
+
+; shift dividend bit into carry, shift partial quotient left
+	dad	h
+; accumulate dividend bit in A, and see if we have grown to
+; the size of the divisor.
+	ral
+	cmp	c
+	jrc	Skip
+; subtract the divisor from the remainder and make the low
+; bit of the quotient a 1.
+	sub	c
+	inr	l
+
+Skip:	djnz	Loop	; repeat 16 times
+	pop	b
+	ret
+
+	end
+inder and make the low
+; bit of the quotient a 1.
+	sub	c
+	inr	l
+
+Skip:	djnz	Loop	name	'DIVLW'
+	title	'DIVLW -- divide long word by 16-bit word'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Divide the longword DEHL by the unsigned word BC.  Return a
+; 16-bit quotient in HL and a 16-bit remainder in DE.
+;
+; NOTE WELL: it is quite possible to have an overflow error
+; here.  If the divisor BC is not larger than the high word
+; of the dividend, the quotient will have more than 16 bits of
+; precision.  In other words, the answer will be WRONG.  See
+; comments below for a detection method.
+;
+; This shaky routine is not included as a general-purpose
+; longword division, but purely as a complement to the MPYBW
+; routine, so that
+;		mpybw	@H,aconstant	; make longword
+;		divlw	aconstant	; reduce it again
+; will leave HL unchanged.
+;
+; interface:	DIVLW macro
+;
+; History
+; initial code 16 March 84
+;===============================================================
+	maclib	smallz80
+
+	public	@DIVLW
+@DIVLW:
+	push	psw
+	xchg		; carry longword as HLDE now
+
+; At this point it would be possible to detect overflow with
+; code like this:
+;	push	h	; save most significant word
+;	ora	a	; clear carry
+;	dsbc	b	; trial-subtract divisor
+;	pop	h	; (restore h)
+;	jrc	itsok	; (jmp if BC > HL)
+;	...here abort, or build default answer, or something.
+; itsok:
+
+	mvi	a,16	; A holds the loop count
+
+Loop:
+
+; shift the entire dividend left by one bit, and shift a 0
+; into the quotient developing in DE
+
+	xchg
+	dad	h	; shift l.s. word left, 0 to quotient
+	xchg
+	dadc	h	; ..and into m.s. word
+
+; trial-subtract divisor from dividend m.s. word.
+
+	ora	a
+	dsbc	b
+	jp	incquot ; yes, BC was >= HL
+	dad	b	; no, restore dividend
+	jmp	skip1
+incquot: inr	e	; make low bit of quotient 1
+skip1:	dcr	a
+	jnz	Loop
+
+	xchg		; HL=quotient, DE=remainder
+	pop	psw
+	ret
+
+	end
+ot: inr	e		name	'DIVSW'
+	title	'DIVSW -- divide signed words'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Handles the division of a signed word in DE into ditto in HL.
+; The actual division is done by DIVBW; here we adjust for the
+; signs of the arguments.
+;
+; interface: DIVSW macro
+;
+; History
+; correct logic of recalling signs of dividend, divisor 3/26/84
+; initial code 16 March 84
+;===============================================================
+
+; In all cases we note the signs of the operands and then do
+; an unsigned divide of their absolute values.	Afterward we
+; adjust the signs of the quotient and remainder in such a way
+; as to maintain the identity:
+;
+;	A/B == Q, R such that B*Q+R = A
+;
+; Thus	+14 / +3 -> +4, +2 and +3 * +4 +2 = +14
+;	-14 / -3 -> +4, -2 and -3 * +4 -2 = -14
+;	+14 / -3 -> -4, +2 and -3 * -4 +2 = +14
+;	-14 / +3 -> -4, -2 and +3 * -4 -2 = -14
+;
+; Which is to say, the remainder is negative when the dividend
+; is, and the quotient is negative when divisor and dividend
+; have unlike signs.
+
+	extrn	@CPLBW,@DIVBW
+	public	@DIVSW
+@DIVSW:
+	push	psw
+	push	b
+
+	mov	b,h		; save sign of dividend
+	mov	c,d		; save sign of divisor
+	mov a,h ! ora a 	; take absolute value of
+	cm	@CPLBW		; ..dividend if needed
+	xchg
+	mov a,h ! ora a 	; check sign of divisor
+	cm	@CPLBW		; ..and make absolute if needed
+	xchg
+	call	@DIVBW		; divide: abs(HL)/abs(DE)
+
+	mov a,b ! xra c 	; if signs unlike, hi bit is 1
+	cm	@CPLBW		; if so, complement quotient
+
+	xchg			; remainder to HL
+	mov a,b ! ora a 	; test sign of dividend
+	cm	@CPLBW		; if minus, complement remainder
+	xchg			; rmdr back to DE
+
+	pop	b
+	pop	psw
+	ret
+
+	end
+t sign of dividend
+	cm	name	'DIVBW'
+	title	'DIVBW -- divide unsigned binary words'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Divides the unsigned word in HL by the ditto in DE, returning
+; the quotient in HL and the remainder in DE.
+;
+; interface: DIVBW macro
+;
+; History
+; fix typo moving divisor to BC 3/26/84
+; initial code 16 March 84
+;===============================================================
+	maclib	smallz80
+
+	public	@DIVBW
+@DIVBW:
+	push	psw
+	push	b
+
+	mov b,d ! mov c,e	; carry divisor in BC
+	xchg			; dividend/quotient in DE
+	lxi	h,0		; initialize remainder in HL
+	mvi	a,16		; loop count in A
+
+; The dividend in DE is shifted out one bit at a time (and as
+; it is, the quotient is developed in DE one bit at a time).
+; Each dividend bit is shifted into HL.  When it reaches the
+; size of the divisor, it is reduced by the divisor and the
+; current quotient bit is made a 1.
+
+Loop:
+	xchg ! dad h ! xchg	; dividend bit to carry
+	jrnc	skip1		; (it was zero)
+	inx	h		; (it was one, duplicate in HL)
+skip1:
+	ora	a		; clear carry and
+	dsbc	b		; ..trial-subtract divisor
+	jrnc	skip2
+; carry true, divisor is still greater than remainder, so
+; add it back to the developing remainder and leave the
+; current quotient bit a zero.
+	dad	b
+	jmp	skip3
+skip2:
+; carry false, divisor was <= remainder (and remainder has
+; been reduced by divisor).  Make the current quotient bit 1.
+	inx	d
+skip3:
+	dcr	a		; count down and
+	jrz	skip4		; ..exit after 16 shifts
+	dad	h		; shift remainder left
+	jmp	Loop		; and continue
+
+skip4:	pop	b
+	pop	psw
+	xchg			; DE=remainder, HL=quotient
+	ret
+
+	end
+ shift remainder left
+	jmp	Loop		; and continue
+
+skip4:	pop	b
+	pop	psw
+	xchg	name	'MPY816'
+	title	'MPY816 -- quick multiply of A*HL'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Perform a quick-and-dirty multiply of the byte in A times the
+; unsigned word in HL.	The result is an unsigned word in HL.
+;
+; High-order truncation will occur if the result exceeds a word.
+; That makes this a very dangerous routine, mathematically.
+; However, it is quite useful in some cases, as in subscripting
+; a table of known size.  It can also be used to multiply two
+; byte values.
+;
+; interface: MPY816 macro
+;
+; History
+; initial code 16 March 84
+;===============================================================
+	maclib	smallz80
+
+	public	@MPYBB
+@MPYBB:
+	push	psw
+	push	d
+	push	b
+
+	xchg		; carry the multiplicand in DE
+	mvi	b,8	; set loop count in B
+	lxi	h,0	; clear partial product
+
+Loop:
+	dad	h	; shift product (ignore carry)
+	ral		; next multiplier bit to carry
+	jrnc	Skip	; (it's zero)
+	dad	d	; add multiplier to product
+Skip:
+	djnz	Loop
+
+	pop	b
+	pop	d
+	pop	psw
+	ret
+
+	end
+ry
+	jrnc	Skip	; (it's zero)
+	da	name	'MPYSW'
+	title	'MPYSW -- multiply signed integers'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Multiply signed words in DE and HL, yielding a longword in
+; DEHL.  The actual multiply is done in @MPYBW.  Here we just
+; adjust for the signs of the values.
+;
+; interface: MPYSW macro
+;
+; History
+; test correct registers looking for different signs 3/26/84
+; initial code 16 March 84
+;===============================================================
+	maclib	smallz80
+
+	public	@MPYSW
+	extrn	@MPYBW,@CPLBW,@CPLLW
+
+@MPYSW:
+	push	psw
+
+; If the signs of multiplier and multiplicand are positive,
+; an unsigned multiply is sufficient.
+
+	mov	a,h
+	ora	d	; or together the sign bits, and
+	jp	mult	; if both positive, get on with it
+
+; If the signs are both minus, an unsigned multiply of the
+; absolute values is needed -- -5 * -3 is +15.
+
+	mov	a,h	; at least one negative -- are both?
+	xra	d	; xor yields 1 when bits unequal
+	jm	differ	; (signs differ)
+	call	@CPLBW	; complement multiplicand in HL
+	xchg
+	call	@CPLBW	; complement multiplier in DE
+	xchg
+mult:
+	call	@MPYBW
+	pop	psw
+	ret
+
+; The signs differ: take the absolute value of the negative
+; word, multiply, and complement the result.
+
+differ:
+	mov a,h ! ora a ; is HL the negative one?
+	cm	@CPLBW	; ..if so, complement it
+	xchg
+	mov a,h ! ora a ; is DE the negative one?
+	cm	@CPLBW	; ..if so, complement that one
+	xchg
+	call	@MPYBW	; multiply the result, and
+	call	@CPLLW	; complement the resulting longword
+	pop	psw
+	ret
+
+	end
+one
+	xchg
+	call	@MPYBW	; multiply t	name	'MPYBW'
+	title	'MPYBW -- unsigned multiply of binary words'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Multiply the unsigned word in DE against the ditto in HL,
+; yielding a 32-bit product (a longword) in DEHL.  Overflow
+; is possible, tho unlikely; no check for it is made.
+;
+; interface: MPYBW macro
+;
+; History
+; 4 Sept 85 use "ralr" (rl) to shift product instead of
+;	xchg/dad h/xchg -- per L. Barker
+; initial code 16 March 84
+;===============================================================
+	maclib	smallz80
+
+; The multiplicand is moved to BC.  Then the product is built up
+; by shifting left from HL into DE, adding the multiplicand for
+; every 1-bit in the multiplier -- which is shifted out of DE
+; as product bits are shifted in.
+
+	public	@MPYBW
+@MPYBW:
+
+	push	psw
+	push	b
+	mvi	a,16	; A counts iterations 16..0
+	mov b,h ! mov c,l ; carry multiplicand in BC
+	lxi	h,0	; initialize partial product in HL
+
+Loop:
+; Shift the product least-sig. word left, its high bit going
+; to the carry flag.
+
+	dad	h
+
+; Shift that bit into the low end of the product most-sig.
+; word, and shift the high bit of the multiplier into carry.
+
+	ralr	e
+	ralr	d
+
+; if the multiplier bit was a 1, add a copy of the multiplicand
+; into the partial product.
+
+	jnc	mult0	; (it was zero)
+	dad	b	; add to product and,
+	jrnc	mult0	; if the result has 17 bits,
+	inx	d	; propogate the carry.
+mult0:
+	dcr	a	; repeat 16 times
+	jrnz	Loop
+
+	pop	b
+	pop	psw
+	ret
+
+	end
+t has 17 bits,
+	inx	d	; propogate the carry.
+mult0:
+	dcr	a	; repeat 16	name	'CMPSW'
+	title	'CMPSW -- compare signed binary words'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Defines a subroutine to compare signed binary words:
+;   When both words are positive, a Z80 16-bit subtract sets the
+; flags appropriately.
+;   When both words are negative, the "greater" is the one that
+; is "less negative": -1 (FFFFh) is "greater" than -2 (FFFEh).
+; This is still the result obtained with a 16-bit subtract.
+;   When the sign-bits differ a subtract fails to serve, as it
+; would show 32,767 (7FFFh) as being "less" than -1 (FFFFh). In
+; this case we set the proper flags by an appropriate compare
+; of constants in register A.
+;
+; interface: CMPSW macro
+;
+; History
+; initial code 15 March 84
+;===============================================================
+	maclib	smallz80
+
+	public	@CMPSW
+@CMPSW:
+	push	b	; have to save contents of A,
+	mov	b,a	; we only alter the flags
+
+	mov	a,h
+	xra	d	; compare the sign bits
+	jm	fakeit	; signs differ, fake the flags
+
+	push	h	; signs equal, do unsigned compare
+	dsbc	d	; (xra cleared the carry flag)
+	pop	h
+Exit:
+	mov	a,b
+	pop	b
+	ret
+
+; The signs differ.  Register A = 1xxx xxxx from the XRA
+; above.  If HL is positive, HL > DE and H = 0xxx xxxx.
+; If HL is negative, HL < DE and H = 1xxx xxxx.  In either
+; case, XRA H; ANI 80h; CPI 7Fh yields the correct flags.
+
+fakeit: xra	h	; is HL the positive one?
+	ani	80h	; A = 80h if so, 00 if not.
+	cpi	7fh	; set flags as for HL-DE
+	jr	Exit
+
+	end
+t: xra	h	; is HL the positive one?
+	ani	80h	; A = 80h if so, 00 if not.	name	'CPLBW'
+	title	'CPLBW -- complement binary words'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Defines a subroutine to complement binary words.
+;
+; interface: CPLBW macro
+;
+; History
+; initial code 15 March 84
+;===============================================================
+
+; complement the binary word in register HL -- without
+; disturbing any other register.
+
+	public	@CPLBW
+@CPLBW:
+	push	psw			 ; it's the old rule,
+	mov a,l ! cma ! mov l,a 	 ; you invert all
+	mov a,h ! cma ! mov h,a 	 ; the bits, then
+	inx	h			 ; add 1
+	pop	psw
+	ret
+
+	end
+,l ! cma ! mov l,a 	 ; you invert all
+	mov a,h ! cma ! mov h,a 	 ; the bits, then
+	inx	h			 ; add 1
+	name	'ADDAHL'
+	title	'ADDAHL -- add a, 2*a, to HL'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+;		ADDAHL functional module
+;
+; Contains subroutines to add A to HL and 2*A to HL.
+;
+; interface: ADDHLA and ADDHL2A macros
+;
+; History
+; initial code 15 March 84
+;===============================================================
+	maclib	smallz80
+	dseg
+saveA	db	0
+	cseg
+
+; @ADD2AH(HL,A) : add twice-A to HL by adding A to HL twice
+	public	@ADD2AH
+@ADD2AH:
+	call	@ADDAH
+
+; @ADDHLA(HL,A) : add A to HL w/o destroying A
+	public	@ADDAH
+@ADDAH:
+	sta	saveA
+	add	l
+	mov	l,a
+	lda	saveA
+	rnc
+	inr	h
+	ret
+
+	end
+: add A to HL w/o destroying A
+	public	@ADDAH
+@ADDA

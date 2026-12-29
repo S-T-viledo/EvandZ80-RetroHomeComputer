@@ -1,0 +1,1 @@
+"""Automated hardware-model tests."""

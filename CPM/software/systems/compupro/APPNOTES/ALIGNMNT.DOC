@@ -1,0 +1,65 @@
+                              MEMO
+
+
+
+TO:       Herb 
+          Mike 
+          Rebe 
+          Tim
+          Howard
+          Rob M.
+          
+          
+
+FROM:     Bob Groppo
+
+
+RE:       Floppy Drive Alignment
+
+
+DATE:     5/2/83
+
+
+
+
+Afteò  examininç severaì µ incè floppù diskó froí thå finaì  tesô 
+areá whicè haä beeî failinç É havå comå tï thå conclusioî thaô wå 
+arå  havinç problemó witè disë drivå alignmenô (oò lacë thereof)® 
+Theoreticallù theså shoulä bå caughô bù ouò tesô programó iî  thå 
+incominç  drivå tesô areá buô É havå á feelinç thaô wå neeä  somå 
+safeguardó establisheä iî ordeò tï finä theså iî test.
+
+Wå  shoulä  establisè  á grouğ oæ driveó whicè arå  aó  closå  tï 
+perfectlù  aligneä aó possible®   Theså driveó wilì bå maintaineä 
+anä  checkeä  oî  á monthlù basió (markeä witè  á  taç  recordinç 
+this)®  Thå driveó shoulä bå iî thå followinç areaó anä shoulä bå 
+boldlù markeä "TESÔ ONLY¢ sï theù dï noô geô shipped:
+
+               Qty.                 Location
+
+                1                   Drive Test
+                6                   Software Duplication
+                1                   Final Test
+                4                   Tech Department
+                2                   Engineering
+
+
+Thå  CP/Í  tesô  utilitù DU.COÍ maù bå useä tï aligî  thå  driveó 
+untiì  wå  caî  geô  somethinç  morå  convenient®   Thå  attacheä 
+documenô maù bå useä tï helğ iî thå alignmenô process.
+.paŠAlì  driveó iî thå incominç drivå tesô areá arå tï bå testeä witè 
+disketteó  formatteä  iî  onå oæ thå  "TESÔ  ONLY¢  driveó  only®  
+Disketteó aô Morro÷ shoulä bå formatteä onlù witè thå "TESÔ ONLY¢ 
+driveó  anä noô witè anù otheò drives!‚ Iæ á drivå failó thió tesô 
+DÏ NOÔ FORMAÔ THÅ DISË OÎ THÅ DRIVÅ UNDEÒ TEST®   Thå drivå undeò 
+tesô wilì likelù bå ouô oæ alignmenô iæ iô fails®  Thå drivå tesô 
+areá  shoulä alwayó havå á supplù oæ freshlù formatteä  disketteó 
+froí thå "TESÔ ONLY¢ drivå foò runninç oæ theså testó test.
+
+Hopefullù thió wilì improvå thå qualitù oæ ouò disketteó anä  ouò 
+drive products.
+
+Iô  appearó  aó thougè wå neeä á randoí samplinç oæ alì  incominç 
+driveó  tï determinå iæ theù arå withiî alignmenô  toleranceó  aó 
+well!
+

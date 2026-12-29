@@ -1,0 +1,97 @@
+**********************************************************************
+*		                                                     *
+*		FLASHKEY!! TABLE FOR DVORAK KEYBOARD                 *
+*               FLASHPRINT!! AND FLASHKEY!! ARE                      *
+*               COPYRIGHT 1984 JAMES TUCKER                          *
+*							             *
+**********************************************************************
+
+* THE FOLLOWING IS A SUGGESTED FLASHKEY!! TRANSLATION TABLE FOR A
+* DVORAK KEYBOARD. THE CHARACTER IN THE SECOND COLUMN IS REPLACED
+* WITH THE CHARACTER IN THE THIRD COLUMN WHEN YOU FINSTALL THIS
+* TABLE AND RUN FLASHPRINT!!
+
+* NOTE THIS TABLE MAY BE INCLUDED IN ANY PRINTING TABLE. ALSO, SOME
+* CHANGES WILL HAVE TO MADE FOR DIFFERENT COMPUTER KEYBOARDS.
+
+X '1  0			; not used		
+X '2 '7		
+X '3 '5		
+X '4 '3		
+X '5 '1		
+X '6 '9		
+X '7 '0		
+X '8 '2		
+X '9 '4		
+X '0 '6
+X '-  8
+
+X 'q '?		
+X 'w ',		
+X 'e '.		
+X 'r 'p		
+X 't 'y		
+X 'y 'f		
+X 'u 'g		
+X 'i 'c		
+X 'o 'r		
+X 'p 'l		
+X '\ '/		
+
+X 'a 'a		
+X 's 'o		
+X 'd 'e		
+X 'f 'u		
+X 'g 'i		
+X 'h 'd		
+X 'j 'h		
+X 'k 't		
+X 'l 'n		
+X '; 's
+
+X 'z ';		
+X 'x 'q		
+X 'c 'j		
+X 'v 'k		
+X 'b 'x		
+X 'n 'b		
+X 'm 'm		
+X ', 'w		
+X '. 'v		
+X '/ 'z		
+
+X 'Q ':		
+X 'W ',		
+X 'E '.		
+X 'R 'P		
+X 'T 'Y		
+X 'Y 'F		
+X 'U 'G		
+X 'I 'C		
+X 'O 'R		
+X 'P 'L		
+X '| '&	
+
+X 'A 'A		
+X 'S 'O		
+X 'D 'E		
+X 'F 'U		
+X 'G 'I		
+X 'H 'D		
+X 'J 'H		
+X 'K 'T		
+X 'L 'N		
+X ': 'S
+
+X 'Z ':		
+X 'X 'Q		
+X 'C 'J		
+X 'V 'K		
+X 'B 'X		
+X 'N 'B		
+X 'M 'M	
+X '< 'W		
+X '> 'V		
+X '? 'Z		
+
+* END OF TABLE

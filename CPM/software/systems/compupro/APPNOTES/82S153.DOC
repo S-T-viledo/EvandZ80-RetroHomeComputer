@@ -1,0 +1,109 @@
+                 MPZ80  Revision 3 CPU FPGA (82S153) EQUATIONS
+
+
+
+REVISION A     -    Primary revision of 7/82 code
+                    Cleaned up INTA and /BEGIN 
+                         (6/7/83)
+
+
+
+
+                 P I N    A S S I G N M E N T S
+
+
+
+1.   /MEMRQ     ( I0 )                    20.  VCC
+2.   /IORQ      ( I1 )                    19.  OUT      ( B9 )
+3.   /RDSTB     ( I2 )                    18.  INP      ( B8 )
+4.   NULLBUS    ( I3 )                    17.  INTA     ( B7 )
+5.   /REFRESH   ( I4 )                    16.  /WO      ( B6 )
+6.   /M1        ( I5 )                    15.  /BEGIN   ( B5 )
+7.   O2         ( I6 )                    14.  INST     ( B4 )
+8.   S0         ( I7 )                    13.  MEMR     ( B3 )
+9.   S1         ( BI0 )                   12.  ENINT    ( B2 )
+10.  GND                                  11.  /WM1     ( B1 )
+
+
+
+
+.paä                    E  Q  U  A  T  I  O  N  S
+
+
+
+GATE      OUTPUT              EQUATION
+
+
+ ∞†       MEM“†     Ω†   Ø /MEMR—   ™   Ø /RDST¬†   ™†   Ø  NULLBUS
+
+ 
+ 1        INST      =    / /MEMRQ   *   / /M1    *    /  NULLBUS
+
+
+
+ 2        INPUT     =    / /IORQ    *   / /RDSTB   *  /  NULLBUS   *  /M1
+
+
+ 3        OUTPUT    =    / /IORQ    *     /RDSTB   *  /  NULLBUS   *  /M1
+
+
+
+ 4        /BEGIN    =     / /MEMRQ   *   /  O2   *   /REFRESH
+ 
+ 5                     +  / /IORQ    *   /  O2   *   /REFRESH
+
+ 6        ENINT     =     /MEMRQ
+
+ 7                     +  / /RDSTB
+
+ 8                     +  /  O2
+
+ 9                     +  / /REFRESH
+
+
+10        INTA      =     / /IORQ   *   / /M1
+
+11                     +  ENINT     *   INTA   *    /  INST    *   /WO
+
+
+12        /WO       =    / /MEMRQ   *   /RDSTB   *   /  NULLBUS   *   /REFRESH
+
+13                    +  / /IORQ    *   /RDSTB   *   /  NULLBUS   *   /M1
+
+
+14        /WM1      =     / /M1      *    / /MEMRQ
+
+15                     +  / /M1      *    / /IORQ
+
+16                     +  / /MEMRQ   *   /REFRESH    *    /  S0     
+
+17                     +  / /IORQ    *    /  S1
+
+18                     +  INTA
+
+       .paä                     H  A  R  D  W  A  R  E     
+              M  O  D  I  F  I  C  A  T  I  O  N  S
+
+
+BesideÛ† thÂ† standar‰† modificationÛ† oÓ thÂ† RevisioÓ† ≤† boar‰ ç
+perforÌ thÂ followinÁ mods:
+
+     1. Lift pins 3 and  11 of 15A (82S153).
+
+     2. Lift pin 6 of 10A (74S10) and pin 4 of 1C (74LS175).
+
+     3Æ OÓ componenÙ sidÂ connecÙ lifte‰ piÓ ≥ oÊ 15¡ (82S153© tÔ ç
+        piÓ ∏ oÊ 16B.
+     
+     4Æ OÓ soldeÚ sidÂ oÊ board¨ jumpeÚ piÓ ∂ oÊ 10¡ tÔ piÓ 1µ oÊ    ç
+        15¡ (82S153).
+
+     5Æ†OÓ† soldeÚ† sidÂ oÊ boar‰ connecÙ pinÛ π an‰ 1∞† oÊ† 15¡ ç
+        together.
+
+     6Æ OÓ soldeÚ sidÂ oÊ boar‰ connecÙ piÓ ∏ oÊ 15¡ tÔ piÓ 2∞ oÊ ç
+        13B.
+
+     7Æ†OÓ componenÙ sidÂ oÊ boar‰ connecÙ lifte‰ piÓ 1± oÊ† 15¡ ç
+        tÔ pin ¥ oÊ 1C.
+

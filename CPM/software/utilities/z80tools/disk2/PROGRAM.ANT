@@ -1,0 +1,514 @@
+	name	'CMDTOK'
+	title	'CMDTOK -- handle command tail as token-strings'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Allow the CP/M command tail to be treated as an array of
+; "tokens," each of which is a string of nonblank characters.
+; Tokens are delimited by blanks, tabs and commas, which are
+; not included in the tokens.
+;
+; @CMSAV() returns A=count of tokens
+; Converts the command tail to a collection of strings with a
+; table that indexes each.  Table and strings are placed in
+; high dynamic storage.
+;
+; @CMTOK(A=token number) returns DE->string
+; Returns the address of the selected token, or of the null
+; string if there was no token of that number.
+;
+; interface: SAVETAIL and TAILTOKEN in PROGRAM.LIB
+;
+; History
+; clear entire save-area not just part 4/10/84
+; fix stack-use bug in saving tokens 4/10/84
+; make token numbers relative to one 4/10/84
+; initial code 14 March 84
+;===============================================================
+	maclib	equates
+	maclib	smallz80
+	maclib	program
+	dseg
+
+; The command tail has no more than 126 useful bytes -- it can't
+; contain more than 63 tokens which can't take more than 128
+; bytes to store as adjacent strings.  If the tail was currently
+;
+;	A:SOMETHING.DAT, B:    -G/00/
+;
+; we would build these strings:
+;
+;	/00/A:SOMETHING.DAT/00/B:/00/-G/00...
+;
+; The table would contain 0, 1, 17, 20, 0, 0...  The first null
+; is the null string we return when given a non-existent number.
+
+TableSize	equ	63	; bytes in the table
+TokenSize	equ	128	; size of token-space
+
+Table	dw	0	; will address the table
+Tokens	dw	0	; will address the tokens
+
+	cseg
+
+	public	@CMSAV
+@CMSAV:
+	push	b
+	push	d
+	push	h
+
+; The first step is to allocate a block of storage to hold the
+; table and tokens.
+
+	lxi	b,TableSize+TokenSize
+	dshigh	@B	; allocate whole area
+	shld	Table	; save ->area -- table is first part
+	push	h	; (save ptr for clearing)
+	lxi	d,TableSize
+	dad	d	; HL->string-space after table
+	shld	Tokens
+	pop	d	; recover ->whole area
+	xra	a	; fill with zeros
+	fillblok @D,@B,@A
+
+; We will walk DE along the tail-text, HL along the strings,
+; and BC along the table.
+
+	lbcd	Table
+	lxi	d,CpmTail
+
+; Here commence a new string by advancing HL, leaving the null
+; that ends the prior string.  (The first time it leaves the
+; empty string at Tokens+0.)
+
+NextString:
+	inx	h
+
+; Search for the start of the next token, skipping blanks,
+; commas, and all control chars.  When a null appears we have
+; reached the end of the command tail.
+
+FindString:
+	ldax d ! inx d	; DE->next byte after one in A
+	ora	a	; are we done?
+	jrz	TailEnd ; (yes)
+	cpi	' '+1	; space or control char (tab)?
+	jrc	FindString
+	cpi	','	; comma?
+	jrz	FindString
+
+; [A] is the first byte of a string and DE->the next.  Compute
+; the present offset and store it in the current table entry.
+
+	mov	m,a	; save 1st byte now
+	push	h	; save string-addr
+	push	b	; save table-addr
+	lbcd	Tokens
+	ora	a	; clear carry
+	dsbc	b	; L=offset of string from Tokens
+	pop	b	; recover table address
+	mov	a,l
+	stax	b	; ..make table entry
+	inx	b	; ..and advance to next
+	pop	h	; and recover string-pointer
+
+; copy the rest of the string until a delimiter appears.
+
+CopyString:
+	inx	h	; to next string-byte
+	ldax	d	; view next text-byte
+	cpi	' '+1	; is it a blank/control char?
+	jrc	NextString ; (yes, loop)
+	cpi	','	; or a comma?
+	jrz	NextString ; (uh-huh)
+	mov	m,a	; no, copy it
+	inx	d	; and step text-pointer
+	jr	CopyString
+
+; That's it. Compute the number of strings seen as the
+; difference between Table and BC.
+
+TailEnd:
+	mov d,b ! mov e,c
+	lhld	Table
+	xchg		; HL=table-pointer, DE=table-base
+	ora	a
+	dsbc	d
+	mov	a,l	; A = count of entries
+	pop	h
+	pop	d
+	pop	b
+	ret
+
+	public	@CMTOK
+@CMTOK:
+	push	h	; save one reg
+	dcr	a	; make number relative to 0
+	cpi	TableSize ; is the number reasonable?
+	jrc	NumberOK
+	lhld	Tokens	; no, so return the empty string
+	jr	NumberBad
+NumberOK:
+	mov	e,a
+	mvi	d,0	; make a 16-bit token number
+	lhld	Table
+	dad	d	; HL->Table[number]
+	mov	e,m	; DE=offset to token
+	lhld	Tokens
+	dad	d	; HL->desired token
+NumberBad:
+	xchg		; DE->desired token
+	pop	h
+	ret
+
+	end
+	; DE=offset to token
+	l	name	'DSALOC'
+	title	'Dynamic storage allocation routines'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Contains the functions to control dynamic storage allocation:
+;
+; @RAMAA(DE=low, HL=high): initializes the boundaries of the
+; free-storage area, and releases allocation lock if any.
+;
+; @RAMCK(BC=size) returns HL= available space minus "size", or
+; returns HL=zero and Carry set if "size" bytes unavailable.
+;
+; @RAMHI(BC=size) returns HL->allocation of "size" bytes
+; @RAMLO(BC=size) returns HL->allocation of "size" bytes
+; Ramhi takes space from the top of RAM, Ramlo from the bottom.
+; Both abort if less than "size" bytes are available, or if
+; allocation has been locked.
+;
+; @RAMLK() returns DE=low, HL=high: locks storage allocation
+; and returns the present boundaries of available space.  Use
+; @RAMAA to release the lock and account for space consumed.
+;
+; interface: DSLOW, DSHIGH, SPACE?, DSLOCK, DSUNLOCK macros
+;
+; History
+; initial code 13 March 84
+;===============================================================
+	maclib	equates
+	maclib	smallz80
+	maclib	program
+	entersub	; get access to @ERROR for aborts
+
+	dseg
+
+lock	db	0	; when non-zero, we are locked.
+lospace dw	0	; ->next byte to be allocated low
+hispace dw	0	; ->last byte allocated high
+
+MsgNoRoom:
+	db	AsciiCR,AsciiLF,AsciiBEL
+	db	'Storage allocation exhausted.'
+	db	AsciiCR,AsciiLF,'$'
+
+MsgLocked:
+	db	AsciiCR,AsciiLF,AsciiBEL
+	db	'Attempted allocation while storage locked.'
+	db	AsciiCR,AsciiLF,'$'
+	cseg
+
+;===============================================================
+; The free space of the transient program area is laid out so:
+;
+;		--- top of ram ---
+;		| Bdos, Bios, etc |
+;		|-----------------|
+;		| stack (1 page)  |
+;		|-----------------|
+;		| previous high   |
+;		| ..allocations   |
+;   hispace ->	|-----------------|
+;		|		  |
+;		| ..available..   |
+;		|		  |
+;   lospace ->	|-----------------|
+;		| previous low	  |
+;		| ..allocations   |
+;   @ZZPRG ---->|-----------------|
+;		| the program..   |
+;		| ..as loaded	  |
+;		-- bottom of ram --
+;
+; The public label @ZZPRG marks the end of the loaded program;
+; it is the last module in ENVIRON.IRL, so LINK puts it last.
+;
+; A high allocation (DSHIGH) moves "hispace" down, returning its
+; new value.  A low allocation (DSLOW) moves "lospace" up and
+; returns its old value.
+;
+; No space is available if, on a high allocation,
+;	   lospace > (hispace - size)
+; or, on a low allocation,
+;	   (lospace + size) > hispace
+;
+;===============================================================
+
+; RAMAA(DE=low,HL=high): called from PROLOG or DSUNLOCK macros.
+
+	public	@RAMAA
+@RAMAA:
+	shld	hispace
+	xchg
+	shld	lospace
+	xchg
+	push	h	; (save caller's HL)
+	lxi	h,Lock
+	mvi	m,0	; unlock allocation
+	pop	h
+	ret
+
+; RAMCK(BC=size) called via SPACE? macro.
+
+	public	@RAMCK
+@RAMCK:
+	push	d	; save caller's DE
+	lhld	lospace
+	xchg
+	lhld	hispace ; HL=high free, DE=low free
+	ora	a	; (clear carry before "dsbc")
+	dsbc	d	; HL=size of free space
+	pop	d	; (restore DE)
+	ora	a	; (clear carry)
+	dsbc	b	; subtract proposed allocation
+	rnc		; if room enough, return
+	lxi	h,0	; no room, return HL=0000
+	ret		; ..and carry set
+
+; @RAMHI(BC=size) called via DSHIGH macro.
+	public	@RAMHI
+@RAMHI:
+	push	psw
+	call	CheckLock	; abort if we are locked
+	push	d	; (save DE)
+	lhld	lospace ; get low-top for checking
+	xchg		; ..into DE
+	lhld	hispace
+	ora	a	; (clear carry)
+	dsbc	b	; HL-> allocated space, maybe
+	shld	hispace ; set new upper boundary, then
+	push	h	; ..save returned address and
+	ora	a
+	dsbc	d	; ..make sure that there's room
+	jrc	RamAbort
+	pop	h	; (recover HL->allocated space)
+	pop	d	; (recover caller's DE)
+	pop	psw	; (and psw)
+	ret
+
+; @RAMLO(BC=size) called via DSLOW macro
+	public	@RAMLO
+@RAMLO:
+	push	psw
+	call	CheckLock ; abort if we are locked.
+	push	d	; (save DE)
+	lhld	hispace
+	xchg		; DE contains upper limit
+	lhld	lospace ; HL->allocated space
+	push	h	; save that for returned value
+	dad	b
+	shld	lospace ; save new lower boundary
+	ora	a
+	dsbc	d	; SHOULD produce carry
+	jrnc	RamAbort; (oops)
+	pop	h	; HL->allocated space
+	pop	d	; (recover caller's DE)
+	pop	psw
+	ret
+
+; @RAMLK(): called via DSLOCK macro to gain exclusive control
+; of unallocated space.  Returns HL with present high boundary,
+; DE with the present low boundary.
+	public	@RAMLK
+@RAMLK:
+	push	psw
+	call	CheckLock	; abort if locked already
+	mvi	a,255
+	sta	Lock		; ok, set the lock
+	lhld	lospace
+	xchg			; DE has low boundary
+	lhld	hispace 	; HL has high boundary
+	pop	psw
+	ret
+
+; CheckLock aborts the program when a dynamic storage call is
+; made after we have been locked.
+
+CheckLock:
+	lda	Lock
+	ora	a	; nonzero?
+	rz		; (no, ok to proceed)
+	abort	,MsgLocked
+
+RamAbort: ; out of space, hi or lo: quit with message
+	abort	,MsgNoRoom
+
+	end
+	; (no, ok to proceed)
+	abort	,MsgLocked
+
+RamAbort: ; out of space, hi or lo: quit with message
+	abort	,MsgNoRoom	name	'RAMFIL'
+	title	'RAMFIL -- fill storage with byte'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; A subroutine to fill a block of storage with a single byte
+; value. Propogation of the byte is done with LDIR using
+; overlapping source and target (except for the case of a length
+; of 1 byte).
+;
+; Interface: PROGRAM.LIB, FILLRAM macro
+;
+; History
+; initial code 14 March 84
+;
+; Copyright (C) Reston Publishing Company 1984.  All rights
+; reserved.  See full copyright statement for permissions.
+;===============================================================
+	maclib	smallz80
+
+	public	@RAMFL
+@RAMFL:
+	push	psw
+	push	b
+	push	h
+	mov	h,a	; save byte a second while we
+	mov a,b ! ora c ; ..check for a length of zero
+	jrz	Done	; which would become 65,535
+	mov	a,h
+	stax	d	; store the first byte
+	mov h,d ! mov l,e ; HL->start of area with byte
+	inx	d	; DE->next byte after
+	dcx	b	; first byte has been installed
+	mov a,b ! ora c ; check for a length of 1
+	jrz	Done
+	ldir		; propogate for remaining length
+Done:	pop	h
+	pop	b
+	pop	psw
+	ret
+	end
+ra c ; check for a length of 1
+	jrz	Done
+	ldir		; propogate for remaining length
+Done:	pop	h
+	pop	b
+	pop		name	'BIOS'
+	title	'BIOS -- interface to CP/M Bios'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Calls a Bios function.  The function number (see BIOSCALL.LIB)
+; is passed in A, registers A and HL are returned as the
+; Bios left them.
+;
+; interface: BIOSCALL.LIB, macro BIOSCALL
+;
+; History
+; avoid call to @ADDAH in CP/M 2.2 10/15/85
+; call BDOS via @BDOS to save ix/iy 5/17/84
+; initial code 15 March 84
+;===============================================================
+	maclib	smallz80
+	maclib	equates
+
+ if CpmLevel eq 30h    ; need this in CP/M Plus
+
+	dseg
+
+; the Bios Parameter Block is presented to the Bdos with a
+; BdosBios function call.
+
+BiosPB:
+  BPBfunction	db	0	; function number
+  BPBrega	db	0	; input value of A (from L)
+  BPBregb	dw	0	; input value of BC
+  BPBregd	dw	0	; input value of DE
+  BPBregh	dw	0	; input value of HL
+
+	cseg
+
+	maclib	services
+
+ endif ; CP/M Plus
+
+	public	@BIOS
+@BIOS:
+	push	b
+	push	d
+
+ if CpmLevel eq 30h    ; do it like this in CP/M 3.0
+
+	extrn	@BDOS ; defined in PROLOG macro
+
+	sta	BPBfunction
+	sbcd	BPBregb
+	sded	BPBregd
+	mvi	c,BdosBios
+	lxi	d,BiosPB
+	call	@BDOS
+	ora	a	; set Z flag from Bios A-value
+
+ else	; this is CP/M 2.2
+	; compute target w/o changing BC, DE
+	dcr	a	; function origin-0
+	mov	h,a	; save that,
+	add	a	; make function *2
+	add	h	; make function *3
+	lxi	h,WarmStart+1
+	add	m	; form low byte of target
+	inx	h
+	mov	h,m	; H has high byte of target
+	mov	l,a	; HL probably points to target
+	jrnc	oktarg	; (yes)
+	inr	h	; no, crossed page bdy
+oktarg: push	h	; target in Bios on stack
+	lxi	h,return
+	xthl		; return addr stacked
+	pchl		; go to BIOS,
+return: 		; ..come back here
+	ora	a	; ensure Z set from A
+ endif
+
+	pop	d
+	pop	b
+	ret
+
+	end
+ked
+	pchl		; go to BIOS,
+return: 		; ..come back here
+	ora	name	'ZZPROG'
+	title	'ZZPROG -- dummy module linked at end of prog'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+;		ZZPROG dummy module
+;
+;  There has to be some way of finding out where the program
+; ends, so that the dynamic storage allocation routines can
+; tell where to start allocating.  CP/M doesn't tell us the
+; end address of the loaded .COM file and, while the DRI LINK
+; program has a gimmick to tell a PL/I module its end, we cant
+; depend on DRI's LINK being used, so we fake it.  This
+; module must be linked last in any program that uses dynamic
+; allocation.  This is accomplished by making ZZPROG the last
+; member of PROGRAM.LIB, and making PROGRAM.LIB the last part
+; of ENVIRON.IRL.  The PROLOG macro references ZZPROG, but the
+; linker doesn't find it until all other externs have been
+; processed, therefore it is loaded last.
+;===============================================================
+	dseg	; data goes last in program
+	public	@ZZPRG
+@ZZPRG: 	; the following becomes part of the program
+		; but is overlaid by any use of dynamic storage.
+ db 'Portions Copyright (C) 1985 M&T Publishing Co.'
+	end
+f the program
+		; but is overlaid by any us

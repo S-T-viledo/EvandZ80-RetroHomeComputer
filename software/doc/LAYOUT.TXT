@@ -1,0 +1,40 @@
+SOFTWARE LAYOUT AND CF MAPPING
+==============================
+
+Host tree (software/)                  CF image (root)
+-----------------------                ---------------
+software/bin/OS.BIN             ->     /OS.BIN        (boot ROM requirement)
+software/bin/SHELL.BIN          ->     /SHELL.BIN     (kernel requirement)
+software/bin/*.ZE              ->     /BIN/*.ZE
+software/src/common/           ->     /SRC/COMMON/
+software/src/kernel/           ->     /SRC/KERNEL/
+software/src/app/compiler/     ->     /SRC/APP/COMPILER/
+software/src/app/hello/        ->     /SRC/APP/HELLO/
+software/src/app/basic/        ->     /SRC/APP/BASIC/
+software/src/app/template/     ->     /SRC/APP/TEMPLATE/
+software/src/app/legacy/       ->     (NOT copied: host-only reference)
+software/lib80/                ->     /LIB80/  (OBJ/ starts empty)
+software/doc/                  ->     /DOC/
+software/sh/                   ->     /SH/
+software/script/               ->     (NOT copied: host tooling)
+software/cf_image.img          <-     built output
+
+Why absolute includes
+---------------------
+The kernel file-open path resolver does not implement "..". Therefore all
+cross-directory assembler includes use absolute CF paths such as
+  INCLUDE "/SRC/COMMON/ABI.INC"
+  INCLUDE "/SRC/APP/COMPILER/IO.INC"
+Only same-directory includes are short names. This matches the working
+CFCONTENT tree and lets sources build unchanged after being copied verbatim.
+
+FAT 8.3 rule
+------------
+Every path that enters the image must be 8.3 (name <= 8 chars, extension <= 3,
+uppercase). make_cf.py refuses to build if it finds a longer component.
+Legacy applications with long filenames stay outside the image.
+
+Decoupling
+----------
+KERNEL and APP share only /SRC/COMMON (ABI/hardware/errors/formats) and
+/LIB80. KERNEL never includes APP sources; APP never includes KERNEL sources.

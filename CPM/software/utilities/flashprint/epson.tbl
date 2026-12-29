@@ -1,0 +1,181 @@
+**********************************************************************
+*		                                                     *
+*		FLASHPRINT!! TABLE FOR EPSON PRINTER	             *           
+*		BASED ON CP-80 REQUIREMENTS                          *
+*               FLASHPRINT!! IS COPYRIGHT 1984 JAMES TUCKER          *
+*							             *
+**********************************************************************
+
+* SAMPLE FLASHKEY!! ENTRIES FOLLOW
+
+* ALWAYS INCLUDE THE ^ CHAR AND KEY IT TWICE TO REALLY GET ONE
+K '^ '^
+
+* ^F DISPLAYS CURRENT VERSION OF FLASHPRINT!! ON SCREEN
+
+K 'F	'F'L'A'S'H'.'O'V'R' 'C'O'N'F'I'G'U'R'E'D\
+	' 'F'O'R' 'E'P'S'O'N' 'C'P'-'8'0 ^M
+
+* ^ FOLLOWED BY CARRIAGE RETURN DOES 10 OF THEM 
+K ^M	13 13 13 13 13 13 13 13 13 13
+
+**********************************************************************
+
+* COMMAND TABLE ENTRIES FOLLOW. FIRST CHAR IN COLUMN 1 INDICATES
+* SIMPLE COMMAND. NEXT CHAR IS THE CHAR WHICH WILL FOLLOW @ THEN
+* FOLLOWS VALUES THAT WILL BE SENT THE PRINTER.
+
+C 'B	08h			* @B = backspace
+C 'b	08h			* @b = also backspace
+C 'C	0fh			* @C = condensed
+C 'c	12h			* @c = uncondensed
+C 'D	27 'G			* @D = double strike
+C 'd	27 'H			* @d = not double strike
+C 'E	27 'M			* @E = elite
+C 'e	27 'P			* @e = not elite
+C 'I	27 '4			* @I = italics
+C 'i	27 '5			* @i = not italics
+C 'M	27 'E			* @M = emphasized
+C 'm	27 'F			* @m = not emphasized
+C 'S	27 'S 0			* @S = superscript
+C 's	27 'T 27 'H 		* @s = not super not double
+C 'T	27 'S 1			* @T = subscript
+C 't	27 'T 27 'H		* @t = not sub not double
+C 'U	27 '- 1			* @U = underline
+C 'u	27 '- 0			* @u = not underline
+C 'W	27 'W 1			* @W = wide
+C 'w	27 'W 0			* @w = not wide
+
+C '!	27 '@			* @! = reset printer
+C '@	'@			* @@ = print @
+C '#	'#			* @# = print #
+
+C '$	27 'R	0		* @$ = american characters
+C '%	27 'R	3		* @% = english characters
+C '&	27 'R	2		* @& = german characters
+C '|	27 '6	0		* @| = italian characters
+	
+* Line spacing A/n = lines per inch
+* The digit following @ is lines per inch
+* Use zero when matching graphic chars top and bottom
+
+C '0	27 'A	7
+C '9	27 'A	8
+C '8	27 'A	9
+C '7	27 'A	10
+C '6	27 'A	12
+C '5	27 'A	14
+C '4	27 'A	18
+C '3	27 'A	24
+C '2	27 'A	36
+C '1	27 'A	72
+
+**********************************************************************
+
+* TRANSLATION TABLE CHARACTERS. ALL CHARACTERS BETWEEN @[ ]
+
+* IF CHAR IS NOT FOUND NOTHING IS PRINTED. THESE ARE JUST A FEW
+* INBUILT GRAPHIC CHARS. YOU MAY ADD OR DELETED ENTRIES.
+
+T 'A	1			* CP-80 graphic chars
+T 'B	2
+T 'C	3
+T 'D	4
+T 'E	5
+T 'F	6
+T 'G	16
+T 'H	17
+T 'I	19
+T 'J	21
+T 'K	22
+T 'L	23
+T 'M	24
+T 'N	25
+T 'O	26
+T 'P	28
+T 'Q	29
+T 'R	30
+T 'S	31
+
+* High bit chars for some printers
+
+T 'a	129
+T 'b	130
+T 'c	131
+T 'd	132
+T 'e	133
+T 'f	134
+T 'g	144
+T 'h	145
+T 'i	147
+T 'j	149
+T 'k	150
+T 'l	151
+T 'm	152
+T 'n	153
+T 'o	154
+T 'p	156
+T 'q	157
+T 'r	158
+T 's	159
+
+**********************************************************************
+
+* BIT IMAGE TABLE FOR CHARS BETWEEN @(    ) EACH IS 8 DOTS WIDE.
+
+B ' 	27 'K 8 0 000 000 000 000 000 000 000 000
+B 'a	27 'K 8 0 128 128 128 128 128 128 128 128
+B 'b	27 'K 8 0 192 192 192 192 192 192 192 192
+B 'c	27 'K 8 0 224 224 224 224 224 224 224 224
+B 'd	27 'K 8 0 240 240 240 240 240 240 240 240
+B 'e	27 'K 8 0 248 248 248 248 248 248 248 248
+B 'f	27 'K 8 0 252 252 252 252 252 252 252 252
+B 'g	27 'K 8 0 254 254 254 254 254 254 254 254
+B 'h	27 'K 8 0 255 255 255 255 255 255 255 255
+B 'i	27 'K 8 0 127 127 127 127 127 127 127 127
+B 'j	27 'K 8 0 063 063 063 063 063 063 063 063
+B 'k	27 'K 8 0 031 031 031 031 031 031 031 031
+B 'l	27 'K 8 0 015 015 015 015 015 015 015 015
+B 'm	27 'K 8 0 007 007 007 007 007 007 007 007
+B 'n	27 'K 8 0 003 003 003 003 003 003 003 003
+B 'o	27 'K 8 0 001 001 001 001 001 001 001 001
+B 'p	27 'K 8 0 255 000 000 000 000 000 000 000
+B 'q	27 'K 8 0 255 255 000 000 000 000 000 000
+B 'r	27 'K 8 0 255 255 255 000 000 000 000 000
+B 's	27 'K 8 0 255 255 255 255 000 000 000 000
+B 't	27 'K 8 0 255 255 255 255 255 000 000 000
+B 'u	27 'K 8 0 255 255 255 255 255 255 000 000
+B 'v	27 'K 8 0 255 255 255 255 255 255 255 000
+B 'w	27 'K 8 0 255 255 255 255 255 255 255 255
+B 'x	27 'K 8 0 000 255 255 255 255 255 255 255
+B 'y	27 'K 8 0 000 000 255 255 255 255 255 255
+B 'z	27 'K 8 0 000 000 000 255 255 255 255 255
+B 'A	27 'K 8 0 000 000 000 000 255 255 255 255
+B 'B	27 'K 8 0 000 000 000 000 000 255 255 255
+B 'C	27 'K 8 0 000 000 000 000 000 000 255 255
+B 'D	27 'K 8 0 000 000 000 000 000 000 000 255
+
+;  Triangles - some with rounded edges
+
+B 'E	27 'K 8 0 255 254 252 248 240 224 192 128
+B 'F	27 'K 8 0 255 254 254 252 252 248 248 192
+B 'G	27 'K 8 0 128 192 224 240 248 252 254 255
+B 'H	27 'K 8 0 192 240 248 252 252 254 254 255
+B 'I	27 'K 8 0 255 127 063 031 015 007 003 001
+B 'J	27 'K 8 0 255 127 127 063 063 031 015 003
+B 'K	27 'K 8 0 001 003 007 015 031 063 127 255
+B 'L	27 'K 8 0 003 015 031 063 063 127 127 255
+
+;  Solid arrows
+
+B '>	27 'K 8 0 127 127 062 062 028 028 008 008
+B '<	27 'K 8 0 008 008 028 028 062 062 127 127
+
+* THE FOLLOWING IS FOR DEMO PURPOSES ONLY
+
+K '?	'P'R'O'O'F' 'T'H'A'T' 'F'L'A'S'H'K'E'Y\
+	' 'F'U'N'C'T'I'O'N'S' 'C'A'N' 'B'E\
+	' 'A'N'Y'W'H'E'R'E' 'I'N' 'Y'O'U'R' 'T'A'B'L'E 13
+
+* END OF EPSON CP-80 TABLE
+

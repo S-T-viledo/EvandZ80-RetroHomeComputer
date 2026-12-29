@@ -1,0 +1,16 @@
+WordStar 4.0 (WS4.ARK) - extraction note
+=========================================
+Source: WS4.ARK (SEA ARC format, method 8/9), extracted with tmp/extract_arc.py.
+
+11 of 12 entries extracted cleanly (CRC verified):
+  VIDATT.Z80 WS.OVR WSCHANGE.COM WSCHANGE.OVR WSCHHELP.OVR WSHELP.OVR
+  WSMSGS.OVR WSPRINT.TST WSREADME.TXT WSSHORT.OVR WSU.COM
+
+WSPRINT.OVR could NOT be extracted: the compressed data in the source
+WS4.ARK (from retroarchive.org) is corrupt. The LZW stream desynchronizes
+after ~17 KB of the expected 150528 bytes (code > free_ent). All other
+entries, including larger ones, decode with correct CRC, so the defect is
+in this one entry's data, not the extractor. The truncated file was removed.
+
+Note: this archive contains overlays/support files but no WS.COM main
+executable - it appears to be a partial/update distribution.

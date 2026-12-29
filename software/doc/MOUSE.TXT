@@ -1,0 +1,66 @@
+PS/2 mouse, 7.3728 MHz
+======================
+
+Run /APP/KMTEST.ZE on the test board, or /BIN/KMTEST.ZE on a
+fresh image. This uses the kernel API only. Press keys while moving
+and clicking the mouse. KEY is ASCII in hex, KERR is the cumulative
+keyboard frame error count (high byte first). Compare it to the
+starting value. MERR reports a mouse error. ESC returns to Shell.
+
+MSDIAG.ZE is a standalone driver probe for use without the new API. R resets the mouse. Q returns to Shell.
+Output is hexadecimal FLAGS DX DY. 08 00 00 means idle, 09 left,
+0A right, 0C middle. Bits 4 and 5 are sign bits for X and Y.
+Example: 19 FE 00 is left held and two counts left. Bits 6 and 7
+indicate overflow. This uses three-byte packets, no wheel scrolling.
+
+Application API
+---------------
+Include ABI.INC. Load A with a service number and execute RST 08h.
+47 SYS_MOUSE_OPEN   Reset once, await BAT and select remote mode.
+48 SYS_MOUSE_POLL   Read one packet. B contains the raw flags.
+49 SYS_MOUSE_CLOSE  Restore keyboard-only PIO mode. Safe to repeat.
+
+The kernel skips mouse detection at boot. Open may take over a second. Call it from
+the application before polling. Close on exit. The kernel also
+closes on either application exit service. Both old destructive CF
+diagnostic slots (21, 30) now return carry via kernel_sys_unknown.
+The other existing syscall numbers are unchanged.
+
+Example:
+        ld a,SYS_MOUSE_OPEN
+        rst 8
+        jr c,failed
+        ; once per frame:
+        ld a,SYS_MOUSE_POLL
+        rst 8
+        jr c,failed
+        ; consume A, B, HL and DE before making another call
+        ld a,SYS_MOUSE_CLOSE
+        rst 8
+Accepted calls require interrupts enabled. AF BC DE HL clobbered.
+Open and poll return carry on error. On successful poll A is buttons
+(left=1 right=2 middle=4), HL signed X delta, DE signed Y delta (up
+positive). Subtract DE for a screen with Y increasing downwards.
+Check B for overflow before using the affected axis.
+
+The driver uses PA4/5 input and PA6/7 open collector output. It sends
+FF (reset), F0 (remote mode), then EB for each sample. CH3 is unused.
+It masks interrupts and inhibits keyboard clock during synchronous
+transfers. Allow at least 5 ms between polls for keyboard service.
+Tick jitter and dropped keyboard frames are possible. Avoid polling
+during serial transfers. Reset with SYS_MOUSE_OPEN after a protocol error.
+Close restores the keyboard PIO mask and leaves the mouse in remote mode.
+
+ERR fields are code, last command, last valid byte and PA5/4 after
+release (30 idle). 01 no request clock, 02 stalled clock, 03 missing
+wire ACK, 04 response timeout, 05 framing, 06 parity, 07 keyboard busy, 08 unexpected
+response or packet header. Check PA5 clock and PA4 data at U22.
+
+Host build and simulation from repository root
+---------------------------------------------
+python software/script/build_kernel_host.py  (bundled Windows z88dk)
+python software/script/build_mouse.py KMTEST
+python software/script/build_mouse.py
+python software/script/test_mouse.py
+Python packages: pyz80 1.3.0 and z80 1.2.0.
+

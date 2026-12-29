@@ -1,0 +1,5 @@
+SW! ACT86 GBCBIOS.A86 O=4020H H=LDBIOS.H86 $1 $2
+PIP LOADER.h86=LDCPM.h86,LDBDOS.h86,LDBIOS.h86
+Gencmd LOADER 8080 code[A400]
+; copysys LOADER.cmd
+

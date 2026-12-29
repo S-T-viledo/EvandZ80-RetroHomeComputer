@@ -1,0 +1,63 @@
+Name     GAL_IO;
+PartNo   ATF22V10C-U19;
+Date     2026-08-11;
+Revision 03;
+Designer Evander;
+Company  Personal;
+Assembly Z80 mainboard;
+Location U19;
+Device   g22v10;
+
+/* ATF22V10C-10SU, SOIC-24.  Pin assignment is fixed by the schematic. */
+/* Inputs */
+PIN 1  = A7;
+PIN 2  = A6;
+PIN 3  = A5;
+PIN 4  = A4;
+PIN 5  = A3;
+PIN 6  = A2;
+PIN 7  = A1;
+PIN 8  = A0;
+PIN 9  = M1_N;
+PIN 10 = WR_N;
+PIN 11 = RD_N;
+PIN 13 = IORQ_N;
+
+/* Outputs */
+PIN 14 = SIO_CE_N;
+PIN 15 = PIO_CE_N;
+PIN 16 = CTC_CE_N;
+PIN 17 = CF_CS0_N;
+PIN 18 = CF_CS1_N;
+PIN 19 = EXT_CS_N;
+PIN 20 = RAM_BANK;    /* RAM A16: fixed low, only lower 64 KiB is used */
+PIN 21 = IOWR_N;
+PIN 22 = IORD_N;
+
+/* A Z80 interrupt acknowledge has IORQ_N=0 and M1_N=0. */
+IO_CYCLE = !IORQ_N & M1_N;
+
+/* Full A0-A7 decode; A1/A0 (or A2..A0 for CF) select device registers. */
+SIO_SEL     = !A7 & !A6 & !A5 & !A4 & !A3 & !A2; /* 00h-03h */
+PIO_SEL     = !A7 & !A6 & !A5 & !A4 & !A3 &  A2; /* 04h-07h */
+CTC_SEL     = !A7 & !A6 & !A5 & !A4 &  A3 & !A2; /* 08h-0Bh */
+CF_CS0_SEL  = !A7 & !A6 & !A5 &  A4 & !A3;       /* 10h-17h */
+CF_CS1_SEL  = !A7 & !A6 & !A5 &  A4 &  A3;       /* 18h-1Fh */
+EXT_SEL     = !A7 &  A6;                          /* 40h-7Fh */
+
+/* All normal peripheral chip-selects include I/O-cycle qualification. */
+SIO_CE_N     = !(IO_CYCLE & SIO_SEL);
+PIO_CE_N     = !(IO_CYCLE & PIO_SEL);
+CTC_CE_N     = !(IO_CYCLE & CTC_SEL);
+CF_CS0_N     = !(IO_CYCLE & CF_CS0_SEL);
+CF_CS1_N     = !(IO_CYCLE & CF_CS1_SEL);
+EXT_CS_N     = !(IO_CYCLE & EXT_SEL);
+
+/* U29 is a 128 KiB RAM, but this PCB revision has no safe bank-state
+ * register path into U31.  Keep A16 low to expose the lower 64 KiB only.
+ */
+RAM_BANK = 'b'0;
+
+/* Normal I/O strobes only: never assert during interrupt acknowledge. */
+IOWR_N = IORQ_N # WR_N # !M1_N;
+IORD_N = IORQ_N # RD_N # !M1_N;

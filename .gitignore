@@ -1,0 +1,77 @@
+# ============================================================
+# 8-bits 项目仓库忽略规则
+# 原则：只纳入源码与文本；第三方工具链、厂商包、构建产物、大二进制忽略
+# ============================================================
+
+# ---- 第三方工具链 / 厂商包（体积大、可外部获取） ----
+/z88dk/
+/W5100S/W5100S_HAL_Examples-master/
+
+# ---- 构建输出 / 中间产物目录 ----
+/Gerber/
+/Tang-nano-20k(FPGA gpu)/impl/
+/Tang-nano-20k(FPGA gpu)/tmp/
+/Tang-nano-20k(FPGA gpu)/sim/_leakexp/
+/Tang-nano-20k(FPGA gpu)/sim/_stage15run/
+/STM32/MDK-ARM/Objects/
+/STM32/MDK-ARM/Listings/
+/z80-os/tmp/
+/z80-os/tests/_mario_cap/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- FPGA / MCU 构建产物 ----
+*.fs
+*.bin
+*.binx
+*.img
+*.vvp
+*.vcd
+*.vg
+*.o
+*.obj
+*.d
+*.dep
+*.axf
+*.crf
+*.lnp
+*.map
+*.lis
+*.lst
+*.log
+*.bak
+*.tmp
+*.swp
+*.uvguix.*
+
+# ---- 十六进制载入文件（构建产物）；仅保留字体源数据 ----
+*.hex
+!font8x16_terminus_bold.hex
+!font8x16_terminus_normal.hex
+
+# ---- 大二进制 / 资料文件（按需另行归档） ----
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.mp4
+*.mov
+*.avi
+*.dwg
+*.zip
+*.7z
+*.rar
+
+# ---- 操作系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+!software/src/app/basic/BASIC.LST
+!software/src/app/demo/AVTEST.LST
+
+/tmp/

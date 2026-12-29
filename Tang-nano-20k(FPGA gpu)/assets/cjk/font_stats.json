@@ -1,0 +1,14 @@
+{
+  "defined_cells": 7445,
+  "hanzi": 6763,
+  "missing_glyphs": 0,
+  "blob_bytes": 282752,
+  "source": "unifont:unifont.hex",
+  "grid": "94x94",
+  "glyph_bytes": 32,
+  "row_endian": "big, bit15=leftmost",
+  "subset_hanzi": 64,
+  "subset_bytes": 47168,
+  "crc32": "841dee83",
+  "sha256": "cdc79eb8232598e472b5de565486d3bf216eb344298d5e85446106ada70e8a5c"
+}

@@ -1,0 +1,277 @@
+	name	'TOUPPR'
+	title	'TOUPPR -- convert a byte to uppercase'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Converts the byte in A to uppercase, if and only if it is
+; presently a lowercase letter.
+;
+; interface:	TESTS.LIB, TOUPPER macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+
+	public	@TOUPR
+@TOUPR:
+	cpi	'z'+1
+	rnc		; greater than z
+	cpi	'a'
+	rc		; less than a
+	ani	255-('a'-'A')
+	ret
+	end
+
+
+	public	@TOUPR
+@TOUPR:
+	cpi	'z'+1
+	rnc		; greater than z
+	cpi	'a'
+		name	'TEST01'
+	title	'TEST01 -- alpha/digit class-tests'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Contains the character class-test subroutines for alpha-
+; betics and digits.
+;
+; interface: TESTS.LIB, various macros
+;
+; History
+; initial code 15 March 84
+;===============================================================
+	maclib	equates
+	maclib	smallz80
+
+; CheckRange performs a nondestructive test of the byte in A
+; versus a range of values indicated by BC.  The value of B
+; is the lowest byte of the desired range.  The value of C
+; is ONE MORE THAN the highest byte of the range.
+
+CheckRange:
+	cmp	b	; is it less than [B]?
+	rc		; (yes, out of range)
+	cmp	c	; no..is it less than [C]?
+	jrc	inrange ; yes, it is in-range
+	cmp	b	; no, A>=C, force Z false
+	ret
+inrange: cmp	a	; in-range, force Z true
+	ret
+
+; the printable-character test is a range-check
+
+	public	@CKGRP
+@CKGRP:
+	push	b
+	lxi	b,('!' shl 8)+AsciiDEL
+	call	CheckRange
+	pop	b
+	ret
+
+; for the alphanumeric test, we first call the alphabetic
+; test and, if it fails, we FALL INTO the numeric test.
+
+	public	@CKALN
+@CKALN:
+	call	@CKALF
+	rz
+
+; the digit test is done as a range-check
+
+	public	@CKDIG
+@CKDIG:
+	push	b
+	lxi	b,('0' shl 8) + ('9'+1)
+	call	CheckRange
+	pop	b
+	ret
+
+; for the alphabetic test, we first call the uppercase
+; test and, if it fails, FALL INTO the lowercase test.
+
+	public	@CKALF
+@CKALF:
+	call	@CKUPR
+	rz
+
+; the upper and lowercase tests are done as range-checks
+
+	public	@CKLWR
+@CKLWR:
+	push	b
+	lxi	b,('a' shl 8) + ('z'+1)
+	call	CheckRange
+	pop	b
+	ret
+
+	public	@CKUPR
+@CKUPR:
+	push	b
+	lxi	b,('A' shl 8) + ('Z'+1)
+	call	CheckRange
+	pop	b
+	ret
+
+	end
+Range
+	pop	b
+	ret
+
+	public	@CKUPR
+@CKUPR:
+	push	b
+	lxi	b,('A' shl 8) + ('Z'+1)
+	call	CheckRange
+	pop	b
+		name	'TEST02'
+	title	'TEST02 -- delimiter class-tests'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Contains the character class-tests related to delimiters
+; and whitespace.
+;
+; interface: TEST.LIB: CONTROL?, WHITE?, DELIM?, FDELIM? macros
+;
+; History
+; initial code 15 March 84
+;===============================================================
+	maclib equates
+	maclib smallz80
+
+; In C and Pascal, a line-end character qualifies as "white
+; space."  At the assembly level it is generally better to call
+; a line-end a delimiter and a control character, limiting
+; whitespace to only the blank and the tab.
+
+	public	@CKWHT
+@CKWHT:
+	cpi	AsciiBlank
+	rz
+	cpi	AsciiTAB
+	ret
+
+; The filespec delimiters are the regular delimiters (below),
+; PLUS the nonspaces that delimit a filespec to CP/M (the
+; equals sign and the square and angle brackets) PLUS two
+; special delimiters that appear only within filespecs: the
+; dot and semicolon.  We do NOT report the COLON as a delim
+; because doing so bars device names like CON: from filespecs.
+;
+; Plus the DEL and any byte greater, which not being ASCII
+; can't be part of a filespec...
+;
+; Since all of these are higher in value than the regular
+; delimiters, we test them in order and follow each test
+; with "rnc" -- if there is no carry, then either we have
+; a match or, if we don't, we can never get a match in the
+; following tests.
+
+	public	@CKFLM
+@CKFLM:
+	cpi	AsciiDEL
+	rnc
+	cpi	'['
+	rnc
+	cpi	']'
+	rnc
+	cpi	'>'
+	rnc
+	cpi	'='
+	rnc
+	cpi	'<'
+	rnc
+	cpi	';'
+	rnc
+	cpi	'.'
+	rnc
+
+; for the delimiter test, we look first for a comma.  If we
+; don't have one, we try for a blank and, if that fails, we
+; FALL INTO the test for control characters -- which are
+; delimiters and include the TAB).
+
+	public	@CKDLM
+@CKDLM:
+	cpi	','
+	rz
+	cpi	AsciiBlank
+	rz
+
+; By the ASCII standard, control characters are those between
+; 00h and 1Fh -- those less than a space code -- plus the DEL
+; character, 7Fh.
+
+	public	@CKCTL
+@CKCTL:
+	cpi	AsciiBlank
+	jrc	iscontrol
+	cpi	AsciiDEL
+	ret
+iscontrol:
+	cmp	a	; force Z true for values below 20h
+	ret
+
+	end
+:
+	cpi	AsciiBlank
+	jrc	iscontrol
+	cpi	AsciiDEL
+	ret
+	name	'TEST03'
+	title	'TEST03 -- test for hex digit'
+;===============================================================
+; Copyright (C) 1985 M&T Publishing Co. all rights reserved
+;
+; Like the other class-tests, test the byte in A: is it a hex
+; digit? Allows both upper and lowercase digits A-F and a-f.
+; However, if the value is in a-f, it is converted to uppercase
+; before returning.  This change (all other character tests are
+; nondestructive) simplifies code for hex conversion.
+;
+; interface:	TESTS.LIB, ?HDIGIT macro
+;
+; History
+; initial code 19 March 84
+;===============================================================
+	maclib	smallz80
+
+	public	@CKHEX
+@CKHEX:
+	cpi	'f'+1
+	jrc	trylowera	; (less than or equal to "f")
+
+; value is greater than "f", force Z false and exit
+
+Fail:	cpi	'f'
+	ret
+
+trylowera:
+	cpi	'a'
+	jrc	tryupper	; (less than "a")
+
+; value is in a..f, make it uppercase and return Z true
+
+	ani	255-('a'-'A')
+	jr	Succeed
+
+; value is less than "a", try for A-F
+tryupper:
+	cpi	'F'+1
+	jrnc	Fail		; (greater than "F")
+	cpi	'A'
+	jrnc	Succeed 	; (between A and F)
+
+; value less than "A", try digits
+
+	cpi	'9'+1
+	jrnc	Fail
+	cpi	'0'
+	jrc	Fail
+Succeed:
+	cmp	a		; force Z true
+	ret
+
+	end
+alue less than "A", try di

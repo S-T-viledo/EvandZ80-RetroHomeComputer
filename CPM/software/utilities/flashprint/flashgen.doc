@@ -1,0 +1,179 @@
+DOCUMENTATIOÎ FOÒ FLASHGEÎ E³ 	              
+
+COPYRIGHT
+
+FLASHPRINT!¡ ió á trademarë oæ JAMEÓ TUCKER® CP/Í ió  á  registereä  
+trademarë oæ Digitaì Research® Wordstaò ió á trademarë oæ Micropro.
+
+INTRODUCTION
+
+FLASHPRINT!¡   allowó   Wordstaò  tï  prinô characteró  whicè   yoõ  
+havå   designeä  simplù bù keyinç somethinç elså -- eveî  á  singlå  
+character®  Thió makeó FLASHPRINT!¡  greaô valuå foò thoså whï neeä  
+tï   prinô   theiò  owî  scientifiã  symbols¬    foò  example¬   oò  
+characteró  iî  anotheò languagå froí á Wordstaò document.
+
+Printinç  characteró whicè yoõ havå designeä ió aó easù aó   keyinç  
+@Ø   wherå  Ø  ió  thå  FLASHPRINT!¡   commanä  yoõ  havå  assigneä  
+tï   thå   character®   Oò  yoõ maù assigî youò  characteò  tï  thå 
+translatioî  tablå   anä  simplù keù X®   Then¬   wheneveò  Ø  (anù 
+characteò yoõ like© ió founä  Wordstaò wilì noô prinô Ø buô insteaä 
+wilì prinô YOUÒ character.
+
+Buô  wå  founä  designinç characteró anä  workinç  ouô  thå  codinç  
+requireä  bù  thå  printeò tï bå á frustrating¬  time-consuminç anä  
+boring®   Wå  begaî  witè  á  piecå  oæ  grapè  paper¬   filleä  iî  
+thå   dots¬   theî  laboriouslù  addeä uğ thå dotó tï calculatå thå 
+magiã numbeò  requireä  foò eacè ro÷ oæ dotó tï forí thå biô  imagå 
+characteò oî ouò printers.
+
+Wå entereä thió intï ouò .TBÌ file®   Useä FINSTALL®   Booteä FLASÈ 
+theî  printeä  thå character®  Ofteî thå characteò diä noô prinô aó  
+wå  haä  imagineä  anä sï wå starteä again®   Á loô oæ testinç  waó 
+needeä beforå  wå achieveä thå correcô coding.
+
+So¬   tï  makå thå joâ mucè easier¬   wå wrotå FLASHGEN!¡  anä madå  
+ouò   computeò  worë  ouô  alì thoså  magiã  numbers®  Wå  cuô  thå 
+developmenô  timå  foò á singlå characteò dowî froí 3°  minuteó  tï 
+abouô fivå minutes.
+
+FLASHGEN!¡  allowó yoõ tï dra÷ thå characteò oî thå screeî anä dumğ 
+thå   requireä codå tï youò printer®  Thió codå caî theî bå entereä 
+intï youò  printeò sourcå file.
+
+Iî  thió documenô wå musô assumå yoõ arå familiaò witè FLASHPRINT!¡ 
+and how to customize it.
+
+BIÔ IMAGÅ MODÅ OÎ YOUÒ PRINTER
+
+Wå   supposå  mosô  FLASHPRINT!¡   useró  havå  haä  littlå  oò  nï  
+experiencå   usinç   thå   printer'ó biô imagå  mode®   Afteò  all¬  
+untiì  no÷ yoõ  mosô  likelù  coulä onlù senä thå requireä codå  tï 
+thå printeò viá  á  BASIÃ  program¬   noô  Wordstar®   Sï herå ió á 
+littlå  backgrounä oî whaô  youò  printeò maù requirå tï prinô  biô 
+imagå characters.
+ŠBiô  imagå modå ió á sequencå oæ codinç whciè telló thå printeò  tï  
+noô   prinô  characteró buô firå certaiî pinó oî thå printinç  heaä 
+accordinç  tï thå codå tï bå sent®  Youò normaì characteró arå madå 
+oæ  dots®   Iî  biô imagå modå yoõ telì youò printerº  "Don'ô prinô 
+characteró -- prinô  thå followinç dots."
+
+Wå  havå testeä FLASHGEN!¡   oî twï printers®   Á CItoè anä  Epson®  
+Youò  printeò ió mosô likelù compatiblå witè onå oæ these.
+
+Youò   manuaì wilì describå thå codinç requireä tï begiî printinç á 
+biô  imagå character®   Thå requireä codå maù bå ESC+Ó (ouò  CItoh© 
+oò  ESC+Ë  (ouò  Epson)®
+
+Bù   sendinç  theså  twï byteó  yoõ havå tolä thå printeò yoõ  wanô  
+tï   prinô  á biô imagå character®   Yoõ musô no÷ telì iô ho÷  manù  
+rowó  oæ  dotó  forí thå characteò yoõ arå abouô tï send®  Iî otheò  
+words¬   thå  widtè oæ thå character® (Alì characteró wilì bå eighô 
+dotó froí toğ tï  bottom).
+
+Ouò   CItoè  requireó  fouò ASCIÉ digits®   Notå  theså  arå  ASCIÉ  
+keyboarä  characteró  ± ² ³ ´ anä sï on®  Yoõ MUSÔ havå fouò digitó  
+sï  leadinç  zeroó  arå  required®  Foò examplå thå tablå entrù foò 
+á  characteò  2´  rowó  widå ió '0'0'2'´ -- notå thå leadinç  zeroó 
+anä  notå eacè  numbeò  ió  á  characteò anä ió thereforå  precedeä 
+bù á singlå  quote.
+
+Ouò  Epsoî ió different®   Iô requireó twï valueó (noô characters)®  
+Tï  geô theså dividå thå numbeò oæ rowó oæ dotó bù 256®  Thå  firsô 
+valuå  ió  thå remainder®   Thå seconä valuå ió thå resulô ignorinç 
+thå  remainder®   Foò examplå á characteò 30° dotó widå yieldó  thå 
+followinç twï  valueó  4´ (thå remainder© anä ± (thå wholå number)®  
+Yoõ  enteò thió intï youò  tablå  aó simplù 4´  1®   Normallù  youò 
+characteò  wilì bå lesó thaî  25¶  dotó  widå anä iî thió caså  thå 
+firsô valuå wilì bå simplù thå  numbeò  oæ rowó anä thå seconä wilì 
+bå zero.
+
+Herå   arå   twï   entrieó  foò aî 8-ro÷ widå  characteò   iî   thå  
+simplå  commanä tablå usinç thå Ø characteò tï prinô thå  bit-imagå 
+character.
+
+Ã §X	27 'S '0'0'0'¸  î î î î î î î î  ª 8-doô wide CItoè chaò
+Ã §X  	27 'K  ¸ ° 	î î î î î î î î  ª 8-doô wide Epsoî char
+
+Wherå  nnnî  arå valueó thå printeò requireó foò eacè ro÷ oæ  dots®  
+Welì  ho÷ dï yoõ determinå thå valueó foò n¿ Yoõ uså FLASHGEN!!
+
+FLASHGEÎ ió writteî iî Microsofô  BASIC-80¬ alsï knowî aó MBASIC.
+
+Iæ   yoõ   havå  BASIC-8°  yoõ  maù  loaä  anä  ruî   FLASHGEN.BAS®   
+Buô   FLASHGEN.COÍ   ió  exactlù  thå samå  prograí  anä  wilì  ruî 
+directlù  undeò  CP/M®  Wå supplù thió aó wå expecô mosô useró wilì 
+NOÔ havå MBASIC.
+
+Botè  arå  identicaì  iî operation®  Theù  allo÷ yoõ  tï  desigî  á 
+characteò   oî   youò screeî anä prinô thå biô imagå  characteò  oî Šeitheò  á  CItoè oò  Epsoî   printer®   Normally¬   yoõ   wilì  ruî 
+FLASHGEN.COÍ bù  bootinç  iô  directlù froí CP/M.
+
+Afteò  loading¬   FLASHGEÎ askó iæ yoõ wanô brieæ instructionó theî 
+askó  yoõ  foò  youò typå oæ printer®   Theî iô askó foò thå  widtè  
+oæ   thå   character®  Alì characteró arå eighô dotó higè  anä  thå 
+maximuí widtè ió  6´  dots®   Enteò thå widtè anä presó return®  Iæ 
+nï widtè ió specifieä  (yoõ  jusô  presó RETURN© thå widtè wilì  bå 
+eighô dots®   Thió  ió  thå  normaì widtè oæ PICÁ characteró oî ouò 
+printers.
+
+Á  griä  oæ dotó ió theî displayed®   Yoõ maù theî movå thå  cursoò 
+arounä   thå  griä usinç thå noramì CP/Í  arro÷  keys®   (WARNING!¡  
+THÅ  WORDSTAÒ  CURSOÒ KEYÓ DÏ NOÔ WORK® YOÕ MUSÔ USÅ CP/M)® 
+
+Initiallù  thå griä ió blank¬   indicateä bù fulì points®  Yoõ  maù 
+creatå  á  printinç  doô iî anù positioî oî thå griä bù keyinç aî Ø 
+oò  ø  anä  eraså á printinç dotó bù keyinç á doô oò space.
+
+Yoõ maù abandoî thå characteò aô anù timå bù pressinç Á (abandon).
+Wheî   thå  characteò  haó beeî completeä yoõ maù dumğ  iô  tï  thå  
+printeò  bù pressinç Ä (dump).
+
+Thå   screeî   patterî oæ dotó anä Xó wilì bå  printed®   Theî  thå  
+actuaì   characteò   yoõ  designeä wilì bå  printed®   Finallù  thå  
+printer'ó   biô  imagå escapå sequencå wilì bå printeä followeä  bù 
+thå valueó needeä tï  prinô thå character.
+
+Looë  aô thå character®   Iæ it'ó noô exactlù whaô yoõ haä iî  minä 
+presó  Ã  (foò  continue© anä yoõ maù keeğ movinç thå cursoò arounä 
+thå  griä  anä makå changes®  Elså presó anù otheò keù tï quiô thió 
+characteò anä  begiî designinç á ne÷ one.
+
+Remember¬   FLASHGEN!¡   printó thå followingº  (1© Aî imagå oæ thå 
+dotó   anä  crosseó  thaô  werå oî thå screeî wheî yoõ  dumpeä  it®  
+(2©   Thå  characteò itselæ (foò proofinç purposes®   Iæ yoõ  don'ô 
+likå  iô  presó Ã  tï continuå anä makå changes)®  (3© Alì  oæ  thå 
+codinç  requireä  tï  prinô   thå  characteò  oî  thå  printeò  yoõ 
+specifieä (Epsoî oò CItoh).
+
+Iæ   thå  CHARACTEÒ doeó noô prinô properlù  witè   FLASHGEN!¡   iî  
+eitheò   Epsoî oò CItoè mode¬   well¬   youò printeò requireó  somå 
+uniquå  coding®   Sï  faò  printeró  wå havå testeä worë iî onå  oæ 
+theså  twï   modeó   buô  therå ió probablù somå  uniquå  oneó  ouô 
+there.
+
+MORÅ ABOUÔ FILES
+
+FLASHGEN.BAÓ   ió  "saved¢ aó aî ASCIÉ filå sï yoõ maù   prinô   iô  
+froí   Wordstaò  anä modifù iô foò otheò BASICs®  Thå codå  ió  noô 
+optimizeä foò  speeä  oò space®   Wå sa÷ nï poinô iî this®   Iô is¬  
+however¬   wå hope¬   fairlù  cleaò  anä generaì purpose®   Wå havå 
+trieä   tï  avoiä  speciaì  machine-dependenô  stringó tï  positioî 
+thå cursoò anä sï on®   However¬   PRINÔ CHR$(26© maù noô cleaò thå 
+screeî oî youò computer.Š
+FLASHGEN.COÍ   ió   thå   IDENTICAÌ sourcå   codå   compileä   witè  
+BASCOM®   Experienceä  BASIÃ programmeró wilì finä thió requireó  á 
+fe÷ quirkó  iî  thå sourcå code.
+
+Examinatioî   oæ thå codå wilì sho÷ thå differencå betweeî   C.Itoè  
+anä  Epson® Besideó differenô  biô imagå modå commandó thå printeró 
+"count¢   thå  doô valueó iî differenô directions®   Oî thå  C.Itoè 
+thå  toğ doô iî  eacè ro÷ ió thå leasô significanô bit®   Oî  Epsoî 
+thå bottoí doô ió thå  LSB® 
+
+FLASHPRINT!¡  ió  unique®  Iô  allowó  yoõ tï prinô  anythinç  froí  
+á   Wordstaò  filå  includinç characteró whicè yoõ  havå  designed® 
+FLASHGEN!¡  makeó designinç thå characteró easier.
+
+ENÄ OÆ DOCUMENT
+   

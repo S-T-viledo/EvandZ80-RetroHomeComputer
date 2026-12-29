@@ -1,0 +1,54 @@
+ECN #:        1                          DATE:  10/14/82
+
+PRODUCT:    64K RAM BOARD               REV:      1
+
+PART #:   MM65K16S                      PAGE:  1  of 1
+
+
+
+
+
+MODIFICATIONS:     Thió   modificatioî   ió  tï  elimnatå   thå 
+                     possibilitù  oæ spuriouó noiså oî thå  writå 
+                     linå froí corruptinç memorù  contents®   Thå 
+                     changå  ió tï thå FPLÁ (82S10° locateä  6C)®  
+                     Thå  Fµ outpuô (/WRITE© waó generateä bù thå 
+                     S-10° signaì /PWR®   Afteò thió change¬  thå 
+                     /WRITÅ outpuô wilì bå thå "AND¢ oæ /PWÒ  anä 
+                     /SWO.
+
+
+PROCEEDURES:       Removå I.C® aô boarä locatioî 6Ã anä replacå 
+                     witè parô labeleä MM65KÓ Reö ³ beinç carefuì 
+                     tï observå positioî oæ piî ± anä noô tï benä 
+                     pins.      
+
+
+
+
+EFFECTIVITY:       Thió  modificatioî  shoulä  bå madå  tï  alì 
+                     boardó  currentlù iî  production®   Customeò 
+                     servicå  shoulä  supplù theså partó  tï  MOÓ 
+                     useró whï arå experiencinç systeí  failures®  
+                     Thå  failureó arå exhibiteä aó misseä systeí 
+                     calló oò thå operatinç systeí "hanging¢  buô 
+                     servicing keyboard I/O.
+                     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+AUTHORIZATION:                               DATE:                     

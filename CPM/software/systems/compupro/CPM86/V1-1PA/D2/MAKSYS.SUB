@@ -1,0 +1,8 @@
+
+; Make CPM.SYS system file for Big16
+;	64k at 0,
+ACT86 b:GBCBIOS.a86 o=40h h=CBIOS.h86 
+PIP CPMX.h86=b:CPM.h86,b:CBIOS.h86
+B:Gencmd CPMX 8080 code[A41]
+; PIP b:CPM.sys=CPMX.cmd
+

@@ -1,0 +1,38 @@
+Name     GAL_MEM;
+PartNo   ATF22V10C-U18;
+Date     2026-09-20;
+Revision 04;
+Designer Evander;
+Company  Personal;
+Assembly Z80 mainboard;
+Location U18;
+Device   g22v10;
+
+ORDER:
+  CLK, %2, A7, A6, A14, A15, M1_N, RESET_N, MREQ_N, IORQ_N, WR_N, RD_N, D0, %4,
+  ROM_CE_N, RAM_CE_N, NOT_WR, DATA_OE_N, ROM_DISABLED;
+
+VECTORS:
+$msg "Reset clears ROM_DISABLED; no memory chip selected";
+ 0  X X X X 1 0 1 1 1 1 X    H H H L L
+$msg "0000h memory read: ROM only";
+ 0  X X 0 0 1 1 0 1 1 0 X    L H L L L
+$msg "3FFFh memory write: ROM only, CPU-to-system data direction";
+ 0  X X 0 0 1 1 0 1 0 1 X    L H H L L
+$msg "4000h memory read: RAM only";
+ 0  X X 1 0 1 1 0 1 1 0 X    H L L L L
+$msg "FFFFh memory read: RAM only";
+ 0  X X 1 1 1 1 0 1 1 0 X    H L L L L
+$msg "Non-memory I/O read: neither ROM nor RAM selected";
+ 0  X X 0 0 1 1 1 0 1 0 X    H H L L L
+$msg "IM2 acknowledge enables 245 but cannot set ROM_DISABLED";
+ 0  1 1 X X 0 1 1 0 1 1 1    H H L L L
+$msg "Normal C0h-FFh I/O write with D0=1 sets ROM_DISABLED on CLK";
+ C  1 1 X X 1 1 1 0 0 1 1    H H H L H
+$msg "After disable, 0000h memory read: RAM only";
+ 0  X X 0 0 1 1 0 1 1 0 X    H L L L H
+$msg "After disable, FFFFh memory read: RAM only";
+ 0  X X 1 1 1 1 0 1 1 0 X    H L L L H
+$msg "Reset restores ROM mapping";
+ 0  X X X X 1 0 1 1 1 1 X    H H H L L
+ 0  X X 0 0 1 1 0 1 1 0 X    L H L L L

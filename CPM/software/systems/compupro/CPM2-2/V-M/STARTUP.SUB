@@ -1,0 +1,5 @@
+; Format memory drive if needed
+MFORM M!
+; Call in extended I/O system
+HMX2IO
+

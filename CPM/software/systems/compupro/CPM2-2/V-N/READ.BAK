@@ -1,0 +1,29 @@
+
+						November 3, 1983
+
+Dear Customer,
+
+Youò  CompuPrï  CP/Í 2.² includeó somå alreadù  assembleä  systeí 
+fileó  foò  á  fe÷ differenô systeí configurations®  Alì  oæ  thå 
+systeí  fileó arå oæ thå forí "CPM*.COM"¬  wherå  thå  characteró 
+denoteä  bù  thå staò denotå thå  particulaò  configuration®  Thå 
+filå  "CPMSYS.COM"¬  ió  á  floppù  onlù systeí  designeä  foò  á 
+CompuPrï systeí witè á CPÕ 8085/8¸ anä 3mó steğ ratå Qumå  floppù 
+disë  drives®   "CPMPLAIN¢ wilì ruî oî aî 808° typå processoò anä 
+useó  aî  8mó  steğ foò thå  floppù  disë  drives®   Fileì  nameä 
+"CPM2??.COM"¬  wherå thå "?"ó arå 10,2° oò 40¬  arå foò thå DISK² 
+harä  disë controller®   "CPM3Q540.COM¢ ió foò thå CompuPrï DISK³ 
+anä 4° mbytå Qantuí harä disë system®   Chooså thå  configuratioî 
+foò  youò  systeí anä "sysgen¢ iô oî tï á copù oæ thå  masteò  aó 
+follows:
+
+   A>SYSGEN CPMSYS.COM
+
+ Use your copy for the destination.
+
+NOTEº  Iæ yoõ havå á DISË ² harä disë controlleò anä youò disë aó 
+anù  harä  errors¬  yoõ shoulä bå carefuì wheî switchinç  betweeî 
+CP/Í 80¬  CP/Í 8¶ anä MP/Í 8-1¶ becauså thå sectoò relocatioî  ió 
+done a little bit differently.
+
+

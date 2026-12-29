@@ -1,0 +1,54 @@
+                              MEMO
+
+
+TO:       Howard 
+          Len
+
+FROM:     Bob Groppo
+
+
+RE:       Hard disk check program
+
+
+DATE:     4/20/83
+
+
+
+
+Thå  CHECK.COÍ prograí ió iî neeä oæ reworë sï thaô iô maù bå puô 
+oî thå distributioî masteró foò CP/Í anä MOS®  Thå tesô currentlù 
+offeró  á loô oæ optionó whicè tenä tï confuså people®   É  woulä 
+likå tï limiô thå numbeò oæ optionó tï coveò ouò currenô  producô 
+line.
+
+The drives which should be supported are:
+
+               M5   -    5 Megabyte capacity drive
+
+              M10  -    10 Megabyte capacity drive
+
+              M16  -    16 Megabyte capacity drive
+
+
+The format options should be offered as:
+
+                   CP/M    (1024 byte sectors)
+
+                   UNIX    (512 byte sectors)
+
+
+Wå alsï neeä somå worë iî thå erroò handlinç anä timeouô section®  
+Iæ  thå  controlleò doeó noô responä (statuó bytå ½ 00© theî  thå 
+controlleò shoulä bå reseô (outpuô tï porô 54© anä theî thå  nexô 
+sectoò  caî bå read®   Thió takeó carå oæ thå caså oæ á  garbageä 
+track casuing the controller to hang up.
+
+Thå  timeoutó  appeaò  tï  bå  excessivelù  lonç  anä  shoulä  bå 
+shortened®   Iô  woulä  alsï  bå handù tï bå ablå tï  direcô  thå 
+resultó  oæ  thå  CHECK.COÍ prograí tï á  filå  ratheò  thaî  thå 
+console.
+
+Leî  haó  estimateä á ² tï ³ daù timå requiremenô foò  thå  abovå 
+changes.
+
+

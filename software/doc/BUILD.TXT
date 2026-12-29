@@ -1,0 +1,50 @@
+BUILD WORKFLOW
+==============
+
+Host side (modern PC is optional; only for creating the CF image)
+------------------------------------------------------------------
+  python software/script/make_cf.py
+Produces software/cf_image.img. It stages BIN, SRC (without LEGACY),
+LIB80, DOC and SH, keeps OS.BIN/SHELL.BIN at the root, and validates 8.3.
+
+  python software/script/run_emulator.py [command ...]
+Boots software/cf_image.img on the bundled emulator, optionally types the
+given Shell command lines, and prints the serial console.
+
+On target (Z80, from the Shell prompt)
+--------------------------------------
+Compiler toolchain rebuild (writes new images into /BIN):
+  RUN /SH/MKASM.SH
+  RUN /SH/MKLINK.SH
+  RUN /SH/MKC80X.SH
+  RUN /SH/MKC80.SH
+
+Kernel and Shell rebuild (leaves /SRC/KERNEL/OS.NEW and SHELL.NEW):
+  RUN /SH/MKOS.SH
+  RUN /SH/MKSHELL.SH
+
+User C library (writes objects to /LIB80/OBJ):
+  RUN /SH/MKLIB1.SH     (START, SYSCALL, STRING, MEMORY)
+  RUN /SH/MKLIB2.SH     (STDIO, FS, STDLIB)
+  RUN /SH/MKLIB3.SH     (GPU driver + GPU C layer)
+  (Float helpers are source-included via FLOAT.C, not a separate object.)
+
+Example applications:
+  RUN /SH/MKHELLO.SH    (hello, lib80 console)
+  RUN /SH/RUNHELLO.SH
+  RUN /SH/MKDEMO.SH     (GPU drawing + float, links GPUDRV/GPU/FLOAT objects)
+  RUN /SH/RUNDEMO.SH
+  RUN /SH/MKBASIC.SH    (Tiny BASIC interpreter, pure assembly)
+  RUN /SH/RUNBASIC.SH   (run the interpreter; type ? for help)
+
+A new application
+-----------------
+  Copy /SRC/APP/TEMPLATE to /SRC/APP/<NAME>, rename MAIN.C and LINK.LST, add
+  its object name to LINK.LST, then use the same C80X/C80/ASM/LINK sequence
+  shown in MKHELLO.SH.
+
+Limits
+------
+Shell scripts are at most 1024 bytes and 63 characters per line. That is why
+the library build is split into MKLIB1/MKLIB2 and the compiler into one script
+per tool. Scripts cannot nest; run them one after another.

@@ -1,0 +1,55 @@
+ECN #:         2                        DATE:  10/14/82
+
+PRODUCT:    Mult I/O  BOARD             REV:    3,4 and 4a
+
+PART #:   MULTI/O                       PAGE:  1  of 1
+
+
+
+
+
+MODIFICATIONSº     Thå  MULTX-Â  FPLÁ  (82S10°  aô  locatioî  8A© 
+                     currentlù  clearó thå interrupô  acknowledgå 
+                     sequencå (³ bytå Call© witè thå occurancå oæ 
+                     thå  counteò  (13B© outputó  high¬  anä  thå 
+                     occurancå  oæ  á PSYNC®   Iî  systemó  whicè 
+                     overlağ PSYNÃ witè DBIÎ thió wilì casuå  thå 
+                     Mulô  I/Ï  tï puô ouô thå Calì anä lo÷  bytå 
+                     addresó  buô releaså thå addresó buó anä noô 
+                     generatå thå higè bytå oæ thå calì  address®  
+                     Thå  CPÕ  wilì  theî executå á  calì  tï  aî 
+                     incorrecô memorù location®  Thå MULTX-Ã FPLÁ 
+                     haó beeî changå tï holä thå addresó buó iæ á 
+                     DBIÎ ió presenô witè thå counô aô threå  anä 
+                     PSYNÃ present.
+
+
+PROCEEDURESº       Removå IÃ aô boarä locatioî 8Á anä replacå witè 
+                     parô   labeleä  MULTX-Ã  beinç  carefuì   tï 
+                     observå postioî oæ piî ± anä noô tï benä pins.
+
+
+
+EFFECTIVITY:       Thió  modificatioî  shoulä  bå madå  tï  alì 
+                     boardó  currentlù iî  production®   Customeò 
+                     servicå  shoulä supplù theså partó tï  useró 
+                     witè  CPÕ  boardó whicè overlağ  PDBIÎ  witè 
+                     PSYNÃ (e.g®  Compuprï Z8° anä duaì processoò 
+                     boards)®    Thå   MULTX-Â   partó   caî   bå 
+                     reprogrammeä  tï  makå  theí  intï   MULTX-Ã 
+                     parts®  Useró shoulä returî theiò olä parts.
+                     Morro÷   Designó   systeí  useró   arå   noô 
+                     affected.
+
+
+
+
+
+
+
+
+
+
+
+
+AUTHORIZATION:                               DATE:                     

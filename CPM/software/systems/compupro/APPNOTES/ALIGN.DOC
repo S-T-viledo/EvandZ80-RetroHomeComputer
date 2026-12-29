@@ -1,0 +1,232 @@
+                    5" Floppy Drive Alignment
+
+Therå  arå  mechanicaì alignmentó whicè arå criticaì fïr  correcô 
+drivå operation®  Theså arå Azimuth¬ Radiaì anä Index®  Theså arå 
+defined as follows:
+
+Indeø       -    Everù  drivå  haó  aî  Indeø  transduceò  whicè                  
+                 detectó  thå indeø (sector© holeó iî á  diskettå 
+                 anä  produceó  á pulse®   Thió  sensoò  musô  bå 
+                 adjusteä  tï generatå á pulså aô á preciså time®  
+                 Indeø alignmenô assureó thió timå ió accurate.
+
+Azimutè    -    Thió referó tï thå abilitù oæ thå headó tï  tracë 
+                acrosó  thå  disë  mediá withouô  anù  upwarä  oò 
+                downwarä  skew®   Thå  poinô thå headó  toucè  aô 
+                tracë  ° musô bå thå samå (witè referencå tï  thå 
+                framå oæ thå drive© aó aô thå innermosô tracks.
+
+Radiaì     -     Thió referó tï thå actuaì locatioî oæ thå  headó 
+                 witè  respecô tï aî industrù standard®   Withouô 
+                 correcô  radiaì alignmenô iô ió  impossiblå  foò 
+                 twï  driveó tï bå ablå tï  exchangå  media®   Aî 
+                 alignmenô  disë containó á patterî whicè  allowó 
+                 yoõ  tï makå surå thaô thå drivå headó arå trulù 
+                 oî á tracë withouô beinç slightlù ofæ iî  eitheò 
+                 direction (positive or negative).
+
+
+Therå  arå ³ alignmenô trackó oî á 5¢ alignmenô floppù whicè  arå 
+useä  foò eacè alignmentº  1¬  1¶ anä 34®   Seå thå enä  oæ  thió 
+documenô foò detailó oî ho÷ tï accesó theså tracks.
+
+                         INDEX ALIGNMENT
+
+
+               Channel A      -    .1V /div (AC coupled)
+               Channel B      -    .1V /div (AC coupled)
+                                   inverted
+               Display Mode   -    Add
+               
+               Ext. Trigger   -    Positive edge
+               Time base      -    50 us / div
+
+               DU.COM COMMANDS:    1)
+
+Thå  Indeø sensoò ió aligneä bù positioninç thå headó oî tracë  ± 
+anä  lookinç  differentiallù  acrosó  thå  outputó  oæ  thå  heaä 
+amplifiers®   Figurå  ± anä ² sho÷ thå pointó oî thå  Tandoî  anä 
+Seimenó drives®  
+
+Therå  shoulä  bå  á bursô oæ datá visiblå exactlù aô 20°  uó  (´ 
+divisions)®   Thå  tolerancå ió specifieä withiî 5° uó iî  eitheò 
+direction®   Seå  figureó ³ anä ´ foò adjustmenô pointó oî Tandoî 
+anä  Seimenó drives®   Witè á reasonablå efforô thió caî bå  verù 
+closå  tï perfect®   (NOTEº  Oncå aligned¬  ejecô  thå  alignmenô Šdiskettå  iî  anä  ouô oæ thå drivå severaì timeó tï  insurå  thå 
+adjustmenô remainó withiî tolerance®   If iô wanders¬  thå  coneó 
+arå mosô likelù worî oò noô centerinç correctly.)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                       - Index Alignment -
+
+
+
+
+
+
+                        AZIMUTH ALIGNMENT
+
+     
+               Channel A      -    .1V /div (AC coupled)
+               Channel B      -    .1V /div (AC coupled)
+                                   inverted
+               Display Mode   -    Add
+               
+               Ext. Trigger   -    Positive edge
+               Time base      -    50 us / div
+     
+               DU.COM COMMANDS:  1)  and  5)
+
+
+Thå  Azimutè alignmenô useó thå samå scopå setuğ buô requireó thå 
+headó accesó botè tracë ± anä tracë 3´ botè oæ whicè havå á  datá 
+bursô  recorded®   Examinå thå burstó aô botè trackó anä bå  surå 
+thaô theù occuò aô thå samå timå (20° uó pasô index)®  Therå ió á 
+tolerancå oæ 5° uó oî thió speã buô ió  typicallù lesó thaî 1° uó 
+difference®  Mosô driveó havå nï adjustmenô foò this.
+
+
+
+
+
+
+
+
+
+                      - Azimuth Alignment -Š                        RADIAL ALIGNMENT
+
+
+               Channel A      -    .1V /div (AC coupled)
+               Channel B      -    .1V /div (AC coupled)
+                                   inverted
+               Display Mode   -    Add
+               
+               Ext. Trigger   -    Positive edge
+               Time base      -    20 ms / div
+          
+               DU.COM COMMANDS:    3)  and   4)
+
+
+Radiaì  alignmenô useó thå samå scopå setuğ buô thå headó  shoulä 
+bå  locateä  oî tracë 1¶ (DU.COÍ commanä 3)®   Thió tracë  haó  á 
+uniquå  patterî encodeä oî iô referreä tï aó á "catseye¢ pattern®  
+
+Botè sideó oò "eyes¢ shoulä bå thå samå amplitudå (specificationó 
+saù  thaô thå smalleò shoulä bå nï lesó thaî 75¥ oæ thå  larger)®  
+Thå closeò theså arå tï equaì amplitude¬ thå easieò iô ió foò thå 
+drivå  tï bå ablå tï reaä mediá recordeä oî driveó mis-aligneä iî 
+eitheò direction®  Strivå foò equaì amplitude®  Seå figureó ³ anä 
+´  foò  radiaì  alignmenô oæ Tandoî  anä  Seimenó  drives®   Oncå 
+aligned¬  steğ betweeî trackó 1¬ 1¶ anä 3´ (usinç DU.COÍ commandó 
+1), 3) and 5).  Be sure alignment remains adjusted.
+
+Iô  ió  necessarù alsï tï checë thå radiaì alignmenô oî  heaä  1®  
+Thió  ió  achieveä bù repeatinç thå abovå buô  no÷  usinç  DU.COÍ 
+commands 2), 4) and 6) instead.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                      - Radial Alignment -Š                     DU.COM COMMAND SUMMARY
+
+Duå  tï  ouò uså oæ Nortè Staò formaô witè ouò  minniå  floppies¬ 
+theså  tracks  arå  acesseä  viá DU.COí  iî  á  somewhaô  awkwarä 
+manner.  
+
+
+
+1)   Access track 1 head 0 by the command:
+
+                          T1;S1;S5;Q;/
+
+     This will send heads to track 1 for azimuth/index alignment.
+
+
+
+
+2)   Access track 1 head 1 by the command:
+
+                          T68;S1;S5;Q;/
+
+     This will send heads to track 1 for azimuth/index alignment.
+
+
+
+3)   Access track 16 head 0 by:
+
+                          T16;S1;S5;Q;/
+
+     Thió  wilì  senä thå headó tï tracë  1¶  foò  radial/catseyå 
+     alignment.
+
+
+
+4)   Access track 16 head 1 by:
+
+                          T53;S1;S5;Q;/
+
+     Thió  wilì  senä  thå headó tï tracë 1¶  foò  radial/catseyå 
+     alignment.
+
+
+
+5)   Access track 34 head 0 by:
+
+                          T34;S1;S5;Q;/
+
+     Thió  wilì  senä  thå headó tï tracë  3´  foò  azimuth/indeø 
+     alignment.
+
+
+
+6)   Access track 34 head 1 by:
+
+                          T35;S1;S5;Q;/Š
+     Thió  wilì  senä  thå headó tï tracë  3´  foò  azimuth/indeø 
+     alignment.
+
+
+Witè theså commandó anä thå alignmenô disk¬ DU.COÍ wilì reporô aî 
+erroò (duå tï nï datá oî thå alignmenô disk)®  Ignorå thió error®  
+Thå  DU.COÍ  prograí wilì looğ becauså oæ thå "/¢ aô thå enä  oæ 
+eacè command®   Tï stoğ thå continueä loopinç oæ thå commanä typå 
+"^C".
+
+Follo÷  thå  documentatioî  iî thå Seimenó  and/oò  Tandoî  drivå 
+manualó  anä  thå  beginninç  oæ  thió  documenô  aó  tï  correcô 
+alignmenô proceedure.
+
+

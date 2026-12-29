@@ -1,0 +1,109 @@
+TINY BASIC 3.0 / Z80 OS
+
+From the shell on a full development CF:
+  RUN /BIN/BASIC.ZE
+At READY>:
+  LOAD /SRC/APP/BASIC/AVDEMO.BAS
+  LIST
+  RUN
+
+Type ? for commands, Q to exit, NEW to clear the program. Enter a line
+number followed by a statement to insert or replace a line. Enter just
+the number to delete it. SAVE /TEST.BAS creates a NEW file on CF.
+LOAD /TEST.BAS accepts numbered text in ascending order. Use 8.3 names.
+
+Memory and numbers
+  PRINT FRE shows free bytes. The program and arrays share about 34 KiB.
+  A line takes four bytes plus the length of its statement. The maximum
+  statement length is 120 characters, one statement per numbered line.
+  Use line numbers 0..65535. RUN resets variables and arrays. NEW also
+  removes the program. LOAD checks record sizes and order before replacing
+  the program. SAVE stores source only, without run-time data.
+
+  A through Z can hold signed 32-bit integers or single-precision binary32
+  numbers. The result of each assignment determines the type. Integer
+  arithmetic wraps modulo 2^32. Integer division truncates toward zero.
+  Use a decimal point or E exponent for floats. One floating operand
+  promotes the other. Floating output shows up to six significant digits.
+  The C80 float runtime truncates mantissas and flushes subnormals to zero.
+  INT(x) truncates to a signed long. FLOAT(x) converts to single precision.
+  Multiplication and division precede addition and subtraction. Use
+  parentheses to group expressions. Device inputs accept expressions,
+  truncate fractions and check ranges before issuing commands.
+
+  PRINT 70000*30000
+  PRINT 7/2
+  PRINT 7/2.0
+  PRINT INT(-3.75)
+  PRINT FLOAT(5)/2
+  PRINT (2+3)*1.25
+
+Arrays and loops
+  DIM A(99) allocates 100 elements indexed from 0 through 99.
+  DIM B(9,19) allocates 10 rows of 20 columns. Subscripts must be integers.
+  Each element starts at zero and takes five bytes including its type.
+  A scalar and an array may share the same letter. Dimension each array
+  once per run. Out-of-range access stops the program with an error.
+  FOR loops support negative and fractional STEP and nest 12 levels.
+  Also available: LET, PRINT, INPUT, IF ... THEN ... ELSE, GOTO, REM, END.
+
+  10 DIM A(300)
+  20 FOR I=300 TO 0 STEP -1
+  30 A(I)=I*100000
+  40 NEXT I
+  50 PRINT A(300)/4.0
+  60 PRINT FRE
+
+For a two-dimensional example, LOAD /SRC/APP/BASIC/ARRAY.BAS on a full
+development CF or LOAD /BIN/ARRAY.BAS in run_basic.py. Then type RUN.
+
+  10 SCREEN 1
+  20 CLS 0
+  30 FILL 200,160,240,160,28
+  40 DRAW 264,232,255,"HELLO"
+  50 FLIP
+  60 NOTE 0,69,7,0
+  70 WAIT 100
+  80 END
+
+Graphics and console
+  SCREEN 1                 enter 640x480 RGB332 graphics
+  SCREEN 0                 return to text
+  CLS c                    clear drawing buffer, or clear text screen
+  PLOT x,y,c               draw pixel
+  LINE x,y,x2,y2,c         draw line
+  RECT x,y,w,h,c           outline rectangle
+  FILL x,y,w,h,c           solid rectangle
+  TRI x,y,x2,y2,x3,y3,c    solid triangle
+  DRAW x,y,c,"TEXT"        ASCII, x multiple of 4, y at most 464
+  FLIP                     present drawing buffer
+  SCROLL x,y               set display offset, x multiple of 4
+  CURSOR x,y,enable        hardware cursor position and visibility (0/1)
+  LOCATE col,row           text position, 0..79 and 0..29
+  COLOR fg,bg              console colors
+Colors are bytes. RGB332 red=224, green=28, blue=3, white=255.
+Use SCREEN 1 before drawing. Redraw a full frame before each FLIP.
+
+Sound
+  NOTE ch,midi,volume,shape     MIDI 45..108, 69 = A4
+  SOUND ch,period,volume,shape  PSG period 0..1023
+  NOISE mode,volume             noise channel 3, mode 0..7
+  SILENCE                       mute all channels
+Tone channels are 0,1,2,4,5,6,7. Volume 0 is silent, 15 is maximum.
+Shape 0 is square, 16 is saw. Notes continue until changed or muted.
+
+Input and time
+  WAIT n          delay in 1/100 seconds
+  TICKS L,H       low and high bytes of the 16-bit tick counter
+  INKEY K         read key, zero if none
+  GETKEY K        wait for key
+  MOUSEON         open PS/2 mouse
+  MOUSE X,Y,B     movement and buttons, negative deltas wrap at 256
+  MOUSEOFF        close mouse
+In graphics programs, Esc or Ctrl-C interrupts between statements or
+during WAIT. Program completion releases devices and returns to text.
+Direct commands leave devices active for experimentation.
+
+On-target rebuild from the shell:
+  RUN /SH/MKBASIC.SH
+  RUN /SH/RUNBASIC.SH

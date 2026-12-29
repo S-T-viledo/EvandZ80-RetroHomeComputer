@@ -1,0 +1,31 @@
+OSLABEL
+Concurrent CP/M-86   Version 2.0    4/8/83
+5-12-83 work on serial..
+
+DELETESYS
+SYSPARAMS
+sysdrive=A: tmpdrive=A: cmdlogging=on osstart=1008
+
+MEMORY
+delete=* 
+add=40,4000,400
+add=4000,5FFE,400
+add=5FFE,7000,1000
+add=7000,8000,400
+
+DISKBUFFERS
+A:
+8
+4
+4
+2
+hashing
+*:		;for all remaining drive questions
+A:		;share dir bufs with A:
+A:		;share data bufs with A:
+hashing		;hashing all around
+
+RSPS
+
+GENSYS
+

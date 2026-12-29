@@ -1,0 +1,68 @@
+
+
+               HDC/DMA setup for SA-1000 DRIVES
+
+
+Thå  HDC/DMÁ  controlleò ió capablå oæ controlleò eitheò  µ  incè 
+(ST-506©  oò ¸ incè (SA-1000© typå Winchesteò  disë  drives®   Aó 
+shippeä froí thå factory¬ theså controlleró arå seô uğ foò µ incè 
+Seagatå ST-50¶ typå drives®  Sincå thå datá transfeò rateó oæ thå 
+twï  typeó oæ driveó arå differenô (µ Mbit/ó foò ST-50¶ anä  4.3´ 
+Mbit/ó  foò  SA-1000© therå arå µ componentó iî thå  phase-lockeä 
+looğ  anä crystaì oscillatoò circuiô whicè musô bå  changed®   Iî 
+addition¬  thå 3´ piî disë controì headeò musô bå converteä tï 5° 
+piî foò thå SA-1000®  Theså partó arå alì includeä iî thå conver
+sioî kiô (Morro÷ Designó parô £            )®   Thió includeó thå 
+following parts:
+
+         Qty        Description
+
+          1    -    8.68 Mhz crystal
+     
+          2    -    4.7 uH inductors
+
+          1    -    1.2 K ohm, 1/4 watt, 1% resistor   
+
+          1    -    120 ohm, 1/4/ watt, 1% resistor
+
+          1    -    16 pin right angle header
+
+
+
+The following are procedures for converting the board:
+
+
+ 1®  Removå 1° Mhú crystaì aô boarä locatioî 1Á anä replacå witè 
+     aî 8.6¸  Mhú crystaì.
+
+ 2®  Removå 3.³ uÈ inductoò (orange/orange/gold/silver©  locateä 
+     directlù  abovå thå crystaì anä replacå witè á 4.· uÈ (yel
+     low/violet/gold/silver© inductor.
+
+ 3®  Removå 3.³ uÈ inductoò (orange/orange/gold/silver©  locateä          
+     betweeî regulatoò aô 1Á anä requlatoò aô 1Â anä replacå witè 
+     á 4.· uÈ (yellow/violet/gold/silver© inductor.
+
+ 4®  Removå  ±  Ë  ohí  (brown/black/black/brown/brown©  resistoò 
+     directlù abovå SIĞ betweeî 2Ä anä 3Ä replacå iô witè á 1.² Ë 
+     ohm (brown/red/black/brown/brown) resistor.
+
+ 5®  Removå  thå topmosô 10° ohí  (brown/black/black/black/brown© 
+     resistoò locateä belo÷ thå twï 2N390´ transistoró aô 1Ã  anä 
+     replacå  iô  witè  á 12°  ohí  (brown/red/black/black/brown©  
+     resistor.
+
+Š 6®  Instalì 1¶ piî righô anglå headeò nexô tï 3´ piî headeò (P1© 
+     aô toğ oæ board to form a 50 pin header.
+
+ 7®  Adjusô  thå  phase-lockeä  looğ accordinç  tï  instructionó 
+     listeä iî thå appendiø oæ thå HDC/DMÁ manual®  
+
+     NOTEº  Iô  maù  bå necessarù tï changå thå valuå oæ thå  cağ 
+            locateä directlù tï thå righô oæ thå topmosô  regula
+            toò (locatioî 1A© iî ordeò tï seô thå centeò frequen
+            cù precisely® Iæ thå centeò freguencù ió toï higè anä 
+            cannoô  bå broughô intï rangå wheî adjustinç thå cen
+            teò  frequencù pot¬  replacå cağ witè á higheò  valuå 
+            capacitor®   Conversely¬ iæ thå frequencù ió toï low¬ 
+            replacå cağ witè á loweò valuå capacitor.

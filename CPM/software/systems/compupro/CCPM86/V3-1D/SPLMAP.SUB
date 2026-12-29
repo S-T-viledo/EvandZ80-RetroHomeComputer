@@ -1,0 +1,4 @@
+NET "MXSPL"="MXSPL"   $1
+NET "SPLIN"="SPLIN"   $1
+NET "SPLOUT"="SPLOUT" $1
+

@@ -1,0 +1,104 @@
+	TITLE	'CompuPro Disk Sub-system CP/M-86 BIOS.'
+	list	m
+;
+;	+-----------------------+
+;	|			|
+;	|	C B I O S 	|
+;	|			|
+;	+-----------------------+
+;
+;
+;	CompuPro	Sorcim		  G and G Engineering
+;	Oakland, CA	Santa Clara, CA   San Leandro, CA
+;
+;	Copyright 1981, Sorcim Corporation.
+;	Copyright 1982, G and G Engineering
+;
+;	This product is a copyright program product of
+;	SORCIM and is supplied for use with the CompuPro
+;	Disk controllers.
+;
+;	CPm-86 Version number:	1.0
+;	Level	A	80-10-27
+;		B	81-02-04
+;		C	81-04-17
+;		D	81-04-28	;Beta test release
+;		E	81-05-03	;Fix BioSeg presumption
+;		F       81-07-17	;Fix Single to double density xfer
+;		G	81-09-10	;Add Interfacer 3, fix boot from 1024
+;						byte sector diskette, fix I/O
+;						on double sided diskettes.
+;		H	81-10-31	;Add list device to interfacer 3
+;						Initialize stack on cold boot
+;		J	81-12-3		;Fix Copysys.cmd boot without SS1
+;		K-M	82-6-4		;Upped to CP/M 86 1.1
+;		L	82-9-9		;System Support list device changed
+;					      to I/O 3/4 user 4, 
+;					      UL1 is I/O 3/4 user 5 to be 
+;					      compatible with MP/M 816	
+;		MA	82-6-4		;Hard disk drivers for Disk 2 add
+;		PA	82-11-3		;Memory disk code added. llo.
+;	
+;	The following code is supplied to customers who
+;	purchase a hard/floppy disk system from CompuPro.
+;	The intent of the following code is to illustrate
+;	how to create a CBIOS for the user supplied
+;	CP/M-86.  The following CBIOS was developed and
+;	tested using the following hardware components.
+;
+;	CompuPro IEEE 696 Floppy Disk Controller.
+;	CompuPro IEEE 696 chassis and motherboards.
+;	CompuPro IEEE 696 Dual Processor board.
+;	CompuPro IEEE 696 RAM 20 boards (2).
+;	CompuPro IEEE 696 Interfacer I (assigned port 0 thru 3).
+;	CompuPro IEEE 696 Disk 2 Hard disk controller.
+;	CompuPro IEEE 696 M-DRIVE/H Memory disk board
+
+
+OPARM	SET	*o		;capture o-parameter
+
+VERS:	EQU	11
+CBIOSV:	EQU	16		;CBIOS revision level (ver 1.0P) floppy
+CBIOSH:	EQU	1		;CBIOS revision level (ver 1.0PA) hard
+CBIOSM:	EQU	1		;CBIOS revision level (ver 1.1PAA) memory drive
+
+FALSE:	EQU	1 = 2
+TRUE:	EQU	not FALSE
+	CPU	'8088'
+
+;	Decipher memory lengths (in paragraph units).
+LOMEM	=	(OPARM and 0FFFh)*(1024/16)	;length of lower memory
+OPARM:	SET	OPARM shr 12
+HPARM:	SET	OPARM and 3
+	IF	HPARM = 3
+HPARM:	SET	4
+	endif
+HIMEM	=	HPARM * (4000h/16)	;upper mem paras
+SysSeg	=	410h /16
+
+@LDR	=	OPARM and 4
+	if	@LDR
+	MSG	'Assembling for LOADER.CMD'
+BioSeg	=	4000h
+L$CCP	=	0400h		;length of LdCpm
+L$DOS	=	0E00h		;length of LdBdos
+	else
+	MSG	'Assembling for CPM.SYS'
+BioSeg	=	SysSeg
+L$CCP	=	0B00h
+L$DOS	=	1A00h
+	endif
+	space	4,20
+;	Link files.
+
+	LINK	GBCBIOS0.a86	;System equates
+	LINK	GBCBIOS1.a86	;Jump Table
+	LINK	GBCBIOS2.a86	;CP/M disk definitions
+	LINK	GBCBIOS3.a86	;Unit record I/O
+	LINK	GBCBIOS4.a86	;Non data transfer disk
+	LINK	GBCBIOS5.a86	;Cold and Warm boot
+	LINK	GBCBIOS6.a86	;Disk data transfer I/O
+	LINK	GBCBIOS7.a86	;Hard disk transfer I/O
+	LINK	GBCBIOS8.a86	;Utility routines
+	LINK	GBCBIOS9.a86	;CBIOS storage cells
+

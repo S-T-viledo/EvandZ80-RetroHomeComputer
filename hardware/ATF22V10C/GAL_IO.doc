@@ -1,0 +1,153 @@
+
+*******************************************************************************
+                                    GAL_IO
+*******************************************************************************
+
+CUPL(WM)        5.0a Serial# MW-10400000
+Device          g22v10  Library DLIB-h-40-1
+Created         Tue Aug 11 21:17:38 2026
+Name            GAL_IO
+Partno          ATF22V10C-U19
+Revision        03
+Date            2026-08-11
+Designer        Evander
+Company         Personal
+Assembly        Z80 mainboard
+Location        U19
+
+===============================================================================
+                            Expanded Product Terms
+===============================================================================
+
+CF_CS0_N =>
+    !A3 & A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+CF_CS0_SEL =>
+    !A3 & A4 & !A5 & !A6 & !A7
+
+CF_CS1_N =>
+    A3 & A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+CF_CS1_SEL =>
+    A3 & A4 & !A5 & !A6 & !A7
+
+CTC_CE_N =>
+    !A2 & A3 & !A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+CTC_SEL =>
+    !A2 & A3 & !A4 & !A5 & !A6 & !A7
+
+EXT_CS_N =>
+    A6 & !A7 & !IORQ_N & M1_N
+
+EXT_SEL =>
+    A6 & !A7
+
+IORD_N =>
+    IORQ_N
+  # RD_N
+  # !M1_N
+
+IOWR_N =>
+    IORQ_N
+  # WR_N
+  # !M1_N
+
+IO_CYCLE =>
+    !IORQ_N & M1_N
+
+PIO_CE_N =>
+    A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+PIO_SEL =>
+    A2 & !A3 & !A4 & !A5 & !A6 & !A7
+
+RAM_BANK =>
+    0 
+
+SIO_CE_N =>
+    !A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !IORQ_N & M1_N
+
+SIO_SEL =>
+    !A2 & !A3 & !A4 & !A5 & !A6 & !A7
+
+CF_CS0_N.oe  =>
+    1 
+
+CF_CS1_N.oe  =>
+    1 
+
+CTC_CE_N.oe  =>
+    1 
+
+EXT_CS_N.oe  =>
+    1 
+
+IORD_N.oe  =>
+    1 
+
+IOWR_N.oe  =>
+    1 
+
+PIO_CE_N.oe  =>
+    1 
+
+RAM_BANK.oe  =>
+    1 
+
+SIO_CE_N.oe  =>
+    1 
+
+
+===============================================================================
+                                 Symbol Table
+===============================================================================
+
+Pin Variable                                    Pterms   Max     Min    
+Pol   Name              Ext     Pin     Type     Used   Pterms  Level   
+--- --------            ---     ---     ----    ------  ------  -----   
+
+    A0                          8        V        -       -       -     
+    A1                          7        V        -       -       -     
+    A2                          6        V        -       -       -     
+    A3                          5        V        -       -       -     
+    A4                          4        V        -       -       -     
+    A5                          3        V        -       -       -     
+    A6                          2        V        -       -       -     
+    A7                          1        V        -       -       -     
+    CF_CS0_N                    17       V        1       14      1     
+    CF_CS0_SEL                  0        I        1       -       -     
+    CF_CS1_N                    18       V        1       16      1     
+    CF_CS1_SEL                  0        I        1       -       -     
+    CTC_CE_N                    16       V        1       12      1     
+    CTC_SEL                     0        I        1       -       -     
+    EXT_CS_N                    19       V        1       16      1     
+    EXT_SEL                     0        I        1       -       -     
+    IORD_N                      22       V        3       10      1     
+    IORQ_N                      13       V        -       -       -     
+    IOWR_N                      21       V        3       12      1     
+    IO_CYCLE                    0        I        1       -       -     
+    M1_N                        9        V        -       -       -     
+    PIO_CE_N                    15       V        1       10      1     
+    PIO_SEL                     0        I        1       -       -     
+    RAM_BANK                    20       V        1       14      1     
+    RD_N                        11       V        -       -       -     
+    SIO_CE_N                    14       V        1       8       1     
+    SIO_SEL                     0        I        1       -       -     
+    WR_N                        10       V        -       -       -     
+    CF_CS0_N            oe      17       D        1       1       0     
+    CF_CS1_N            oe      18       D        1       1       0     
+    CTC_CE_N            oe      16       D        1       1       0     
+    EXT_CS_N            oe      19       D        1       1       0     
+    IORD_N              oe      22       D        1       1       0     
+    IOWR_N              oe      21       D        1       1       0     
+    PIO_CE_N            oe      15       D        1       1       0     
+    RAM_BANK            oe      20       D        1       1       0     
+    SIO_CE_N            oe      14       D        1       1       0     
+
+
+LEGEND    D : default variable         F : field      G : group
+          I : intermediate variable    N : node       M : extended node
+          U : undefined                V : variable   X : extended variable
+          T : function
+

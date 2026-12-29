@@ -1,0 +1,28 @@
+C80 FLOAT CALCULATOR HARDWARE CHECK
+
+After inserting this CF, reboot to load the updated SHELL.BIN.
+From any directory:
+  RUN /SRC/C80/CALC/TEST.SH
+The supplied CALC.ZE is already built for direct calculator testing.
+See /HWTEST.TXT for required ASM/LINK and C compiler checks.
+
+Enter these expressions (Enter after each):
+  1.25 + 2.5       -> = 3.75
+  -3.5 * 12       -> = -42
+  1 / 3           -> = 0.3333
+  1.2e2 + 3E-1    -> = 120.3
+  1 / 0           -> ERR
+  4.5 - 1.25      -> = 3.25
+  q               -> SH done, original directory prompt
+Run TEST.SH again from that prompt to confirm directory restoration.
+
+Input: signed decimal, + - * /, signed decimal; spaces optional.
+Up to 6 fractional digits; exponent magnitude up to 6.
+Operand/result magnitude at most 32767. Up to 4 decimals shown.
+Ordinary binary32 precision, mantissa truncation in arithmetic.
+
+Optional source rebuild (does not self-build tools):
+  RUN /SRC/C80/CALC/BUILD.SH
+  RUN /SRC/C80/CALC/TEST.SH
+All SH scripts now restore the caller directory on success/failure.
+SHELL.OLD at CF root preserves the prior Shell for rollback.

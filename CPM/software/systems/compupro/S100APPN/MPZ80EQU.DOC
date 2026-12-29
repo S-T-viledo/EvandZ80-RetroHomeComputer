@@ -1,0 +1,51 @@
+              P I N    A S S I G N M E N T S
+
+1.  /MEMRQ   ( I0 )           20.  VCC
+2.  /IORQ    ( I1 )           19.  OUT    ( B9 )
+3.  /RDSTB   ( I2 )           18.  INP    ( B8 )
+4.  NULLBUS  ( I3 )           17.  INTA   ( B7 )
+5.  /REFRESH ( I4 )           16.  /WO    ( B6 )
+6.  /M1      ( I5 )           15.  /BEGIN ( B5 )
+7.  /WRSTB   ( I6 )           14.  INST   ( B4 )
+8.                            13.  MEMR   ( B3 )
+9.                            12.
+10. GND                       11. 
+
+
+
+             E Q U A T I O N S
+
+
+
+
+
+SMEMR     =         / /MEMRQ  *  / /RDSTB               ( MEMORY READ )
+               +    / /MEMRQ  *  / /RDSTB   *   / /M1   ( M1 CYCLE )
+
+
+
+INST      =         / /MEMRQ  *   / /M1         
+
+
+
+/BEGIN    =         / /M1                    ( M1 CYCLE )
+               +    / /MEMRQ  *  / /RDSTB    ( MEMORY READ )
+               +    / /MEMRQ  *  / /WRSTB    ( MEMORY WRITE )
+               +    / /IORQ                  ( I/O CYCLE )
+               +    / /MEMRQ  *  /REFRESH    ( MEMORY CYCLE )   
+
+
+
+/WÏ       ½         ¯ /MEMRÑ  ª  /REFRESÈ  ª  /RDSTÂ   ( MEMORÙ WRITE )
+               +    ¯ /MEMRÑ  ª  ¯ /WRSTÂ              ¨ MEMORÙ WRITE )
+               +    ¯ /IORÑ  ª  ¯ /WRSTÂ              ¨  I/Ï WRITE )
+               
+                    
+INTÁ      ½         ¯ /M±     ª   / /IORÑ             ( INTERRUPT ACK )
+               «       INTÁ   ª   / /M±  ª  ¯ /RDSTÂ  ¨ NEXÔ  M± )
+
+
+
+INP       =         / /IORQ   *   / /RDSTB
+
+OUT       =         / /IORQ   *   / /WRSTB

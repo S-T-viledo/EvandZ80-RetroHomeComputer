@@ -1,0 +1,835 @@
+           Getting started with your Desktop Decision
+
+Thió documenô ió intendeä tï helğ thå Decisioî  D3Á anä D3Ã  desë 
+toğ  computeò  useró becomå familiaò witè theiò  system®   Iô  ió 
+mean'ô  aó  á brieæ introductioî foò gettinç aquainteä witè  CP/Í 
+anä  installatioî guidå foò youò freå softwarå packages®   Foò  á 
+morå  completå discussioî oæ CP/Í anä thå  applicationó  softwarå 
+seå  thå  appropriatå softwarå manuaì and/oò thå bibliographù  aô 
+the end of this document.
+
+
+
+                            Unpacking 
+
+Opeî thå Decisioî ± shippinç boø anä examinå thå  contents®   Thå 
+following items should be in the container:
+
+
+Software Manuals    -  CP/M, MBASIC, BaZic, Wordstar/Correct-It,
+                       LogiCalc, Pearl
+
+Hardware Manual     -  Decision 1 Table top technical binder
+
+Diskettes           -  CP/M and applications software
+                            (seven in all)
+
+Cables              -  AC and terminal data cable
+
+Computer
+
+
+
+Removå  thå  contentó oæ thå boø anä placå oî á flaô surfacå  foò 
+inspection®   Savå  thå shippinç materiaì iî caså thå  uniô  musô 
+eveò  bå  returneä  tï thå factory®   Customeò servicå  wilì  NOÔ 
+accept improperly packaged retrned items.
+
+
+                           Inspection
+
+
+
+                      Hooking Up the Cables
+
+Aó  shippeä  froí  thå factory¬  thå Decisioî ± ió  readù  tï  bå 
+connecteä tï á videï terminal®  Therå arå twï cableó shippeä witè 
+thå computer¬  á poweò corä anä á terminaì cable®  Thå poweò corä 
+connectó  youò computeò tï thå AÃ walì outletó whilå thå terminaì 
+cable will connect to your video terminal.
+
+Orienô  youò computeò sï aó tï clearlù vie÷ thå reaò  panel®   Oî 
+thå  faò righô ió aî AÃ poweò receptaclå anä  switch®   Pluç  thå 
+poweò  corä  supplieä witè youò systeí intï thió  receptaclå  anä 
+then into the wall outlet.
+ŠPluç thå poweò corä oæ youò videï terminaì intï thå AÃ outletó oî 
+thå bacë oæ thå Decisioî 1®   Thå terminaì datá cablå musô no÷ bå 
+connected®   Locatå  thå righô mosô connectoò oî thå bacë oæ  thå 
+computeò  whicè  matcheó thå datá cable'ó connectoò anä pluç  thå 
+connector in.
+
+Thå  otheò enä oæ thå datá cablå musô bå connecteä tï  thå  videï 
+terminal®   Terminaló varù iî thå lablinç oî theiò reaò paneì anä 
+wilì  typicallù havå ² availablå datá plugs®   Iî mosô caseó  thå 
+onå tï pluç thå datá cablå intï wilì bå labeleä "MODEM"®  Iî somå 
+caseó thå pluç wilì bå labeleä "HOST¢ oò "EIA"®   Dï noô pluç thå 
+datá  cablå intï aî outleô markeä "AUX¢ oò "PRINTER¢ aó thió wilì 
+not allow communication between your terminal and computer.
+
+
+
+                        The CP/M Diskette
+
+As  shippeä  froí  thå factory¬  thå Morro÷ Designó D3Á  anä  D3Ã 
+systemó  wilì havå severaì 5¢ floppù diskó witè thå  distirbutioî 
+software®   Tï  brinç  uğ youò systeí thå firsô timå  yoõ  shoulä 
+locatå  thå CP/Í booô diskette®   Thió ió thå onå witè thå  labeì 
+listing:
+
+          48K CP/M Version 2.2 Cbios Revision E.31     #904
+         
+aô  thå  verù toğ oæ thå label®   Thió diskettå ió thå  onlù  onå 
+whicè  wilì  drirectlù "booô up¢ CP/Í oî youò systeí  anä  shoulä 
+alwayó  remaiî "writå protected¢ bù leavinç thå stickeò oveò  the 
+write protect notch. 
+
+Thió  diskettå containó alì thå necessarù softwarå  utilitieó  tï 
+initializå floppù disketteó anä thå harä disë drive®   Alonç witè 
+thió  ió  á  listinç oæ thå CBIOÓ softwarå anä  thå  CP/Í  systeí 
+utilities described in the CP/M 2.2 User's Guide.
+
+Alsï  includeä  oî thió diskettå arå severaì fileó witè thå  .DOÃ 
+extentioî indicatinç theù arå documentatioî files®   Theså  fileó 
+may be typed by using the CP/M "TYPE" utility.
+
+
+
+
+                        Bringing up CP/M
+
+Witè  thå  poweò tï youò computeò "on¢ (switcè ió locateä oî  thå 
+rear panel of the Decision 1) procede as follows:
+
+1®  Placå  thå 48Ë CP/Í diskettå intï thå floppù drivå  witè  thå 
+    diskettå  labeì undeò youò thumâ anä facinç uğ anä closå  thå 
+    dooò  latch®   
+
+2®  No÷   presó  thå  reseô  buttoî oî thå fronô  centeò  oæ  thå 
+    computer®   
+Š3®  Thå  computeò wilì theî lighô thå reä lighô oî thå fronô  oæ 
+    thå  floppù drive®   Theiò wilì bå á slighô mechanicaì  noiså 
+    and then the  messagå:
+
+                              :FFFF
+
+    wilì  bå  displayeä  oî thå consolå  terminal®   Thió  numbeò 
+    representó thå currenô toğ oæ memorù iî youò system®  Yoõ arå 
+    no÷  iî thå Decisioî ± monitoò program®   
+
+4.  Tï "BOOÔ  UP¢  CP/Í on your computer simplù type:
+
+                         B         <CR>
+
+    anä thå CP/Í sign-oî messagå wilì appear®   Containeä oî thió 
+    diskettå  arå  severaì  fileó whicè  yoõ  wilì  probablù  uså 
+    frequently®   
+
+5®  Tï lisô alì thå fileó oî youò diskette¬ simplù  type:
+
+                          DIR       <CR>
+
+    anä  thå contentó oæ thå diskettå wilì bå displayed®   
+
+Eacè  namå  listeä representó á "file¢ oò datá whicè ió  oî  youò 
+diskette®  Thå CP/Í conventioî ió thaô alì fileó arå compriseä oæ 
+twï parts» thå filå namå anä thå filå extent.
+
+Thå  filå namå ió alwayó thå firsô fe÷ letteró (CP/Í limitó  thió 
+tï  ·  letters©  oæ  thå filå name®   Afteò  thå  filå  namå  anä 
+separateä  bù  á period¬  ió thå filå extenô whicè ió  ³  letteró 
+long®   Thå  extentó  telì thå useò whaô kinä oæ filå  thå  namå 
+represents®   Foò  instancå  á typicaì directorù mighô looë  likå 
+(afteò typinç DIÒ <CR>):
+
+A: CBIOS&   ASM : DDT      COM : STAT     COM : PIP      COM
+A: FORMATMW COM : FORMATDJ COM : SUB      COM : ASM      COM
+A: LOAD     COM : FORMATMW DOC : FORMATDJ DOC : BOOTMW   COM 
+A: BAUD     COM : BAUD     DOC : MOVCPM5  COM : MOVCPM16 COM
+A: MBASIC   COM 
+
+Alì  thå entrieó witè thå "COM¢ extenô  arå programó whicè maù bå 
+executeä bù simplù typinç theiò name®  Alì entrieó witè thå "DOC¢ 
+extenô arå documentatioî fileó whicè maù bå examineä bù thå  useò 
+byå usinç thå CP/Í "TYPE¢ command®  Foò example¬ iæ yoõ wanteä tï 
+examinå  thå  contentó oæ thå FORMATMW.DOÃ filå yoõ woulä  simplù 
+type:
+
+                    TYPE FORMATMW.DOC   <CR>
+
+Tï stoğ thå texô froí scrollinç ofæ youò screeî yoõ maù typå  thå 
+CONTROÌ  keù anä thå "S¢ keù simaltaneouslù (CNTÌ S)®   Tï  begiî 
+the scrolling again type CNTL S again.
+
+Alì  thå  fileó witè thå "ASM¢ extenô arå  ASSEMBLÙ  fileó  whicè Šcontaiî listingó oæ somå oæ thå programó oî thå diskette®   Theså 
+files are used by programmers only.
+
+Thå  followinç ió á summarù oæ thå morå commoî commnandó yoõ wilì 
+uså tï geô starteä witè youò system®  
+
+
+
+
+Formatting     
+
+Witè  thå CP/Í distributioî diskettå shippeä witè youò systeí arå 
+twï  programó  foò  initializinç harä  oò  floppù  disks®   Theså 
+programó  arå FORMATMW.COÍ anä  FORMATDJ.COM®   Thå  FORMATMW.COÍ 
+prograí  allowó thå yoõ tï formaô á µ ¢ minniå  winchesteò  drivå 
+whereaó  thå FORMATDJ.COÍ prograí allowó thå yoõ tï formaô eitheò 
+8¢ oò 5¢ floppù diskettes.
+.paŠFORMATDJ.COM
+
+Aó shippeä froí thå diskettå manufacturers¬  disketteó maù oò maù 
+noô contaiî data®   Tï insurå theså disketteó wilì bå ablå tï  bå 
+reaä  bù  CP/M¬  theù  musô bå initializeä  oò  formatteä  first®  
+Remebeò thaô formattinç eraseó ALÌ datá oî youò diskettes®  NEVEÒ 
+FORMAT THE SOFTWARE DISTIRBUTION DISKETTES!
+
+Thå  FORMATDJ.COÍ prograí wilì bå useä tï initializå eitheò 5¢ oò 
+8¢  disketteó  foò uså witè youò system®   Iô ió recommendeä  thaô 
+yoõ  formaô somå disketteó tï becomå familiaò witè thió  program®  
+You'lì  probablù  wanô somå disketteó formatteä tï bacë  uğ  youò 
+softwarå  anä  datá oî youò harä disë froí timå tï  timå  anyway®  
+Thå prograí ió invokeä bù typing:
+
+                    FORMATDJ       <CR>
+
+wherå <CR¾ indicateó typå á carriagå return®  Thå prograí ió menõ 
+driveî  buô  herå arå somå pointers:
+
+
+
+Initializing 8" Floppy Diskettes
+
+Iæ yoõ wisè tï formaô 8¢ diskettes¬  selecô thå IBÍ ("I"©  formaô 
+option®   Yoõ wilì theî bå presenteä witè thå questioî "Singlå oò 
+Doublå Denssity?¢  Mosô peoplå wilì selecô doublå densitù aó thió 
+allowó maximuí datá storage®  Singlå densitù woulä bå choseî onlù 
+becuaså  iô  guaranteeó maximuí compatabilitù witè otheò 8¢  CP/Í 
+systems®   Thå  useò ió theî presenteä witè thå optioî oî  sectoò 
+size®  Agaiî mosô customeró wilì elecô thå 102´ bytå optioî aó iô 
+allowó maximuí storagå capacity.
+
+NOTEº  Iæ  yoõ  wisè  tï puô á thå CP/Í operatinç systeí  oî  thå        
+       floppù  disë  yoõ  musô selecô thå  doublå  density¬  102´        
+       Bytå  option®   Yoõ maù theî uså SYSGEÎ tï writå thå  CP/Í        
+       systeí oî thå firsô twï trackó oæ thå floppy®   Alsï  notå        
+       thaô  thå Microniø Operatinç Systeí (MOS©  formaô  assumeó        
+       thå doublå density¬ 51² Bytå sectoò formaô foò filå systeí 
+       diskettes.
+
+
+
+Formatting a 5" diskette
+
+Iæ  yoõ wisè tï formaô á 5¢ diskettå selecô thå Nortè Staò  ("N"© 
+optioî froí thå menu®  Thå prograí wilì theî prompô foò responseó 
+foò options®   Mosô peoplå wilì selecô thå doublå density¬ doublå 
+sided¬  3µ track¬  CP/Í formaô aó thió wilì allo÷ maximuí storagå 
+capacitù  aó  welì  aó compatabilitù witè  thå  Nortè  Staò  CP/Í 
+system®   Pleaså notå thaô yoõ musô uså doublå sideä disketteó iæ 
+yoõ trù tï formaô usinç thå doublå sideä option®   Alsï notå thaô 
+thå  Microniø  Operatinç Systeí useó doublå density¬  doublå  (oò 
+single© sided¬ 4° track¬ CP/Í formaô disketteó foò filå systems.
+Š
+Formatting Errors
+
+Normallù  thå  FORMATDJ.COÍ  prograí wilì prinô thå tracë  iô  ió 
+formattinç anä theî wilì gï bacë anä reaä thå diskettå tï  verifù 
+thaô  therå arå nï erroró oò flawó iî thå media®   Iæ aî erroò ió 
+reported¬ iô wilì lisô thå tracë number®  Iô ió likelù thaô therå 
+is a media flaw in the diskette and another should be used.
+
+Thå  prograí wilì alsï returî aî erroò iæ thå diskettå ió  "Writå 
+protected"®  Foò ¸ ¢ disketteó thió meanó thå writå protecô notcè 
+haó noô beeî covered®   Foò 5¢ thió meanó jusô thå  oposite¬  thå 
+write protect notch IS covered.
+
+Iî  additioî tï theså errors¬  thå "Drivå noô ready¢ messagå wilì 
+bå displayeä iæ thå wronç drivå ió selecteä oò á diskettå ió  noô 
+in the disk drive.
+
+Foò  D3Á  anä  D3Ã  systems¬  thå floppù drivå  internaì  tï  thå 
+computeò is Drive 0.  
+
+
+
+
+FORMATMW.COM  (Formatting the hard disk)
+
+Aó shippeä froí thå factory¬ alì harä diskó wilì bå formatteä foò 
+youò  particulaò configuratioî (CP/Í oò MICRONIX)®   Iî addition¬ 
+thå CP/Í utilitieó anä operatinç systeí wilì havå beeî programmeä 
+ontï youò harä disë system®  Microniø baseä systemó wilì havå thå 
+harä disë completelù intiializeä witè thå Multi-useò distributioî  
+software®   
+
+          NOTE: Sincå shippinç can  sometimes cause damage to the
+                harä disë mediá surface¬  thå formaô prograí  haó 
+                beeî seô uğ tï finä theså errors®   Normallù thió 
+                prograí  ió ruî onlù oncå aó iô destroyó ALÌ  thå 
+                datá  oî  thå harä disk®   Iæ yoõ  suspecô  therå 
+                mighô bå baä datá areaó oî thå disë simplù type:
+     
+                          FORMATMW SEAGATE       <CR>
+     
+                wherå <CR¾ meanó tï typå carriagå  return®   Thió 
+                wilì  formaô  á  µ  megabytå  drivå  iî  thå  D3Á 
+                systemó foò uså witè CP/M®   Iæ yoõ arå goinç  tï 
+                bå  runninç thå Microniø  Operatinç Systeí  (MOS© 
+                on your D3A system type:
+
+                     FORMATMW SEAGATE SIZE 512 SKEW 6     <CR>
+
+.paŠ                Iæ  yoõ arå goinç tï ruî CP/Í oî youò D3Ã  systeí 
+                with the 16 megabyte hard disk simply type:
+
+                          FORMATMW CMI       <CR>
+
+                Iæ  yoõ arå goinç tï bå runninç Microniø  oî  yoõ 
+                D3C system type:
+
+                     FORMATMW CMI SIZE 512 SKEW 6      <CR>
+
+                Fulì  detailó oî thå FORMATM× prograí arå oî  thå 
+                CP/Í  distributioî  diskettå  iî  á  filå  calleä 
+                FORMATMW.DOC®  Usinç thå CP/Í "TYPE¢ command¬ yoõ 
+                maù looë aô thió file.
+
+
+
+
+MOVCPM.COM
+
+Thå CP/Í prograí MOVCPM.COÍ haó beeî supplieä oî youò CP/Í systeí 
+diskettå tï allo÷ yoõ tï modifù thå memorù size®   Iî additioî tï 
+thió  thå prograí wilì allo÷ thå re-configuratioî oæ youò  systeí 
+tï  accomodatå  youò  harä  disk®   Iæ yoõ  wisè  tï  generatå  á 
+backuğ foò youò CP/Í systeí diskettå yoõ musô formaô thå diskettå 
+firsô  anä  theî  copù thå CP/Í operatinç systeí ontï  thå  firsô 
+trackó  oæ  thå diskette®   Thå MOVCPÍ prograí ió  parô  oæ  thió 
+procedure as well.  To begin, type:
+
+                           MOVCPM * *
+
+Thió wilì re-arrangå thå memorù imagå oæ CP/Í foò  á 64Ë system.
+Iæ  yoõ  arå generatinç á systeí foò á µ Megabytå  harä disë  (tï 
+allo÷ direcô "booting¢ froí thå harä disk© yoõ musô type:
+
+                           MOVCPM5 * *
+
+for a D3A system.  For a D3B system you would type:
+
+                          MOVCPM10 * *
+
+For a D3C system you would type:
+
+                          MOVCPM16 * *
+
+Thió wilì re-arrangå thå currenô memorù imagå oæ CP/Í sï thaô no÷ 
+thå  harä  disë becomeó thå "A"®   D3Â anä D3Ã systemó spliô  thå 
+harä disë driveó intï ² logicaì drivesº  Á ANÄ B®  Thå 5¢  floppù 
+wilì  becomå  thå  "B¢ drivå (oò "C¢ iî thå caså oæ D3Â  anä  D3Ã 
+systems)®   Notå  thaô  thå  labeì oî thå  CP/Í  systeí  diskettå 
+indicateó  ho÷ thå driveó arå arrangeä iî youò systeí  afteò  thå 
+appropriate MOVCPM command.
+
+Thå MOVCPÍ prograí createó á verù unstablå imagå oæ thå systeí iî 
+memorù  anä iô ió assumeä thaô  thå SYSGEÎ commanä wilì  bå  useä Šimmediately to write the system out to the desired drive.
+
+
+
+SYSGEN.COM
+
+Thå SYSGEN.COÍ prograí supplieó á prompô askinç wherå thå datá tï 
+writå ontï thå diskó wilì bå takeî from®  Iî thå caså froí above¬ 
+the system will be in memory so just type <CR> .
+
+Thå  prograí  wilì theî prompô foò destinatioî  drive®   Aô  thió 
+point (assuming a MOVCPM was executed from above) type:  
+
+                    A  <CR>
+
+The system will then be written onto the hard disk.
+
+
+STAT.COM
+
+Thå  STAÔ  commanä  ió useä tï aiä yoõ iî  determininç  ho÷  mucè 
+storagå ió lefô oî youò floppù oò harä disk®  Tï uså thå command¬ 
+type:
+
+                         STAT      <CR>
+
+Thå  resultó  oæ thå commanä arå expresseä iî termó oæ  Ë  bytes®  
+Everù charcateò storeä oî á disë ió exactlù onå bytå  long®   Thå 
+"K¢ representó onå thousanä bytes®   Thå STAÔ commanä alsï allowó 
+yoõ tï finä ouô thå formaô detailó abouô youò disë bù typing:
+
+                       STAT  DSK:     <CR>
+
+Thå  commanä  wilì  prinô  ouô detaileä  imformatioî  abouô  youò 
+diskettå  oò harä disë drive®   Staô haó otheò functionó  besideó 
+theså  whicè  arå  detaileä  iî thå  Digitaì  Researcè  CP/Í  2.² 
+Techincal Manual.
+
+
+BOOTMW.COM
+
+Thå  BOOTMW.COÍ  prograí  wilì theî tesô thå abovå  procedurå  bù 
+attemptinç tï booô ofæ thå harä disk®  Provideä yoõ havå followeä 
+thå  stepó above¬   thå CP/Í signoî messagå wilì appeaò  anä  thå 
+currenô "A¢ drivå wilì bå thå harä disk®  Foò D3Á systemó thå "B¢ 
+drivå  wilì  bå thå 5¢ floppù disk®   Buô sincå thå D3Â  anä  D3Ã 
+systemó devidå thå physicaì harä disë intï ² logicaì drives¬ botè 
+thå  "A¢  anä "B¢ driveó arå thå harä disë witè thå 5¢ floppù  aó 
+the "C" drive.
+
+Thå  D3Â systeí haó ¸ megabyteó oî thå "A¢ drivå anä ²  megabyteó 
+on the "B" drive.  The D3C system has 8 megabytes on both drives.
+
+
+PIP.COMŠ
+PIĞ ió aî acronyí foò Peripheraì Intercahngå Prograí anä ió  useä 
+tï  movå fileó froí eitheò á diskettå oò devicå tï anotheò devicå 
+oò diskette®   Althougè mosô commonlù useä foò copyinç fileó froí 
+onå disë tï anotheò (eg®  makinç floppù disë backupó oæ youò harä 
+disk© thå PIĞ prograí haó á hosô oæ options®   Theså arå detaileä 
+iî  thå  CP/Í Referencå manual®   Á typicaì examplå  oæ  thå  PIĞ 
+commanä mighô looë like:
+
+               PIP A:=B:*.*[v]
+
+whicè meanó copù alì thå fileó oî thå CP/Í "B¢ drivå tï thå  CP/Í 
+"A¢  drive®   Thå "*¢ characteò ió useä aó á wilä carä optioî anä 
+wilì matcè alì thå files®   Detailó oî thå wilä carä optionó  arå 
+iî thå CP/Í Referencå Manual®   Iæ thå filå doeó noô exisô oî thå 
+destinatioî drivå iô wilì bå created®  Iæ thå filå alreadù existó 
+oî thå destinatioî drive¬  iô wilì simplù bå copieä over®     
+
+Thå [vİ optioî telló PIĞ tï verifù thaô eacè filå haó beeî copieä 
+completelù anä withouô error®   Useró arå urgeä tï alwayó  selecô 
+thå [vİ optioî tï insurå datá integrity.
+
+Aô  thió poinô yoõ arå readù tï starô puttinç  youò  distributioî 
+fileó ontï thå harä disk®   Puô thå CP/Í diskettå intï thå floppù 
+drive and type:
+
+                  C:PIP A:=C:*.COM[v]      <CR>
+
+Thió wilì loaä thå PIP.COÍ prograí froí thå floppù anä proceeä tï 
+copù alì thå executablå fileó froí thå floppù ontï thå harä disk.
+You may then want to type:
+
+                  PIP A:=C:*.DOC[v]        <CR>
+
+This will place all the documentation files onto the hard disk. 
+
+Aô  thió poinô yoõ arå readù tï puô alì thå distributioî softwarå 
+onto your hard disk.
+
+
+                    The Distribution Software
+
+Thå  Morro÷  Designó Decisoî ± computeró (D3Á anä D3C© arå  beinç 
+shippeä  witè  severaì freå softwarå  packages®   Theså  packageó 
+providå  softwarå tooló tï makå thå Decisioî ± intï aî  extremelù 
+powerfuì system®  Thå freå softwarå includes:
+
+MBASIÃ     -    Microsofô Basiã interpreteò wicè haó  becomå  thå 
+                industry standard for CP/M based Basics.
+
+
+OBASIÃ     -    Aî  extendeä  precisioî  versioî  oæ  thå  MBASIÃ 
+		interpreter program.
+
+BaZiã      -    Á  dialecô  oæ thå Basiã languagå writteî  tï  bå Š                compatiblå witè Nortè Staò Basiã aî optimizeä foò 
+                thå Z8° microporcessoò chip.
+
+
+WORDSTAÒ   -    Thå  industrù standarä worä  processinç  softwarå 
+                Versioî 3.0®   Thió prograí allowó useró tï edit¬ 
+                print and / or store documents, letters etc. 
+
+
+CORRECT-IÔ  -   Thió  prograí  wilì comparå  thå  texô  yoõ  havå 
+                createä  usinç Wordstaò oò anotheò editoò  tï  aî 
+                80,00° worä dictionarù foò correcô spelling® 
+
+LogiCalã   -    Aî  "Electroniã Spreadsheet¢ prograí tï helğ  yoõ 
+                answeò thå "Whaô If¢ questionó commoî iî businesó 
+                managemenô anä planning.
+
+Pearì      -    Thå  Personaì Pearì Databaså  managemenô  system®  
+                Thió prograí wilì helğ yoõ keeğ tracë oæ records¬ 
+                accountó anä otheò typeó oæ imformation®   Iô caî 
+                helğ   yoõ   generatå  formó   tï   handlå   youò 
+                imformatioî anä generatå reports.
+
+
+
+Iî  mosô caseó thå useò wilì simplù "PIP¢ alì thå fileó froí eacè 
+oæ thå distributioî disketteó onto thå harä disk®  
+
+
+                               D3A
+
+
+Witè  thå harä disë aó drivå "A"¬  yoõ caî no÷ begiî copyinç  thå 
+softwarå  distributioî  disketteó  ontï  thå  harä  disk®   Placå 
+distributioî diskettå #± iî thå floppù drive®   Iæ yoõ havå aî  µ 
+Megabytå harä disë (D3A© simplù type:
+
+                    PIP A:=B:*.*[V]     <CR>
+
+Thió  wilì  copù alì thå softwarå froí thå floppù ontï  thå  harä 
+disk®   Repeaô  thå proceedurå foò distributioî disketteó #²  anä 
+#3.
+
+
+                               D3C
+
+
+If you have a 16 Megabyte hard disk system (D3C) simply type:
+
+                    PIP A:=C:*.*[V]     <CR>
+
+whicè  wilì copù alì thå softwarå ontï thå "A¢ drivå oæ thå  harä 
+disk®  Agaiî repeaô thió proceedurå foò distributioî disketteó #² 
+and #3.
+ŠPearì Disketteó #4,µ anä ¶ wilì bå copieä ontï thå harä disë witè 
+thå  helğ oæ thå Pearì WELCOME.COÍ program®   Thå proceedurå  foò 
+this is detailed later in this document.
+
+Eacè onå oæ thå applicatioî programó containó severaì fileó whicè 
+arå  asociateä  witè iô (anä necessarù foò itó  operation)®   Thå 
+followinç  tablå  listó theså programó anä  thå  asociateä  fileó 
+whicè  accompanù thaô softwarå package®   Theså fileó shoulä  no÷ 
+all be on your hard disk:
+
+
+                             MBASIC
+
+mbasic.com      obasic.com      rantest.bas
+
+
+
+                              BaZic
+
+bazconfi.doc    bazic12.com     cpm.002         menu.002        write.002
+bazic08.com     bazic14.com     crt.002         merge.002       zipc.002
+bazic10.com     check.002       fileset.002     sort.002
+
+
+
+                            WORDSTAR
+
+example.txt     instws.com      wsmsgs.ovr      wsovly1.ovr     wsu.com
+
+
+                           Correct-It
+
+auxdict.txt     correct.doc     dictedit.com    emptydic.bin    lookup.com
+correct.com     dict.bin        dindex.bin      fixup.com
+
+
+
+                            LOGICALC
+
+balsheet.lcf    lc.ovl          lcdump.ovl      lcset.com       lcset.ovl
+lc.com          lcdump.com      lcmask.msk      lcset.dat
+
+
+
+Afteò  copyinç alì thå softwarå ontï youò harä disë thå  Wordstaò 
+anä  Logicalã  programó musô bå "Installed¢ foò  youò  particulaò 
+hardware environment.
+
+.paŠ                       Installing Wordstar
+
+Thå  Wordstaò  progaí requireó installatioî foò  youò  particulaò 
+environmenô  beforå actuaì worä processinç caî  begin®   Microprï 
+supplieó thå progaí WSINST.COÍ foò thió purpose®   Froí thå  CP/Í 
+prompô  typå  WSINSÔ  anä á carriagå  return®   Thå  installatioî 
+prograí wilì theî begiî execution®    
+
+Thå   firsô  selectioî  asë  yoõ  iæ  thió  ió  thå  firsô   timå 
+installation®  Sincå iô is¬ typå "Y¢ foò yes.
+
+Nexô  thå prograí wilì prompô yoõ foò whicè typå oæ terminaì  yoõ 
+wilì bå using®   Selecô thå terminaì yoõ havå purchaseä witè youò 
+system from one of the available on the menu.  
+
+     NOTEº   Iæ  yoõ havå purchaseä á Morro÷ Designó MD2°  oò 
+             MD5°  terminal¬  selecô thå ADM3± optioî (Optioî 
+             "C"©  froí  terminaì menõ #1.
+
+Thå installatioî program wilì theî asë yoõ tï selecô á printeò tï 
+bå useä witè Wordstar®   Mosô peoplå shoulä selecô thå "A¢ optioî 
+foò  anù  teletype-likå printer®   Iæ youò printeò  supportó  thå 
+"extended" features you may elect to make an alternate selection.
+
+Nexô  thå  prograí wilì asë whaô typå oæ handshakå  youò  printeò 
+requires.  Answer "N" to this question.
+
+Thå  prograí  wilì  theî asë whaô typå oæ  printeò  interfacå  ió 
+desired®   Answeò  "L¢ tï thió questioî becauså alì  thå  printeò 
+interface is handled through the CP/M LIST device.
+
+Thå  nexô questioî dependó upoî whaô additionaì modificationó maù 
+bå requireä foò á custoí installation®   Mosô peoplå wilì  answeò 
+"Y¢  tï thå questioî "Arå alì thå modificationó complete¢ anä thå 
+Wordstar program will then be configured for your environment.
+
+       NOTE:  Foò  useró  oæ thå MD2° terminaì  therå  IÓ  aî 
+              additionaì  modificatioî  requireä  sï   answeò                
+              "N¢  tï  thå  abovå  questioî  anä  proceeä  aó 
+              follows:
+
+               1® Thå  prograí wilì prompô yoõ foò aî addresó tï 
+                  change.  Type:   
+
+                          CB4LFG:    <CR>
+                  
+               2® Thå  prograí wilì prinô thå  currenô  contentó 
+                  (00) anä yoõ shoulä replù bù typingº    
+
+                           FF      <CR>
+
+               3. Next type:       0    <CR>
+                  indicatinç    yoõ   arå   througè   witè    thå 
+                  modifications®    
+Š               4®  No÷ typå "Y¢ indicatinç yoõ arå finisheä  witè 
+                   thå installatioî procedures®  Thå prograí wilì 
+                   no÷   bå  installeä  correctlù  foò  thå  MD2° 
+                   terminal®    
+
+Froí  thió  poinô oî thå Wordstaò prograí wilì bå configureä  foò 
+youò  terminaì  anä printeò environment®   Wheneveò yoõ  wisè  tï 
+enter the Wordstar program simply type:
+
+               WS        <CR>
+
+froí thå CP/Í prompô anä thå prograí wilì begiî execution®   Notå 
+thaô  thå followinç prograí fileó musô bå residenô oî á drivå foò 
+Wordstar to function correctly:
+
+                WS.COM   WSMSGS.OVR   WSOVLY1.OVR
+
+
+
+
+
+
+
+                       Installing Logicalc
+
+Logicalã  alsï supplieó aî installatioî prograí tï configurå  thå 
+prograí tï youò hardwarå environment®  Thå prograí ió "LCSET.COM¢ 
+and is executed by simply typing:    
+
+                         LCSET     <CR>
+
+froí thå  CP/Í prompt®  Thå prograí wilì theî querù aó tï whetheò 
+thió ió á firsô timå installation®  Responä witè á "Y¢ aó iô ió á 
+first time installation.
+
+
+Nexô  thå  prograí wilì prompô yoõ foò thå typå oæ  terminaì  yoõ 
+wilì  bå usinç witè thå program®   Foò useró oæ thå MD2° oò  MD5° 
+terminaló  selecô thå appropriatå optioî froí terminaì menõ  "B"®  
+Iæ  youò terminaì ió noô aî MD2° oò MD5° selecô thå optioî  whicè 
+matcheó  youò terminal®   Iæ youò terminaì ió noô listeä  iî  thå 
+menõ  yoõ musô selecô thå optioî whicè mosô closelù matcheó  youò 
+terminaì anä theî refeò tï Appendiø Â oæ thå LogiCalã manual.
+
+To then run the LogiCalc program simply type:   
+
+                           LC    <CR>
+
+froí thå CP/Í prompô anä thå prograí wilì begiî execution®   Notå 
+thå  followinç  Logicalã fileó musô bå oî yoõ workinç  drivå  foò 
+LogiCalc to execute:
+
+                      TERMCAP.SYS    LC.COM
+
+Š
+                         Personal Pearl
+
+Personaì Pearì ió á datá baså managemenô softwarå package®  Pearì 
+ió  distributeä  oî threå µ incè disketteó  labeleä  Distributioî 
+volumeó  ´ - 6®   Pleaså reaä chapteró onå anä twï oæ  thå  Pearì 
+Useò Referencå Manual‚ beforå continuing.
+
+
+
+                        Installing Pearl
+
+
+Personaì  Pearì requireó aî installatioî procedurå slightlù  morå 
+elaboratå  theî thå otheò softwarå packageó primarilù duå tï  thå 
+sizå anä complexitù oæ thå package®   Thå Personaì Pearì  packagå 
+requires approximately 700K of storage.  
+
+Tï  accomodatå  this¬  thå softwarå haó beeî senô congfigureä  tï 
+residå  oî thå "A¢ drivå oæ youò systeí (which¬  afteò  executinç 
+thå BOOTMW.COÍ program¬  wilì bå youò harä disk.©  Personaì Pearì 
+ió  supplieä  witè  aî menu-driveî  installatioî  prograí  calleä 
+WELCOME.COM.
+
+Witè  thå Distributioî Diskettå #´ inserteä iî thå  floppù  drivå 
+(CP/Í  drivå "C¢ foò á 1¶ Megabytå drivå oò "B¢ foò á µ  Megabytå 
+drive) type:
+
+                         C:        <CR>
+
+                         WELCOME   <CR>
+
+Aô  thió poinô  thå installatioî prograí foò Personaì Pearì  wilì 
+begiî executuion®   Iô wilì displaù oî thå screeî á terminaì menõ 
+selectioî chart®   Selecô thå namå oæ thå terminaì whicè ió tï bå 
+useä  witè Personaì Pearl®   Iæ yoõ havå á Morro÷ MDT2°  terminaì 
+selecô  optioî  31®   Iæ yoõ havå á Morro÷ MDT5° terminaì  selecô 
+option 30.  After you've selected your terminal type:
+
+                              <CR>
+
+Aô  thió  poinô  Pearì wilì pauså á momenô  anä  theî  prinô  thå 
+Personaì  Pearì  Welcomå Logo®   Afteò anotheò brieæ  pause¬  Thå 
+program will print the Welcome Services Menu.
+
+Thió  menõ allowó thå useò ² options®   Thå Demonstratioî  optioî 
+("D"© allowó thå useò tï ruî á demonstratioî oæ thå Pearì prograí 
+whicè  highlightó  somå oæ Pearl'ó  manù  features®   Thå  seconä 
+option¬  Personalizatioî ("P"© ió thå optioî whicè wilì allo÷ yoõ 
+to copy your master floppies onto your hard disk.  Type:
+
+                         P         <CR>
+
+Personaì  Pearì wilì theî presenô yoõ witè thå "Gettinç Underway¢ 
+menu.  From this menu you are allowed to:Š
+          STEP 1    -    Make working copies
+          STEP 2    -    Personalize working copies
+Optional  STEP 3    -    Verify Program Files
+Optional  STEP 4    -    Change terminal or system configuration
+
+Since we are interested in making working copies type:
+
+                         1         <CR>
+
+Personaì Pearì wilì theî presenô yoõ witè thå workinç copù  menu®  
+Thió   menõ   allowó  foò  floppù  ("1"©  oò  harä   disë   ("2"© 
+configurations.  Select hard disk by typing:
+
+                         2         <CR>
+
+Followinç  thió  menõ therå wilì bå twï morå explanatorù  screenó 
+which will prompt you to type <CR> after you have read them.
+.paŠPersonaì  Pearì  wilì theî begiî tï copù alì thå  fileó  ofæ  thå 
+Distributioî  Diskettå £ ´ ontï thå harä disë (printinç eacè namå 
+aó iô ió copied)®   Wheî thå contentó oæ thå firsô diskettå  havå 
+beeî  copied¬  thå  Welcomå  prograí wilì prompô  yoõ  tï  inserô 
+Distributioî diskettå µ anä theî 6®  Alì thå follwoinç fileó wilì 
+now be resident on your hard disk (drive "A").
+
+
+                   5" Distribution Diskette #4
+                        Pearl Disk 1 of 3
+
+calendr.d00    calendr.dir    calendr.e00    calendr.l00
+calendr.s00    cash.d00       cash.dir       cash.e00
+cash.l00       cash.s00       daily.m00      daily.r00
+deduct.m00     deduct.r00     diary.m00      diary.r00
+expense.m00    expense.r00    history.m00    history.r00
+install.dat    journal.m00    journal.r00    labels.m00
+labels.r00     ledger.m00     ledger.r00     pearl.dir
+pearlfm.com    people.d00     people.dir     people.e00
+people.l00     people.s00     phone.m00      phone.r00
+profile.m00    profile.r00    psort.com      psort.lib
+welcome.com    welcome.lib    welcome.pdl 
+
+
+                   5" Distribution Diskette #5
+                        Pearl Disk 2 of 3
+
+pearl.a00      pearldf.com    pearldr.com    pearled.lib
+pearlfm.lib    pearlpr.com    prlhelp.txt    
+
+
+                   5" Distribution Diskette #6
+                        Pearl Disk 3 of 3 
+
+pearldf.lib    pearldr.lib    pearled.com    pearli.com
+pearli.lib     pearlpr.lib    makelcf.com    
+
+
+Followinç  completioî  oæ  thå  copyinç  procedure¬  thå  Welcomå 
+prograí  wilì  theî instrucô yoõ tï "Reboot¢ youò systeí anä  loç 
+ontï thå drivå whicè wilì bå youò workinç Pearì drivå (Drivå "A"¬ 
+the hard disk).
+
+Locatå thå CP/Í "Boot¢ diskettå (#904©, puô iô intï thå floppù 
+drivå  anä closå thå dooò latch®   No÷ presó thå reseô switcè anä 
+the :FFFF prompt will appear.  Type:
+
+                         B         <CR>
+
+and CP/M will print the sign on message.  Now type:
+
+                       BOOTMW         <CR>
+.paŠThe CP/M  signon message and prompt should appear.  Type:
+
+                       WELCOME        <CR>
+
+anä thå Pearì Welcomå prograí wilì begiî executioî again®   Aó iî 
+thå abovå steps¬ selecô thå terminaì whicè yoõ wilì bå usinç witè 
+thå softwarå froí thå menõ anä typå <CR>.
+
+Afteò  á slighô pauså thå Pearì "Welcome¢ logï wilì bå  displayeä 
+anä  oncå  agaiî thå optioî "D¢ foò Demï oò "P¢  foò  personalizå 
+wilì  bå  presented®    Oncå  agaiî  selecô  thå  "P¢  optioî  tï 
+personalize.  
+
+Yoõ  wilì  no÷  bå presenteä witè thå  "Gettinç  underway¢  menu®  
+Selecô  thå #² optioî froí thió menõ tï personalize®   Froí  thió 
+poinô follo÷ thå screeî prompts®   Wheî prompted¬  typå thå  namå 
+yoõ  wisè tï appeaò iî youò personalizeä copieó oæ Pearì  (eitheò 
+youò namå oò businesó name© anä theî typå <CR>®  Thå prograí wilì 
+theî  personalizå  youò  fileó  anä returî yoõ  tï  thå  "Gettinç 
+underway" menu when finished.
+
+Aô  thió timå iô ió recommendeä yoõ ruî optioî ³ froí  thå  menu¬ 
+filå verification®   Thió prograí wilì verifù alì thå Pearì fileó 
+arå  presenô  anä thaô theù havå beeî  copieä  correctly®   Afteò 
+typinç  "3¢ thå prograí wilì prompô yoõ foò whicè fileó yoõ  wanô 
+tï verify®  Typå "W¢ foò workinç disk®  Yoõ wilì theî bå prompteä 
+foò  drive®   Selecô  "A¢ aó thå workinç fileó arå oî  youò  harä 
+disk, the CP/M "A" drive.
+
+Afteò verification¬ thå Pearì installatioî proceedurå ió completå 
+anä  Pearì  ió readù tï run®   Simplù keeğ typinç thå ESCAPÅ  keù 
+untiì  thå  welcomå prograí returnó yoõ tï thå CP/Í  "A>¢  prompô 
+(abouô  ´  screenó shoulä gï  by)®  NOTEº  throughouô  thå  Pearì 
+software¬ thå ESCAPÅ keù wilì normallù returî yoõ tï thå previouó 
+menu.
+
+No÷ thaô thå installatioî ió complete¬  yoõ shoulä begiî witè thå 
+Pearl tutorial in chapter 3 of the User Reference Manual 
+
+
+
+
+
+
+
+
+                  Getting Your Printer Working
+
+
+
+
+
+                  Hard Disk Backup Proceedures
+
+Š
+

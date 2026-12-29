@@ -1,0 +1,195 @@
+
+
+                               S-100
+
+ª Populaò OEÍ bus
+
+ª Mosô varietù oæ microprocessoò implementations
+
+ª IEEÅ standard
+
+ª Extremelù welì defineä anä easù tï conform
+
+ª Nï changå iî ouò hardwarå designs
+
+ª Onlù onå Unisofô UNIØ port
+
+ª Mosô populaò multi-processoò environment
+
+ª Gooä DMÁ devicå support
+
+ª 2´ biô addressinç (fitó welì witè 68Ë devices)
+
+ª Difficulô tï cooì becauså oæ onboarä regulatoró althougè  theså 
+  reducå totaì systeí noise.
+
+ª Mosô compacô buó (althougè thió limitó layouts)
+
+ª Oveò 5° boarä manufacturers
+
+ª Populaò iîternationally
+
+ª Widesô varietù oæ deviceó supported
+
+ª Highesô  incompatabilitù  factoò  duå  tï  oldeò  noî-standarä 
+  designs
+
+ª Nï chiğ manufactureò supporô (oò competition)
+
+ª Probablù 500,00° unitó iî fielä (Microsystemó estimate)
+
+ª Magazinå support
+
+ª Designeró anä technicaì stafæ shortages
+
+ª Easiesô tï implemenô variouó processors
+
+ª Nï rooí foò 3² bit
+
+ª  Mosô  operatinç  systemsº  CP/M¬  MP/M¬  OASIS¬  IDRIS¬  UNIX¬ 
+   TURBODOS¬  CPM68K¬ CPM86¬ MPM816¬ CONCURRENÔ CPM86¬  MSDOS¬  Ğ 
+   SYSTEM¬ FORTH¬ NDOS¬ CDOS
+
+
+
+Š                             MULTIBUS
+
+ª  Mosô populaò OEÍ bus
+
+ª  Fullù regulateä supplies
+
+ª  Mosô populaò 6800° anä 6801° bus
+
+ª  1603² implementation
+
+ª  Populaò multé-processoò environment
+
+ª  Seconä mosô populaò 808¶ bus
+
+ª  Largeò layouô areá (holdó abouô 30¥ morå chips
+
+ª  Easieò tï cool
+
+ª  Nï rooí foò 3² bit
+
+ª  Widå varietù oæ deviceó supported
+    1© SMÄ anä higè performancå disë controllers
+    2© Tapå controllers
+    3© ECÃ memorù (uğ tï á Mbyte)
+    4© Higè capacitù videï boards
+    5© Etherneô controllers
+    ¶© Smarô SASÉ controllers
+    7© Iî circuiô emulatoró anä debuggers
+
+
+ª Designeró anä technicaì peoplå mosô availablå oæ busses
+
+* Roughlù samå cosô aó S-10° wheî regulatoró arå considered
+  possiblù 15¥ morå becauså oæ sizå anä fingers
+
+ª Easù anä cheağ solutioî tï á Unisofô UNIØ port
+
+ª IEEE-79¶ standarä buô somå vagarieó exisô iî implementations
+
+ª Easiesô buó tï migratå froí S-100
+
+
+
+.paŠ                                VME
+
+ª Truå 3² biô buó 
+
+ª Internationaì "Eurocard¢ forí factoò (doublå anä triple)
+
+ª Populaò witè 6800° anä 68010
+
+ª NSÃ 1603² implementation
+
+ª Morå expensivå thaî multibus
+
+ª Nï  IEEÅ  standarä  ­ supporteä  bù  Motorola¬  Signeticó  anä 
+  Phillips
+
+ª Noô  á  loô oæ deviceó supporteä ­  mostlù  foò  onå  supplieò 
+  systems
+
+ª Timinç noô welì specifieä anä noô easilù adapteä tï 808¶ type
+  processors.
+
+ª Harä tï movå ouò designó to
+
+
+
+                                DEC
+
+ª Welì defined
+
+ª Populaò witè OEM
+
+ª Verù difficulô tï movå ouò designó to
+
+ª Patenô oî backplanå bù DEC
+
+ª Welì establisheä market
+
+ª Multitudå oæ deviceó supported
+
+ª Otheò thaî DEÃ¬ fe÷ other micro-processoò implementations
+
+ª Nï IEEÅ standard
+
+ª Expensive
+
+
+
+.paŠ                             Versabus
+
+
+ª Manù 6800° implemetations
+
+ª Largå boarä (morå expensive)
+
+ª Nï IEEÅ standard
+
+ª Majoò supporô bù Motorolá anä smalì OEMs
+
+ª Fe÷ systemó anä devices
+
+ª Iî circuiô emulatoró anä devlopemenô systems
+
+ª Largelù replaceä bù VMÅ includinç VME
+
+
+
+
+                              PÃ BUS
+
+
+ª Nï IEEÅ standard
+
+ª Noô welì defined
+
+ª Nï DMÁ oò sophisicateä interrupô structure
+
+ª Limiteä boarä capacity
+
+ª Multiplå vendoró anä device support
+
+ª ± Mbytå addresó limited
+
+ª ¸ biô datá patè only¬ nï 1¶ biô oò 3² biô data
+
+ª Difficulô foò otheò thaî 808¸ 
+
+ª Severelù limiteä foò ouò muliô user/processoò architecture
+
+ª Difficulô UNIØ port
+
+ª Mosô populaò buó (now)
+
+ª Magazinå support
+
+ª Oveò 10° manufactureró (accordinç tï BYTE)
+
+æ thå boardó anä  planneä 
+á returî triğ tï updatå theiò boards® Iî thå meantimå theù  c

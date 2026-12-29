@@ -1,0 +1,56 @@
+               A P P L I C A T I O N    N O T E   2
+
+
+PRODUCT:   HDCA-4 and HDCA-4a
+
+SUBJECT:   HDCA-4 and HDCA-4a compatibility with
+           HDCA-3 and earlier revision boards.
+
+DATE:      July 21, 1982
+
+
+
+
+
+
+BACKGROUNDº    Revisionó  ´  anä 4á oæ thå HDCÁ Winchesteò  disë 
+               controlleò   havå  beeî  changeä  tï   allo÷   thå 
+               controlleò  tï bå issueä overlappeä seeë commands®  
+               Iî  thå revisioî ³ anä earlieò boards¬  anytimå  á 
+               ne÷ commanä waó issueä tï thå controller¬ thå seeë 
+               donå  biô (includinç thå seeë donå interrupt©  waó 
+               reset®   Thió  ió  particularlù annoyinç wheî  thå 
+               softwarå haó issueä á seeë commanä tï á  drivå anä 
+               theî  issueó thå controlleò anotheò commanä  (e.g® 
+               reaä  oò  writå froí anotheò drivå oò  changå  thå 
+               header/datá  pointeò iî preparatioî foò á reaä  oò 
+               write)®  Aó sooî aó thå ne÷ commanä ió issued¬ thå 
+               seeë  donå biô ió cleared®   Iæ thå seekinç  drivå 
+               finisheó itó seeë beforå thå commandó arå  issued¬ 
+               the seek done interrupt and status will be lost.
+
+               Thå morå ideaì situatioî woulä bå tï havå á manuaì 
+               cleaò oæ thió biô independenô oæ thå commanä port®  
+               Oî revisioî ´ anä 4á boards¬ thå biô ió cleareä bù 
+               readinç  porô  baså « ² (52è foò  standarä  Morro÷ 
+               Designó software)®   Anù software¬  writteî bù thå 
+               customer¬  whicè  issueó overlappeä  commandó  anä 
+               useó  thå seeë donå statuó oò interrupô shoulä  bå 
+               modifieä tï reaä thió porô wheî iô ió necessarù tï 
+               cleaò thå bit.
+
+               Iæ iô ió impossiblå foò á customeò tï rewritå hió 
+               softwarå writteî foò thå HDCA-³ controlleò  methoä 
+               oæ  clearinç  seeë done¬  thå HDCA-´  anä  HDCA-4á 
+               boardó   maù  bå  modifieä  tï  makå  them softwarå 
+               compatiblå witè thå revisioî 3®   Thå modificatioî 
+               is quite simple an is aó follows:
+
+               1®  Removå IÃ locateä aô 9á (74LS138© anä lifô piî 
+                   9®   Re-inserô  IÃ witè piî ¹ stickinç ouô  oæ 
+                   socket.
+
+               2® Usinç á 1/² incè piecå oæ 3° g® insulateä wire¬ 
+                  jumpeò  betweeî pinó 1° anä 1´ oæ IÃ locateä aô 
+                  7a.Š                    
+

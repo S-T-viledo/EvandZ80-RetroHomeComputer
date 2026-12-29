@@ -1,0 +1,78 @@
+The followinç ió á summarù oæ thå fielä servicå triğ to: 
+
+               Compumetrics
+               750 B Camden Ave
+               Campbell, Ca. 95008
+               (408) 866-1550
+
+Date:     8/24/82                       Personnel: Bob Groppo
+                                                   Len Edmundson
+Hours:   11 AM to 3 PM
+
+Travel time:  2.5 hours
+
+
+
+
+
+Botè  Microniø systemó whicè haä previouslù beeî returneä tï  thå 
+factorù werå re-installeä aô customer'ó site®   Theså systemó haä 
+beeî  ruî continuouslù aô thå factorù foò á perioä oæ ´ dayó witè 
+nï problemó exhibited®   Thå originaì systeí waó theî broughô  uğ 
+at the customers site and exhibited no immediate problems.
+
+Thå  systeí  waó theî puô intï multi-useò modå anä thå  follwoinç 
+checks were made:
+
+     AC line voltage:  High of 117V
+                       Low of 107V
+
+Thå  AÃ linå haä á backgrounä noiså spikå ridinç oî thå AÃ signaì 
+anä synchronouó tï it® Thå spikå waó abouô 2µ Voltó anä lasteä .µ 
+ms®   Thå  spikå waó mostlù presenô buô sometimeó iô  disappeareä 
+completely.
+
+Aô preciselù ± PM¬ thå systeí stoppeä doinç keyboarä I/O®  Á stoğ 
+switcè  waó  installeä  anä  thå  CPÕ waó  founä  tï  bå  iî  thå 
+schedulinç  looğ  servicinç  keypoarä interruptó  (froí  alì  thå 
+activå ports© aó welì aó thå clock®  Thå systeí waó restarteä anä 
+dchecë waó starteä tï checë thå integritù oæ thå filå system®  Aô 
+thió  poinô  É begaî lookinç reallù closelù aô thå  AÃ  linå  anä 
+noticå  occaisionaì spikeó oæ 7µ Ö anä lastinç .µ ms®   Thå spikå 
+lasteä  oveò  severaì cycleó anä theî  disappeared®   Durinç  thå 
+occurancå  oæ onå oæ theså spikes¬  thå systeí trappeä  intï  thå 
+monitoò  ¨ prograí counteò waó 38è anä trağ waó invalid)®   Agaiî 
+thå  systeí  waó restarteä anä agaiî thå trağ occurreä  durinç  á 
+spike®   Afteò restarting¬ thå systeí diä noô faiì agaiî althougè 
+severaì  morå spikeó werå observed®   Bù 2:4µ PM¬  thå spikå  haä 
+gonå anä diä noô appeaò agaiî (wå lefô aô 3:1µ PM)®  
+
+
+
+
+
+
+ŠRecommendations: 
+
+Tï  confirí thå abovå observationó iô ió suggesteä thå poweò linå 
+bå  monitoreä  closelù (eitheò bù Ğ Ç ¦ Å oò bù usinç  á  Dranteú 
+poweò linå recorder© foò á week®   Thió wilì recorä oî papeò  thå 
+noiså spikå frequency¬ amplitude¬ duratioî anä timå oæ occurance.
+Iî addition¬ MICRONIØ caî bå seô uğ tï constantlù loç thå datå sï 
+iô  wilì  bå  evidenô wheî thå systeí dies®   Thió  caî  theî  bå 
+corralated to the line monitor recording.
+
+Witè  thió  information¬  thå propeò selectioî oæ  á  poweò  linå 
+conditioneò  anä installatioî oæ samå shoulä remedù thå  observeä 
+problems.
+
+Thå  originaì  systeí waó lefô aô thå customeò sitå alonç witè  á 
+largeò linå filteò (whicè appeareä tï filteò littlå oæ thå  abovå 
+noise)®   Thå  customeò  waó  informeä thaô thå systmå  wilì  noô 
+function reliably until the line noise problem is solved.
+
+The system should also be updated to MICRONIX 1.4 by the dealer.
+
+
+
+
