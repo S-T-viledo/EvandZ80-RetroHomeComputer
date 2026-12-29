@@ -8,7 +8,7 @@
 ; NOTE: this file defines constants only. asl requires a CPU target, so the
 ; including source must begin with ".cpu z80" (or be assembled with -cpu z80).
 ;
-; Verified against the assembled BDOS/CCP (see CPM/DESIGN.md):
+; Verified against the assembled BDOS/CCP:
 ;   CCP @ D800h  -> ccp.asm 'bdosl' = D800h+800h = E000h  (= BDOS origin) OK
 ;   BDOS @ E000h -> bdos.asm 'bios' = (E000h+D7Dh & FF00h)+100h = EE00h   OK
 ; The BIOS jump table MUST be loaded at BIOS_ORIGIN or BDOS calls jump into

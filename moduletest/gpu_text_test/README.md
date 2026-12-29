@@ -21,12 +21,8 @@ RGB332 前景/背景色和 Normal/Bold。显卡位于第一物理扩展槽，端
 | **`OS.BIN`** | **应复制到 CF 根目录的文件，含 16 字节 Z8OS 文件头** |
 | `verify.py` | 文件头/CRC 校验，以及可选的 Z80 机器码模拟验证 |
 
-当前修正版 `OS.BIN` 的载荷为 2965 字节，完整文件为 2981 字节，CRC16 为
-`018B`。重新构建后以脚本输出为准。该版本也修正了第 02 阶段的测试自身：
-发送 `02h` 后会先等待 Pending 确认，再检查 `85h`，不再依赖随机的总线同步相位。
-
 运行本目录的 `build.bat`。脚本使用 `../../z88dk/bin/z80asm.exe`，并复用
-`../../z80-os/kernel/pack_os.ps1` 生成 ROM 已支持的 Z8OS 文件头和
+`pack_os.py` 生成 ROM 已支持的 Z8OS 文件头和
 CRC-16/CCITT-FALSE。成功后必须看到 `Build successful`。
 
 载荷采用与现有 RAM 内核一致的 `org 0 / phase D000h`，不包含从 0000h 到
@@ -38,11 +34,7 @@ CFFFh 的填充；入口偏移和 BSS 大小都为 0。栈从 D000h 向低地址
 2. 将**本目录生成的 `OS.BIN`** 复制到 CF 根目录，替换同名文件。
 3. 保留卡上的 `SHELL.BIN` 即可，本测试直接运行，不加载 Shell。
 4. 安全弹出 CF，在 Z80 断电时插卡。连接串口终端，设置 115200 8N1。
-5. 确认显卡运行支持主机接口的 **Stage 3B `z80_gpu_top` 位流**，接好扩展槽和 VGA，
-   然后上电。接入带 WAIT/INT MOSFET 的扩展板时，使用已明确释放这两根线的修正版
-   位流，见 `../../Tang-nano-20k(FPGA gpu)/docs/z80-wait-release-fix.md`。
-   早期 STM32 验证位流将 pin54/75 留作内部上拉输入，可能拉低 /WAIT，导致连 ROM
-   串口输出都没有；这种情况需要更新一次 FPGA 位流，CF 测试程序仍可沿用。
+5. 确认已烧录 firmware/z80_gpu_unified.fs，再上电。
 6. 等待串口输出 `GPU BUS TEST PASS`，检查 VGA 画面。测试结束后画面保持，按系统
    Reset 可重跑。
 7. 恢复正常 OS 时，将备份的原 `OS.BIN` 放回 CF 根目录即可。
@@ -182,13 +174,3 @@ CRC、内存界限、全部 8 个阶段、最终字符/属性/边界、Busy 等�
 
 本版本上述软件验证已通过。模拟不包含真实 FPGA CDC、电平转换延迟和 VGA 扫描，
 最终以 Z80 + 显卡上板结果验收。
-
-## 实机通过与 OS 集成
-
-修正 FPGA 写入采样后，独立测试的 8 个阶段及 VGA 新画面已经在 Z80 实机全部
-通过。修正版位流及证据见 GPU 工程的 `docs/z80-write-capture-fix.md`。
-
-随后驱动已加入 `z80-os/kernel/gpu.asm`，硬件端口放在 `z80-os/common/hw.inc`，
-公开服务以追加方式加入 `z80-os/common/abi.inc`。冻结 ROM 不变，串口控制台不变；
-Shell 使用 `GPU` 命令显式测试 OS 驱动。正常部署应改用 `z80-os/kernel/OS.BIN`
-和匹配的 `SHELL.BIN`，不再把本目录的独立诊断 OS.BIN 当作日常系统文件。

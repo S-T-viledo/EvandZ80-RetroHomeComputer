@@ -1,4 +1,4 @@
-/* FAT32 reader adapted from tools/FILES.C. Only the first root cluster is playable. */
+/* FAT32 reader adapted from gpu/FILES.C. Only the first root cluster is playable. */
 #include "/LIB80/INCLUDE/GPU.H"
 #include "/LIB80/INCLUDE/STDIO.H"
 extern int h_in(unsigned int) __z88dk_fastcall;

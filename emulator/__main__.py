@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from .core.machine import Machine
-from .devices.sd import ROOT, UNIFIED, open_card
+from .devices.sd import ROOT, open_card
 from .tools.make_cf_image import software_card
 from .backends.serial_backend import SerialPortBackend, StdioBackend, FileBackend
 from .ui.vga import HeadlessRenderer, PILRenderer
@@ -56,7 +56,7 @@ def main(argv=None) -> int:
             rom = _load(ns.rom) if ns.rom else (ROOT/"rom/bin/bootrom.bin").read_bytes()
             cf_image = None
             if not ns.no_cf:
-                cf_image = _load(ns.cf) if ns.cf else software_card(ROOT/"software/bin", [UNIFIED])
+                cf_image = _load(ns.cf) if ns.cf else software_card(ROOT/"software/bin")
             card = open_card(ns.sd)
         except (OSError, ValueError) as exc:
             parser.error(str(exc))

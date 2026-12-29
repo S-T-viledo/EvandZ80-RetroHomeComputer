@@ -1,26 +1,22 @@
 # EvandZ80 Retro Home Computer
 
-Standalone source and firmware snapshot of the Z80 computer with Tang Nano 20K GPU.
-Based on main 522392b and feature/cpm-port 2dd87b5 including the local CP/M library and BIOS updates.
+一台以 Z80 为主处理器、以 Tang Nano 20K 驱动图形和声音的家用计算机。可运行原生 OS 和 CP/M 2.2。
 
-## Run on a PC
+## Windows 模拟器
 
-Use Python 3.11+ with Pillow and Tk. From the repository root run
-`python software/script/run_wizard.py --realtime` or launch `CPM/Run-Library.cmd` on Windows.
-The latter builds the A-L disk image locally using the bundled binaries.
-For a headless check run these commands in order.
+安装带 Tk 的 Python 3.11 或更高版本，执行 `python -m pip install z80 Pillow sounddevice`。下载并解压整个仓库，双击以下入口。
 
-    python software/script/run_wizard.py --test
-    python CPM/tools/build_library.py --prebuilt
-    python CPM/tools/test_library.py
+| 入口 | 使用方法 |
+| --- | --- |
+| [Run-OS.cmd](Run-OS.cmd) | 原生系统。输入 `CD /BIN`、`DIR`，再用 `RUN WIZARD.ZE` 启动程序 |
+| [Run-CPM.cmd](Run-CPM.cmd) | CP/M 软件库。输入 `TYPE START.TXT` 浏览盘符，或输入 `SX` |
 
-## Hardware and software
+点击 GPU 窗口捕获键盘，F12 释放。模拟器内的写入不会回写到软件源目录。
 
-- [Board baseline](HARDWARE-BASELINE.md) and [GAL logic](hardware/ATF22V10C). The original baseline tag and archive paths refer to the development repository.
-- [Gowin FPGA](firmware) contains the board-tested native .fs and corresponding raw .bin. The .hex files are Intel HEX encodings of the binary files starting at address zero. Use .fs for Gowin programming.
-- [Boot ROM](rom/bin) and [CF files](software/bin). Place OS.BIN and SHELL.BIN at the CF root and ZE programs with their DAT resources in BIN.
-- [System and applications](software/README.md) with host prototypes under software/src/app. Install z88dk under z88dk/ for host builds. Supply FFmpeg separately for media conversion.
-- [CP/M](CPM/README.md) includes the software library and SamaruX. For source builds run `powershell -ExecutionPolicy Bypass -File CPM/build.ps1 -Setup` then `python CPM/tools/build_library.py`.
-- [Emulator](emulator/README.md) and [module tests](moduletest).
+## 项目导航
 
-Third-party programs, archives, fonts and assets retain their respective licenses and rights. The repository MIT license applies only to original project contributions.
+- [技术介绍](doc/README.md) · [电路原理图](doc/schematics/) · [机箱与打印](3DcaseV4/)
+- [GAL](hardware/ATF22V10C/) · [FPGA](Tang-nano-20k%28FPGA%20gpu%29/) · [位流](firmware/) · [启动 ROM](rom/)
+- [原生系统](software/) · [CP/M](CPM/) · [模拟器](emulator/) · [模块测试](moduletest/)
+
+主机交叉编译使用根目录下的 z88dk。媒体转换需另装 FFmpeg。第三方程序、字体及素材保留其原有授权条款。

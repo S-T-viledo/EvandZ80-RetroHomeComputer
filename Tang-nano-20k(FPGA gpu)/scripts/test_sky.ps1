@@ -1,15 +1,15 @@
-param([string]$Bin = 'D:\evand\tools\iverilog\iverilog-v14\bin',[switch]$Loop)
+param([string]$Bin = (Split-Path -Parent (Get-Command iverilog.exe -ErrorAction Stop).Source),[switch]$Loop)
 $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
     python tools/sky_mesh.py
     if ($LASTEXITCODE) { throw 'Mesh generation failed' }
-    python ../software/script/build_host.py tools/VIEW.C impl/sky/JET.ZE tools/JET.C impl/sky/AIRFRAME.C
+    python ../software/script/build_host.py ../software/src/app/gpu/VIEW.C impl/sky/JET.ZE ../software/src/app/gpu/JET.C impl/sky/AIRFRAME.C
     if ($LASTEXITCODE) { throw 'JET build failed' }
-    python ../software/script/build_host.py tools/VIEW.C impl/sky/SOLAR.ZE tools/SOLAR.C impl/sky/ORBITS.C
+    python ../software/script/build_host.py ../software/src/app/gpu/VIEW.C impl/sky/SOLAR.ZE ../software/src/app/gpu/SOLAR.C impl/sky/ORBITS.C
     if ($LASTEXITCODE) { throw 'SOLAR build failed' }
     foreach ($app in @('BACH','ZTEST')) {
-        python ../software/script/build_host.py "tools/$app.C" "impl/sky/$app.ZE"
+        python ../software/script/build_host.py "../software/src/app/gpu/$app.C" "impl/sky/$app.ZE"
         if ($LASTEXITCODE) { throw "$app build failed" }
     }
     python -u ../software/script/test_bach.py

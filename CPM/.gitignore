@@ -1,5 +1,4 @@
 # Third-party source clones -- re-clonable via `build.ps1 -Setup`.
-# See PORTING-ANALYSIS.md for provenance and licenses.
 cpm22-asm/
 cpm-archive/
 

@@ -1,37 +1,36 @@
-# Tang Nano 20K 统一 GPU
+# Tang Nano 20K 图形、音频与 TF 控制器
 
-[下一会话交接文档](docs/gpu-v2-handoff.md) 记录了 RGB565 竖纹修复、验收步骤和后续 2D / 3D 目标。
+顶层为 `z80_gpu_unified_top`，器件为 GW2AR-LV18QN88C8/I7。直接烧录可使用 [Gowin 位流](../firmware/z80_gpu_unified.fs)。
 
-V2.0 在独立分支测试 640×480 RGB565。按 [上板验收说明](docs/unified-gpu.md) 准备 PHOTO.565 与新版 UNIFIED.ZE，按 5 看 16 位图，按 1 对照旧版。
+## 构建与验证
 
-当前基线为 `gpu-unified-v1.1`，硬件目标为改板主机 GW2AR-LV18QN88C8/I7。统一位流包含 HDMI 文本与中文绘制、2D、四路体素、图片、320×240 有声视频、独立 PCM 和三路方波加噪声。主机可直接切换应用。
+在本目录执行 `gw_sh scripts/build.tcl`。工程从 `rtl/` 读取逻辑和字模，从 `constraints/` 读取引脚及时序约束。输出为 `impl/pnr/z80_gpu_unified.fs`。复用实机布局布线参数时，将环境变量 PLACE_OPT 和 ROUTE_OPT 都设为 1。
 
-## 默认构建
+在 PowerShell 中运行 `./scripts/test_unified.ps1 -Bin C:\iverilog\bin`，按本机安装目录调整路径。仿真测试平台在 `sim/`。字模和网格生成器在 `tools/`，配套 [Z80 程序](../software/src/app/gpu/) 由主机交叉编译。
 
-从本目录运行 PowerShell。Gowin 工程 `z80_gpu.gprj` 和 Tcl 使用相同的 25 份 Verilog 源码与两份约束。构建参数以 `scripts/build_unified.tcl` 为准，默认入口 `scripts/build.tcl` 调用它。
+## Z80 端口
 
-~~~powershell
-"source scripts/build.tcl","exit" | & C:/Gowin/Gowin_V1.9.11.03_Education_x64/IDE/bin/gw_sh.exe
-./scripts/test_unified.ps1
-~~~
 
-输出为 `impl/pnr/z80_gpu_unified.fs`。仿真使用 Icarus Verilog，可通过 `-Bin` 指定安装目录。四路体素回放另需传入匹配的 `-Commands` 和 `-Frame`，生成方法见 [Sunwell](docs/sunwell.md)。
+| 端口 | 读 | 写 |
+|---|---|---|
+| 40h | GPU_STATUS | GPU_CMD（文本命令，兼容保留） |
+| 41h | GPU_DATA | GPU_DATA |
+| 42h | CUR_COL | CHAR / CUR_COL |
+| 43h | CUR_ROW | CUR_ROW |
+| 44h | GPU_MODE | GPU_MODE |
+| 45h | GPU_PAGE | GPU_PAGE |
+| 46h | CMD_FIFO free_lo | CMD_FIFO push |
+| 47h | CMD_FIFO 状态 | CMD_FIFO 控制 |
+| 48h | AUDIO_STATUS | AUDIO_INDEX |
+| 49h | AUDIO_ECHO | AUDIO_DATA |
+| 4Ah | SD_STATUS | SD_CMD |
+| 4Bh | SD_ARG_PTR | SD_ARG |
+| 4Ch | 只读扇区快照，读后自增 | 保留 |
+| 4Dh | SD_RESULT | — |
+| 4Eh | GPU_RESP_DATA | CURSOR_DATA |
+| 4Fh | GPU_RESP_LEVEL | CURSOR_PTR（任意写=复位上传指针） |
 
-## 上板和开发
 
-- [统一版指南](docs/unified-gpu.md) 包含引脚、CF 应用、TF 媒体转换、声音与读回校验。
-- [Z80 端口表](docs/port-map-v2.md) 定义 40h–4Fh 和光标命令。
-- [统一顶层](rtl/z80_gpu_unified_top.v) 连接绘图、扫描、媒体、声音和 HDMI。
-- [示例程序](tools/UNIFIED.C) 和 [转换脚本](tools/pack_unified.py) 使用统一版格式。
+文本模式通过 40h–43h 操作字符和光标。图形模式下先检查 FIFO 空间，再向 46h 连续写入命令包。应用完成绘制后切换显示页。纹理网格使用 2Bh 命令，启用深度测试时每帧先以子命令 4 清空深度缓冲。深度缓冲占用 SDRAM 700000h–74AFFFh。
 
-## 基线记录
-
-v1.1 已实机确认冷启动中文、图片和视频正常。TF 根目录需放置 HZK16.FNT，详见统一版指南。v1 实机反馈确认第三版消除了图片和视频彩点。上一版连续读卡已解决视频伴音中断。清理前的完整工程见提交 `59ef1ef`。保留的 RTL 和板级约束与该提交一致。旧演示、实验和历史备份可从该提交单独提取。
-
-实测版本文件的 SHA-256 如下。构建产物和个人媒体不随源码提交。
-
-| 文件 | SHA-256 |
-|---|---|
-| unified-cjk-v1.fs | `457643396070e2f332703092d7dc2cd6f2e82b487315631cc1cfadefd6f51d9e` |
-| unified-display-v3.fs | `00d3af3a74ddd155b599ae00f2a85ed8dd1e3db69422482751029e79906b7a77` |
-| UNIFIED.ZE | `13a5d9aaa4a37f359968274467efde67de61e1ff3134026a1eee3a790280ff45` |
+声音由七路音调和一路噪声混合，经 I²S 输出。TF 卡使用 SPI，读扇区后从 4Ch 顺序取数。中文字体文件使用 `assets/cjk/hzk16_gb2312.bin`，复制到 TF 根目录时命名为 HZK16.FNT。

@@ -14,28 +14,6 @@ PRG 逆向还原出的汇编源码——**重新汇编后与原始 PRG 逐字节
 `wizard.asm` → 用 `asm65.py` 汇编 → 与原始 PRG 逐字节对比。全部 9103 字节代码
 （19 个代码区）、数据、字符串、标签、寻址模式均验证无误。
 
-## 文件说明
-
-| 文件 | 说明 |
-|------|------|
-| `the-wizard-of-the-ages.prg` | 原始 PRG（42300 字节，加载地址 $0801） |
-| **`wizard.asm`** | **还原的汇编源码**（约 7000 行，含标签 / 注释 / `.text` 字符串） |
-| `wizard_rebuilt.prg` | 由 `wizard.asm` 汇编出的 PRG（与原始逐字节一致） |
-| `asm65.py` | 6502 汇编器：解析 `wizard.asm` → PRG（验证用） |
-| `gen_asm.py` | 生成器：从 PRG 反汇编并生成 `wizard.asm` |
-| `rec_disasm.py` | 递归反汇编器（结构分析用） |
-| `verify.py` | 一键：汇编 + 与原始 PRG 逐字节对比 |
-
-## 快速开始
-
-```bat
-python verify.py        :: 汇编 wizard.asm 并与原始 PRG 逐字节对比（推荐）
-python asm65.py         :: 仅汇编，生成 wizard_rebuilt.prg
-python gen_asm.py       :: （可选）从 PRG 重新生成 wizard.asm
-```
-
-`verify.py` 输出 `*** BYTE-IDENTICAL MATCH ***` 即表示还原正确。
-
 ## 内存地图（$0801 – $AD3A）
 
 | 区域 | 内容 |
@@ -76,20 +54,3 @@ python gen_asm.py       :: （可选）从 PRG 重新生成 wizard.asm
 | `$15` | 帧计数器（NMI 中 `INC`） |
 | `$63` | 音乐播放标志 |
 | `$B900/$BA00` | 指针表（`init_tbl` 建立） |
-
-## 关于汇编器
-
-- 本仓库自带 **`asm65.py`**（纯 Python，无需安装），已验证可把 `wizard.asm`
-  汇编成与原始 PRG 逐字节一致的 PRG。
-- `wizard.asm` 采用**标准 6502 汇编语法**（`* = $0801`、标签、`.byte/.word/.text`），
-  理论上也可用 ca65 / ACME / KickAss 汇编。本环境因权限/网络限制未能安装这些
-  工具做二次验证；如需使用，ca65 需配合链接脚本输出 PRG，ACME 可直接输出。
-
-## 说明与局限
-
-- 源码由二进制逆向还原，**功能与原始程序完全等价**（字节级一致），但并非作者
-  的原始工程：变量名 / 标签多为自动命名（`sub_XXXX`、`loc_XXXX`、`str_XXXX`），
-  仅对已确认的系统（音乐、打印、NMI、main 等）赋予了可读名称。
-- 数据区（精灵、地图、曲谱、打包数据）按原样以 `.byte` 保留，并附 ASCII 注释；
-  清晰的文本已转为 `.text`。
-- 游戏文本字符串（`str_XXXX`）可直接阅读，便于理解游戏内容。

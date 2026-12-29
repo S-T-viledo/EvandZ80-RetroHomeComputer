@@ -8,7 +8,7 @@ if not exist "%Z80ASM_EXE%" (
 pushd "%~dp0"
 "%Z80ASM_EXE%" -I.. -b -l -m -s -o=write_probe.bin write_probe.asm
 if errorlevel 1 goto failed
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0..\..\..\z80-os\kernel\pack_os.ps1" -PayloadPath "%~dp0write_probe.bin" -OutputPath "%~dp0OS.BIN" -BssSize 0 -EntryOffset 0
+python "%~dp0../pack_os.py" "%~dp0write_probe.bin" "%~dp0OS.BIN"
 if errorlevel 1 goto failed
 echo Build successful: write_probe\OS.BIN
 popd

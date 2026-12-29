@@ -1,4 +1,4 @@
-param([string]$Bin = 'D:\evand\tools\iverilog\iverilog-v14\bin',
+param([string]$Bin = (Split-Path -Parent (Get-Command iverilog.exe -ErrorAction Stop).Source),
       [string]$Commands, [string]$Frame, [string]$Photo)
 $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path -Parent $PSScriptRoot)

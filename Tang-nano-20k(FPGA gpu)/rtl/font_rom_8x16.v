@@ -8,7 +8,7 @@
 // GENERATED FILE -- both glyph banks are inlined below as initial-block
 // assignments; this module does NOT read any external .hex file, so the
 // Gowin project needs only this one source file. Regenerate with:
-//     python rtl/gen_font_hex.py
+//     python tools/gen_font_hex.py
 module font_rom_8x16 (
     input  wire       clk,
     input  wire       pixel_ce,

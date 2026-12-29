@@ -1,10 +1,10 @@
-param([string]$Bin = 'D:\evand\tools\iverilog\iverilog-v14\bin', [switch]$Loop)
+param([string]$Bin = (Split-Path -Parent (Get-Command iverilog.exe -ErrorAction Stop).Source), [switch]$Loop)
 $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
     python tools/ball_mesh.py
     if ($LASTEXITCODE) { throw 'Mesh generation failed' }
-    python ../software/script/build_host.py tools/BALL.C impl/ball/BALL.ZE impl/ball/MESH.C
+    python ../software/script/build_host.py ../software/src/app/gpu/BALL.C impl/ball/BALL.ZE impl/ball/MESH.C
     if ($LASTEXITCODE) { throw 'BALL build failed' }
     $options = @()
     if ($Loop) { $options += '--loop' }

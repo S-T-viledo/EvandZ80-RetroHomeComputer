@@ -9,7 +9,7 @@
 # Source : CPM/cpm22-asm  (clone of https://github.com/brouhaha/cpm22)
 # Tool   : CPM/build/asw  (Macro Assembler AS win32 precompiled, Alfred Arnold, GPL)
 #
-# Origins default to the P1 layout (CPM/DESIGN.md, bios/CPMCONF.INC):
+# Origins default to the memory layout (bios/CPMCONF.INC):
 #   CCP 0d800h, BDOS 0e000h, BIOS 0ee00h.  bdos.asm derives the BIOS origin
 #   from the BDOS code end, so keep -BdosOrigin 0e000h unless CPMCONF changes.
 #   NOTE: asl rejects a hex literal that starts with a letter unless it has a

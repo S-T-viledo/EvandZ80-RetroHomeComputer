@@ -1,6 +1,6 @@
 # ATF22V10C（U18 / U19）
 
-本目录严格对应 `ATF22V10C_GAL_pin_and_logic_spec_revised.md`：
+主板地址译码与总线控制
 
 - `GAL_MEM.pld`：U18；pin 23 是 PCB 未连接的 `ROM_DISABLED` 状态宏单元，不能改接到其他网络。
 - `GAL_IO.pld`：U19；完整 A0-A7 译码。`C0h-FFh` 不选择任何普通外设，供 U18 的 ROM 禁用窗口使用。pin 19 是 `/EXT_CS`；pin 20 `RAM_BANK` 固定为低，令 RAM A16=0，只使用低 64 KiB。
@@ -22,5 +22,3 @@ all memory mapping and ROM-disable behavior. Revision 04 additionally holds the
 sole CPU/system U32 buffer enabled (`DATA_OE_N=0`), preventing OE deassertion on
 the CF `/IOWR` rising edge. Direction control prevents read/write contention;
 unselected devices and the Z80 data pins are tri-stated outside active cycles.
-See `CF_WRITE_DIRECTION_FIX.md` for the hardware evidence, generated JED hash,
-and the required CFTEST/metadata retest sequence.

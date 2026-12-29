@@ -50,7 +50,6 @@ software/
 python software/script/make_cf.py                 # 生成 software/cf_image.img
 python software/script/run_emulator.py            # 启动并打印串口输出
 python software/script/run_emulator.py "VER" "LSDIR"
-python software/script/migrate_from_z80os.py      # 从旧 z80-os 重组源码（一次性/可重复）
 ```
 
 ## 宿主机快速编译（hostlib）
@@ -113,21 +112,6 @@ lib80 从内核 RST 08h 服务与 C80 语言规范重新设计，不兼容旧库
 - 无 `++/--`、复合赋值、三目、逗号表达式、`do/while`；
 - 每个编译单元函数表上限 32：只 include 用到的 lib80 头，不要一次性全 include；
 - `int`/指针 16 位，`char` 无符号 8 位。
-
-## 已验证
-
-- 目标机自举：ASM 汇编整份 C80 源码，原生输出与主机构建 payload 逐字节一致
-  （20551 字节）。
-- 目标机工具链：`MKASM`、`MKLINK`、`MKC80X`、`MKC80`、`MKOS`、`MKSHELL`
-  均成功。
-- lib80 核心对象（START/SYSCALL/STRING/MEMORY/STDIO/FS/STDLIB）由板载 C80→ASM
-  构建；hello 输出 `Hello from lib80!` 与 `42`。
-- GPU2：`MKLIB3` 生成 `GPUDRV.OBJ`/`GPU.OBJ`，`MKDEMO` 链接运行；帧缓冲验证
-  `(50,50)=31`（青色填充）、矩形内部为 0，CLEAR/FILL/RECT/LINE/CHAR/TEXT/
-  PAGE_FLIP 全链路生效。
-- 浮点：demo 输出 `fsqrt(2)=1.4142`、`1.5+2.25=3.75`。
-- hostlib：主机编译的 hello 与 GPU+浮点 demo 均在模拟器运行通过，输出与像素
-  与目标机构建一致（浮点为 sccz80 math48，数值细节可能略有差异）。
 
 ## Z80 端的图形、合成器与输入
 

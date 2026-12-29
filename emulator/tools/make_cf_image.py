@@ -84,7 +84,8 @@ def build(src_dir, out_img):
 def software_card(source, extra=()):
     """Create an in-memory CF from the baseline software/bin layout."""
     files = [(n, source / n) for n in ("OS.BIN", "SHELL.BIN")]
-    files.extend(("BIN/" + f.name, f) for f in sorted(source.glob("*.ZE")))
+    files.extend(("BIN/" + f.name, f) for f in sorted(source.iterdir())
+                 if f.is_file() and f.suffix.upper() in {".ZE", ".DAT"})
     for path in extra:
         if path.is_file() and not (source / path.name).exists():
             files.append(("BIN/" + path.name, path))

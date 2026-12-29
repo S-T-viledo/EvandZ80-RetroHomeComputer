@@ -37,7 +37,7 @@ python software/script/build_host.py software/src/app/riviera/RIVIERA.C software
 
 ## CF 启动排查
 
-旧版固定从 /BIN 打开资源，失败时 Shell 显示 RUN error 01。新版只读取程序同目录的配套资源。Shell 1.x 没有传递程序路径的系统调用，GAMEDAT.H 会只读识别 Shell 驻留的 RUN 命令和参数指针。若使用其他启动器或不同布局的 Shell，请先 CD 到游戏目录再运行。目录测试可执行 `python software/script/test_game_cf.py`。
+游戏只读取程序同目录的配套资源。Shell 1.x 没有传递程序路径的系统调用，GAMEDAT.H 会只读识别 Shell 驻留的 RUN 命令和参数指针。若使用其他启动器或不同布局的 Shell，请先 CD 到游戏目录再运行。目录测试可执行 `python software/script/test_game_cf.py`。
 
 ## 性能测试
 

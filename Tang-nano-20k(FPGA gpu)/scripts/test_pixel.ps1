@@ -1,8 +1,8 @@
-param([string]$Bin = 'D:\evand\tools\iverilog\iverilog-v14\bin')
+param([string]$Bin = (Split-Path -Parent (Get-Command iverilog.exe -ErrorAction Stop).Source))
 $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
-    python ../software/script/build_host.py tools/PIXEL.C impl/desk/PIXEL3.ZE tools/FILES.C
+    python ../software/script/build_host.py ../software/src/app/gpu/PIXEL.C impl/desk/PIXEL3.ZE ../software/src/app/gpu/FILES.C
     if ($LASTEXITCODE) { throw 'PIXEL build failed' }
     python ../software/script/test_pixel.py
     if ($LASTEXITCODE) { throw 'PIXEL emulator failed' }
